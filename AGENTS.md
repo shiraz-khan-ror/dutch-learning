@@ -20,7 +20,7 @@ Project memory for AI assistants working on this app. Read this first, then `REA
 
 ## Features
 
-- **Pages** (hash routes): `#/` home, `#/level/:id` (e.g. `#/level/A0`), `#/words`, `#/practice`, `#/exam`, `#/progress`.
+- **Pages** (hash routes): `#/` home, `#/level/:id` (e.g. `#/level/A0`), `#/words`, `#/practice`, `#/exam`, `#/hacks`, `#/progress`.
   - Query params: words `?level=A1` / `?unit=a0-food`; practice `?mode=quiz&scope=level:A0`; progress `?focus=settings`.
   - Settings live inline on the Progress page (`#settings` anchor). The top-bar gear goes to `#/progress?focus=settings` or scrolls to settings.
   - Top nav and bottom nav have 5 items: Home, Words, Practice, Exam, Progress.
@@ -29,6 +29,7 @@ Project memory for AI assistants working on this app. Read this first, then `REA
   - Later additions (see `js/exam.js`, `js/exam-skills.js`, tests in `test/exam.test.js`): KNM bank grew to **96 questions (12 per theme)**; KNM modes = mixed 10, per theme, **40-question timed mock** (`MOCK_TIME` 45 min, pass target `MOCK_TARGET` 26, 5 per theme via `buildMock`) and **weak-question review** (`weakQuestions`, last answer wrong; `recordKnm` stores `lastOk`); **exam-style skill sessions** `App.examSkills` with data in `js/exam-skills-data.js` (`window.EXAM_SKILLS`: Lezen 6 texts/12 MCQs, Luisteren 8 TTS clips, Spreken 10 self-rated prompts, Schrijven 6 self-rated writing tasks with word count + checklist), progress via `store.recordSkill`/`skillProgress`; **readiness dashboard** `App.exam.readiness()` (weights: A2 words 20%, KNM 25%, Lezen 15%, Luisteren 15%, Spreken 12.5%, Schrijven 12.5%; motivational, not official); **exam topic vocabulary** `js/exam-vocab.js` (`window.EXAM_VOCAB`: 7 topics of 32–40 existing headwords — werk, wonen, zorg, instanties, onderwijs, samenleving, dagelijks) rendered as `[data-topic-card]` tiles with quiz/flashcards buttons (`data-topic` + `data-topic-mode`), started by app's `startTopicSession` with scope `{ type: "words", words }` and label `vocab_scope`. Headwords must exist in the vocab data and appear in only one topic (`test/exam.test.js` checks this); when adding vocab, also add the exam-relevant words to a topic.
   - **KNM bank** `js/exam-knm.js` (`window.EXAM_KNM`): 8 themes (werk, omgang, wonen, zorg, historie, instanties, staat, onderwijs) × 12 questions = 96 trilingual questions; each has `{ id, theme, q, en, ur, options: [{ nl, en, ur, correct }] × 4, explain: { nl, en, ur } }`; exactly one correct option per question.
   - **KNM quiz engine** `js/exam.js` (`App.exam`): separate from `session.js`, renders inside `#session-overlay` using `.session[data-mode="knm"]` + session CSS classes. 10 random questions (`buildQuestions(themeId, rng)`), or all 12 for a chosen theme. Dutch question + UI-language translation, options show Dutch + UI-language meaning, feedback shows correct answer + trilingual explanation (`example-box`). Correct = +10 XP, `App.store.recordKnm(id, ok)`; keyboard `1`–`4` select, `Enter` next, `Space` audio, `Esc` exit (confirm via `session_leave` only if ≥1 answered). Results: accuracy ring, XP, wrong-question review with correct Dutch answer + translation, "Practise again" and "Back to exam prep" (exits overlay, exam page re-renders with updated stats). Logs session `{ mode: "knm", scope: "KNM" or "KNM · <theme>", correct, total, xp }`; progress page shows it via `MODE_ICONS.knm = "exam"` and `session_knm`.
+- **Word hacks page (`#/hacks`)** — word formation / suffix swaps (*woordvorming*, *achtervoegsels*): data `js/word-hacks-data.js` (`window.WORD_HACKS.patterns`: 12 patterns `{ id, en, nl, suffix, kind: de|het|adj, rule:{en,ur}, note?, examples:[{en,nl,art,ur}] }`, 71 examples), engine `js/word-hacks.js` (`App.wordHacks`: `renderPage`, `quizPool` (only examples ending in the suffix), `distractors`, `buildQuiz(rng)`, inline quiz 10 Qs, +5 XP each, logs `{ mode: "hacks", scope: t("hacks_title") }`, `MODE_ICONS.hacks = "sparkles"`). Includes the de/het gender section (`#gender`) and quiz (`#hacks-quiz-card`). Linked from a purple `.hacks-banner` on Home (after the exam banner) and a button on the Words page head; not in the top/bottom nav. Urdu text uses `isolateLatin()` (LRI/PDI) so endings like `-tie` don't flip in RTL. Content corrections vs. common cheat sheets: `het station` (not "statie"), `mogelijk` is not an -ly swap, `artiest` is an -ist exception, famous = `beroemd` (not "fameus"), -isme words are het. Keys prefixed `hacks_*`, `home_hacks_*`, `words_hacks_link`, `session_hacks`.
   - Home has an `.exam-banner` between the levels grid and the quick tiles (`home_exam_*` keys, links to `#/exam`).
 - **Word data**: 668 words, 55 units, 4 levels — A0: 12 units / 150 words, A1: 14 / 168, A2: 21 / 252, B1: 8 / 98. Batch 1 of the vocab expansion (2026-12-22) added `a0-questions` and `a1-key-verbs`, `a1-routine-verbs`, `a1-useful-verbs`; batch 2 added `a0-pronouns`, `a0-little-words`, `a1-prepositions`, `a1-time-words` (`weer` = weather, so "again" is `opnieuw`); batch 3 added `a2-shopping`, `a2-doctor`, `a2-municipality`, `a2-transport`; batch 4 added `a0-numbers-2`, `a0-months`, `a1-clock-dates`, `a2-phone` (headwords drop trailing "?" because typing answers keep punctuation); batch 5 added `a2-neighbours`, `a2-job-search`, `a2-children`, `a2-emergency` (`afval` already exists in B1, so waste uses `glasbak`); batch 6 added `a2-body-2`, `a2-health-2`, `a2-opinions`, `a2-verbs-2` (`haar` = her, so no "hair"). When adding words, update the hard-coded totals in `test/logic.test.js` (catalog test, `overallStats` total, A0 `levelStats` total, `pickWords` all); readiness and recommended-level tests derive their counts; append new units at the end of a level so existing word IDs (and saved progress) stay stable.
   - Each word: Dutch (`nl`), English (`en`), Urdu (`ur`), part of speech (`pos`), optional article `art` (`de`/`het`) and plural `pl`, trilingual example (`xNl`, `xEn`, `xUr`). `full` = `art + " " + nl` for nouns with an article, otherwise `nl`.
@@ -47,7 +48,7 @@ Project memory for AI assistants working on this app. Read this first, then `REA
 
 ## Interface language (EN / UR)
 
-- `js/i18n.js`: `App.i18n` dictionaries `en` and `ur` — **319 keys each, kept in sync** (including `hero_cta_due_one` for due = 1). `App.t(key, vars)`, `App.esc`, `App.ur`, `App.isUr`.
+- `js/i18n.js`: `App.i18n` dictionaries `en` and `ur` — **347 keys each, kept in sync** (including `hero_cta_due_one` for due = 1). `App.t(key, vars)`, `App.esc`, `App.ur`, `App.isUr`.
 - Urdu mode sets `<html lang="ur" dir="rtl">`, `body.ui-ur` and Noto Nastaliq Urdu; Dutch text stays LTR in a Latin font. Meanings are always shown in both English and Urdu.
 - Dynamic keys: `pos_*` (phrase, other, noun, num, adj, adv, verb), `mode_*` / `mode_*_desc` / `session_*` (flashcards, quiz, listening, typing, match, smart, knm), `grade_*`, `prompt_*` are all present. Exam/KNM keys are prefixed `exam_*`, `home_exam_*`, `knm_*` (+ `nav_exam`).
 - If adding i18n keys, add them to **both** `en` and `ur`. `test/exam.test.js` enforces EN/UR key parity and placeholder parity (`{n}`, `{seen}`, `{total}`, `{pct}`, `{theme}`, `{done}`).
@@ -71,7 +72,7 @@ Project memory for AI assistants working on this app. Read this first, then `REA
 ## Key files
 
 ```
-index.html                  # loads fonts, css, then classic scripts in order: data-a0..b1 → i18n → speech → store → questions → session → exam-knm → exam-vocab → exam-skills-data → exam-skills → exam → app
+index.html                  # loads fonts, css, then classic scripts in order: data-a0..b1 → i18n → speech → store → questions → session → exam-knm → exam-vocab → exam-skills-data → exam-skills → exam → word-hacks-data → word-hacks → app
 css/styles.css              # all styles incl. exam page/KNM quiz, RTL/Urdu and responsive; .session-progress .bar needs display:block
 js/data-a0.js … data-b1.js  # vocabulary
 js/i18n.js                  # EN/UR strings + helpers
@@ -84,10 +85,13 @@ js/exam-vocab.js            # window.EXAM_VOCAB: 7 exam topics (32–40 headword
 js/exam-skills-data.js      # window.EXAM_SKILLS: Lezen/Luisteren/Spreken/Schrijven content
 js/exam-skills.js           # App.examSkills: exam-style skill session engine
 js/exam.js                  # App.exam: #/exam page renderer + KNM quiz engine
+js/word-hacks-data.js       # window.WORD_HACKS: 12 English→Dutch suffix patterns, 71 examples
+js/word-hacks.js            # App.wordHacks: #/hacks page + pattern quiz
 js/app.js                   # shell, icons (App.icons initialized at top — keep `App.icons = App.icons || {}`), routing, pages, settings, overlay
 test/validate-data.js       # node test/validate-data.js  → "Data OK" + 12 expected soft warnings
 test/logic.test.js          # node test/logic.test.js     → 18 passing tests
 test/exam.test.js           # node test/exam.test.js      → 25 passing tests
+test/hacks.test.js          # node test/hacks.test.js     → 7 passing tests
 README.md                   # user-facing docs
 ```
 
@@ -116,7 +120,7 @@ README.md                   # user-facing docs
 - Exit with 0 answers closes immediately; with ≥1 answer asks `window.confirm` with message from `t("session_leave")`.
 - Smart scope hides the scope picker (shows a smart banner); quiz/other modes show 7 scope options; "due" with 0 due shows a notice and falls back to fresh words.
 - Reset progress keeps language + settings and shows the toast "Progress reset" / "پیش رفت مٹا دی گئی".
-- `index.html` script order matters (data → i18n → speech → store → questions → session → exam-knm → exam-vocab → exam-skills-data → exam-skills → exam → app).
+- `index.html` script order matters (data → i18n → speech → store → questions → session → exam-knm → exam-vocab → exam-skills-data → exam-skills → exam → word-hacks-data → word-hacks → app).
 - Exam page links for Lezen/Luisteren/Spreken/Schrijven go to `#/practice?mode=quiz|listening|flashcards|typing&scope=level:A2` and preselect that mode + A2.
 - KNM quiz: `data-exam-start=""` starts a mixed 10-question quiz; `data-exam-start="<themeId>"` starts that theme (12 questions); 12 `data-exam-start` buttons total (2 quiz + mock + review + 8 themes). `App.exam.start(config, mount, { onExit })`; results "Back to exam prep" calls `exit()` → `onExit` (app's `closeSession()` hides overlay + re-renders exam page with fresh stats). Theme sessions log scope `"KNM · <English/Urdu theme name>"`; mixed logs `"KNM"`.
 - Exam page/KNM quiz verified in headless Chrome: desktop 1280×900 + mobile 390×844 no horizontal overflow, bottom nav 5 items fits (EN + UR), Urdu RTL (question stays LTR, Urdu translation/options RTL), full 10-question run (one wrong → 90%, +90 XP, 1 review item, stats "10 of 32 questions practised · 90% correct", theme bars update), theme tile "werk" → 0 / 4, `file://` loading + localStorage works, `#/exam` reload keeps page, Esc confirms only after ≥1 answer.

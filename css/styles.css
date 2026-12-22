@@ -760,6 +760,48 @@ html[dir="rtl"] .exam-banner .btn .ico, html[dir="rtl"] .exam-part .btn .ico { t
 .vocab-topic-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .vocab-topic-actions .btn { flex: 1 1 auto; justify-content: center; }
 
+/* ---------- word hacks ---------- */
+.hacks-banner { background: linear-gradient(135deg, #f3edff, #ffffff 65%); border-color: #e2d6fb; }
+.hacks-banner .exam-banner-ico { background: #efe7ff; color: #6d28d9; }
+.words-hacks-link { margin-top: 10px; }
+.hacks-intro { display: flex; flex-direction: column; gap: 10px; }
+.hacks-intro h2, .hacks-gender h2, .hacks-quiz h2 { font-size: 19px; font-weight: 800; letter-spacing: -0.01em; }
+.hacks-intro p { line-height: 1.65; color: var(--ink-2); }
+.hacks-facts { display: flex; flex-wrap: wrap; gap: 8px; }
+.hacks-facts a.chip { text-decoration: none; }
+.hacks-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.hack-card { display: flex; flex-direction: column; gap: 10px; padding: 18px 20px; min-width: 0; }
+.hack-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.hack-swap { display: inline-flex; align-items: baseline; gap: 8px; font-size: 21px; font-weight: 800; font-family: var(--font); }
+.hack-en { color: var(--muted); }
+.hack-nl { color: #c2410c; }
+.hack-arrow { color: var(--muted); font-weight: 600; }
+.hack-kind.de { background: #e4edff; color: #1d4ed8; }
+.hack-kind.het { background: #fce7f3; color: #be185d; }
+.hack-kind.adj { background: #eef2f7; color: #475569; }
+.hack-rule { font-size: 14px; line-height: 1.6; color: var(--ink-2); }
+.hack-examples { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.hack-ex { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, auto); align-items: center; gap: 4px 10px; padding: 7px 0; border-top: 1px solid var(--line); }
+.hack-ex-pair { display: inline-flex; align-items: baseline; gap: 6px; flex-wrap: wrap; min-width: 0; font-family: var(--font); }
+.hack-ex-en { color: var(--muted); font-size: 14px; }
+.hack-ex-nl { font-size: 15.5px; }
+.hack-art { color: var(--muted); font-weight: 600; }
+.hack-ex-ur { font-size: 14px; color: var(--ink-2); text-align: end; }
+.hack-note { font-size: 13.5px; line-height: 1.6; background: #fff8eb; border: 1px solid #fde4b8; border-radius: 12px; padding: 9px 12px; color: #7c4a03; }
+.hacks-gender { display: flex; flex-direction: column; gap: 10px; }
+.hacks-gender-row { display: flex; align-items: flex-start; gap: 10px; }
+.hacks-gender-row > .chip { flex: none; min-width: 42px; justify-content: center; }
+.hacks-suffixes { display: flex; flex-wrap: wrap; gap: 6px; }
+.hack-suffix { background: #fff; border: 1px solid var(--line); color: var(--ink); font-family: var(--font); }
+.hacks-gender-ex { color: var(--muted); line-height: 1.6; unicode-bidi: plaintext; }
+.hacks-quiz #hacks-quiz { display: flex; flex-direction: column; gap: 12px; align-items: stretch; }
+.hacks-quiz #hacks-quiz > .btn { align-self: flex-start; }
+.hq-top { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.hq-prompt { font-size: 18px; font-weight: 700; line-height: 1.5; }
+.hq-ur { font-size: 16px; color: var(--ink-2); }
+.hq-score { font-size: 17px; font-weight: 700; }
+html[lang="ur"] .hack-rule .ur, html[lang="ur"] .hack-note .ur { line-height: 2; }
+
 /* ---------- exam skill sessions ---------- */
 .passage-card { background: #fff; border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow); padding: 20px 22px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .passage-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
@@ -893,7 +935,9 @@ html[lang="ur"] .ex-en, html[lang="ur"] .tr-en, html[lang="ur"] .uw-en, html[lan
   .stat-card { padding: 13px 14px; gap: 10px; }
   .stat-icon { width: 36px; height: 36px; border-radius: 11px; }
   .stat-copy b { font-size: 19px; }
-  .levels-grid, .modes-grid, .mode-options, .scope-grid, .options, .exam-parts, .knm-modes, .vocab-themes { grid-template-columns: 1fr; }
+  .levels-grid, .modes-grid, .mode-options, .scope-grid, .options, .exam-parts, .knm-modes, .vocab-themes, .hacks-grid { grid-template-columns: 1fr; }
+  .hack-ex { grid-template-columns: minmax(0, 1fr) auto; }
+  .hack-ex-ur { grid-column: 1 / -1; text-align: start; }
   .exam-hero { padding: 20px 18px; border-radius: 22px; }
   .exam-banner { padding: 16px; }
   .exam-banner .btn, .knm-top .btn, .knm-mode .btn { width: 100%; }

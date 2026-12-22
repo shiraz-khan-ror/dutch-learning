@@ -44,6 +44,7 @@ Every word includes:
 - **Words** — search all 668 words (Dutch, English, Urdu or example sentences, accent-insensitive), filter by level or unit, and load more results.
 - **Practice** — pick a mode and which words to practise (smart mix, due reviews, a level, or all words).
 - **Exam** — preparation for the Dutch citizenship / integration exam (*inburgeringsexamen* A2): what each exam part involves, links to A2 practice, and a free KNM quiz.
+- **Word hacks** (`#/hacks`) — "instant vocabulary": 12 English→Dutch suffix swaps (*woordvorming*), e.g. -tion → -tie (information → informatie), -ity → -iteit, -ic/-ical → -isch, -ism → -isme, -ous → -eus, -ly → -lijk, with 71 examples (audio + Urdu), watch-out notes for false friends and exceptions, the de/het gender hack (-tie, -teit, -heid, -ing → de; -isme, -je → het) and a 10-question pattern quiz (+5 XP per correct answer). Linked from Home and the Words page.
 - **Progress** — overall mastery, progress by level, recent sessions, and settings.
 
 ### Practice modes
@@ -157,11 +158,14 @@ dutch-learning/
 │   ├── session.js      # session engine (flashcards, quiz, listening, typing, match, smart)
 │   ├── exam-knm.js     # KNM question bank (8 themes, 32 questions, NL/EN/UR)
 │   ├── exam.js         # exam prep page + KNM quiz engine
+│   ├── word-hacks-data.js  # suffix-swap patterns (window.WORD_HACKS)
+│   ├── word-hacks.js   # Word hacks page + pattern quiz
 │   └── app.js          # app shell, routing, pages, settings, session overlay
 └── test/
     ├── validate-data.js  # offline vocabulary validator
     ├── logic.test.js     # offline store/question logic tests
-    └── exam.test.js      # offline exam page, KNM bank, store + quiz engine tests
+    ├── exam.test.js      # offline exam page, KNM bank, store + quiz engine tests
+    └── hacks.test.js     # Word hacks data, quiz builder, page and quiz flow
 ```
 
 ## Tests
@@ -172,6 +176,7 @@ No dependencies are required; the tests run with Node:
 node test/validate-data.js
 node test/logic.test.js
 node test/exam.test.js
+node test/hacks.test.js
 ```
 
 - `validate-data.js` checks every level, unit and word for required fields, valid articles, unique Dutch headwords, and example sentences containing the headword.
@@ -180,6 +185,6 @@ node test/exam.test.js
 
 ## Notes
 
-- Routing uses hash URLs (`#/`, `#/level/A0`, `#/words`, `#/practice`, `#/exam`, `#/progress`), with query params such as `#/words?level=A1`, `#/practice?mode=quiz&scope=level=A0`, and `#/progress?focus=settings`.
+- Routing uses hash URLs (`#/`, `#/level/A0`, `#/words`, `#/practice`, `#/exam`, `#/hacks`, `#/progress`), with query params such as `#/words?level=A1`, `#/practice?mode=quiz&scope=level=A0`, and `#/progress?focus=settings`.
 - Fonts (Plus Jakarta Sans and Noto Nastaliq Urdu) load from Google Fonts when online; offline, the app falls back to system fonts.
 - Best experienced in a modern browser (Chrome, Edge, Safari or Firefox) with sound enabled.

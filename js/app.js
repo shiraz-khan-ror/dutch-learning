@@ -99,7 +99,7 @@
   function modeLabel(mode) {
     return t("session_" + mode);
   }
-  const MODE_ICONS = { flashcards: "cards", quiz: "help", listening: "headphones", typing: "keyboard", match: "shuffle", smart: "sparkles", knm: "exam", lezen: "book", luisteren: "headphones", spreken: "mic", schrijven: "keyboard" };
+  const MODE_ICONS = { flashcards: "cards", quiz: "help", listening: "headphones", typing: "keyboard", match: "shuffle", smart: "sparkles", knm: "exam", lezen: "book", luisteren: "headphones", spreken: "mic", schrijven: "keyboard", hacks: "sparkles" };
   const MODES = ["flashcards", "quiz", "listening", "typing", "match", "smart"];
 
   // ---------- app state ----------
@@ -132,6 +132,7 @@
     } else if (seg[0] === "words") name = "words";
     else if (seg[0] === "practice") name = "practice";
     else if (seg[0] === "exam") name = "exam";
+    else if (seg[0] === "hacks") name = "hacks";
     else if (seg[0] === "progress") name = "progress";
     return { name, levelId, params, hash: location.hash || "#/" };
   }
@@ -296,7 +297,13 @@
       '<a class="btn soft" href="#/exam">' + t("home_exam_cta") + " " + icons.arrowRight + "</a>" +
       "</section>";
 
-    return { html: hero + stats + streakCard + levelsSection + examBanner + quick + wodHtml, bind: bindHome };
+    const hacksBanner = '<section class="exam-banner hacks-banner">' +
+      '<span class="exam-banner-ico">' + icons.sparkles + "</span>" +
+      '<div class="exam-banner-copy"><h2>' + t("home_hacks_title") + "</h2><p>" + t("home_hacks_desc") + "</p></div>" +
+      '<a class="btn soft" href="#/hacks">' + t("home_hacks_cta") + " " + icons.arrowRight + "</a>" +
+      "</section>";
+
+    return { html: hero + stats + streakCard + levelsSection + examBanner + hacksBanner + quick + wodHtml, bind: bindHome };
   }
 
   function statCard(iconName, color, value, label) {
@@ -506,7 +513,8 @@
     const shownCount = Math.min(list.length, w.limit);
 
     const html = '<div class="page words-page">' +
-      '<div class="page-head"><h1>' + t("words_title") + '</h1><p class="muted">' + t("words_sub", { n: total }) + "</p></div>" +
+      '<div class="page-head"><h1>' + t("words_title") + '</h1><p class="muted">' + t("words_sub", { n: total }) + "</p>" +
+      '<a class="btn ghost sm words-hacks-link" href="#/hacks">' + icons.sparkles + " " + t("words_hacks_link") + "</a></div>" +
       '<section class="card filter-card">' +
       '<div class="search-wrap"><span class="search-ico">' + icons.search + '</span>' +
       '<input id="words-search" class="search-input" type="search" placeholder="' + t("search_placeholder") + '" value="' + esc(w.query) + '" autocomplete="off" spellcheck="false" aria-label="' + t("search_placeholder") + '">' +
@@ -940,6 +948,7 @@
     else if (route.name === "practice") page = renderPractice(route);
     else if (route.name === "exam") page = App.exam.renderPage({ onStartKnm: startKnmSession, onSkill: startExamSkill, onTopic: startTopicSession });
     else if (route.name === "progress") page = renderProgress(route);
+    else if (route.name === "hacks" && App.wordHacks) page = App.wordHacks.renderPage();
     else page = renderHome(route);
 
     appEl.innerHTML = '<div class="shell">' + topbarHtml(route) + '<main class="view" id="view">' + page.html + "</main>" + bottomNavHtml(route) + "</div>";
