@@ -78,6 +78,7 @@
       daily: { day: null, xp: 0, goal: 50 },
       streak: { count: 0, lastDay: null },
       words: {},
+      knm: {},
       sessions: [],
       settings: { rate: 0.9, autoPlay: true, sound: true }
     };
@@ -94,6 +95,7 @@
         streak: Object.assign(base.streak, parsed.streak || {}),
         settings: Object.assign(base.settings, parsed.settings || {}),
         words: parsed.words || {},
+        knm: parsed.knm && typeof parsed.knm === "object" ? parsed.knm : {},
         sessions: Array.isArray(parsed.sessions) ? parsed.sessions : []
       });
     } catch (e) {
@@ -174,6 +176,21 @@
       s.due = now + INTERVALS_MIN[s.box] * 60000;
     }
     state.words[id] = s;
+    save();
+    return s;
+  }
+
+  // ---------- exam (KNM) progress ----------
+  // Per-question stats: { [questionId]: { seen, correct, last } }.
+  function knmProgress() {
+    return state.knm;
+  }
+  function recordKnm(id, ok) {
+    const s = state.knm[id] || { seen: 0, correct: 0, last: 0 };
+    s.seen += 1;
+    if (ok) s.correct += 1;
+    s.last = Date.now();
+    state.knm[id] = s;
     save();
     return s;
   }
@@ -374,6 +391,8 @@
     isDue,
     wordStatus,
     gradeWord,
+    knmProgress,
+    recordKnm,
     addXp,
     totalXp,
     currentStreak,
