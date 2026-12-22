@@ -79,6 +79,8 @@
       streak: { count: 0, lastDay: null },
       words: {},
       knm: {},
+      examSkills: {},
+      checklist: {},
       sessions: [],
       settings: { rate: 0.9, autoPlay: true, sound: true }
     };
@@ -96,6 +98,8 @@
         settings: Object.assign(base.settings, parsed.settings || {}),
         words: parsed.words || {},
         knm: parsed.knm && typeof parsed.knm === "object" ? parsed.knm : {},
+        examSkills: parsed.examSkills && typeof parsed.examSkills === "object" ? parsed.examSkills : {},
+        checklist: parsed.checklist && typeof parsed.checklist === "object" ? parsed.checklist : {},
         sessions: Array.isArray(parsed.sessions) ? parsed.sessions : []
       });
     } catch (e) {
@@ -181,7 +185,7 @@
   }
 
   // ---------- exam (KNM) progress ----------
-  // Per-question stats: { [questionId]: { seen, correct, last } }.
+  // Per-question stats: { [questionId]: { seen, correct, last, lastOk } }.
   function knmProgress() {
     return state.knm;
   }
@@ -190,9 +194,40 @@
     s.seen += 1;
     if (ok) s.correct += 1;
     s.last = Date.now();
+    s.lastOk = !!ok;
     state.knm[id] = s;
     save();
     return s;
+  }
+
+  // ---------- exam skills progress ----------
+  // Per-skill stats: { [skill]: { sessions, correct, total, items: { [itemId]: true }, last } }.
+  function skillProgress() {
+    return state.examSkills;
+  }
+  function recordSkill(skill, result) {
+    const r = result || {};
+    const s = state.examSkills[skill] || { sessions: 0, correct: 0, total: 0, items: {}, last: 0 };
+    s.sessions += 1;
+    s.correct += r.correct || 0;
+    s.total += r.total || 0;
+    if (Array.isArray(r.items)) r.items.forEach((id) => { if (id != null) s.items[String(id)] = true; });
+    s.last = Date.now();
+    state.examSkills[skill] = s;
+    save();
+    return s;
+  }
+
+  // ---------- before-exam checklist ----------
+  function checklist() {
+    return state.checklist;
+  }
+  function toggleChecklist(id) {
+    const key = String(id);
+    if (state.checklist[key]) delete state.checklist[key];
+    else state.checklist[key] = true;
+    save();
+    return !!state.checklist[key];
   }
 
   // ---------- XP, daily goal, streak ----------
@@ -307,6 +342,8 @@
       pool = levelWordIds(scope.levelId);
     } else if (scope.type === "due") {
       pool = dueWordIds(nowMs);
+    } else if (scope.type === "words") {
+      pool = Array.isArray(scope.words) ? scope.words.filter((id) => cat.byId[id]) : [];
     } else {
       pool = allWordIds();
     }
@@ -393,6 +430,10 @@
     gradeWord,
     knmProgress,
     recordKnm,
+    skillProgress,
+    recordSkill,
+    checklist,
+    toggleChecklist,
     addXp,
     totalXp,
     currentStreak,

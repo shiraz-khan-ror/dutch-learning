@@ -868,13 +868,16 @@
     try { overlay.scrollTop = 0; } catch (e) { /* ignore */ }
   }
 
-  function startKnmSession(themeId) {
+  function startKnmSession(config) {
     const overlay = document.getElementById("session-overlay");
     if (!overlay || !App.exam) return;
+    let cfg = config;
+    if (typeof config === "string") cfg = { themeId: config };
+    else if (!config || typeof config !== "object") cfg = {};
     overlay.innerHTML = "";
     overlay.hidden = false;
     document.body.classList.add("session-open");
-    App.exam.start({ themeId: themeId || null }, overlay, { onExit: closeSession });
+    App.exam.start(cfg, overlay, { onExit: closeSession });
     try { overlay.scrollTop = 0; } catch (e) { /* ignore */ }
   }
 

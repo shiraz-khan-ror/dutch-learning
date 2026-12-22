@@ -662,6 +662,16 @@ html[dir="rtl"] .switch.on span { transform: translateX(-19px); }
 .knm-copy { min-width: 0; flex: 1 1 280px; }
 .knm-copy h3 { font-size: 18px; font-weight: 800; margin-bottom: 4px; }
 .knm-copy p { font-size: 13.5px; line-height: 1.6; }
+.knm-modes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.knm-mode { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; background: #faf6ef; border: 1px solid var(--line); border-radius: 14px; padding: 14px; min-width: 0; }
+.knm-mode > div { flex: 1; min-width: 0; }
+.knm-mode b { font-size: 14.5px; font-weight: 800; }
+.knm-mode p { line-height: 1.55; margin-top: 2px; }
+.knm-mock-summary { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; padding: 10px 14px; border-radius: 14px; font-size: 14px; text-align: center; }
+.knm-mock-summary.pass { background: #f0fdf4; border: 1px solid #bbf7d0; color: #15803d; }
+.knm-mock-summary.fail { background: #fff7ed; border: 1px solid #fed7aa; color: #c2410c; }
+.knm-skip { align-self: center; }
+.knm-timer { color: var(--accent-dark); }
 .knm-progress { display: flex; flex-direction: column; gap: 6px; }
 .knm-progress .bar { height: 10px; }
 .knm-themes-title { font-size: 15px; font-weight: 800; margin-top: 2px; }
@@ -796,10 +806,10 @@ html[lang="ur"] .ex-en, html[lang="ur"] .tr-en, html[lang="ur"] .uw-en, html[lan
   .stat-card { padding: 13px 14px; gap: 10px; }
   .stat-icon { width: 36px; height: 36px; border-radius: 11px; }
   .stat-copy b { font-size: 19px; }
-  .levels-grid, .modes-grid, .mode-options, .scope-grid, .options, .exam-parts { grid-template-columns: 1fr; }
+  .levels-grid, .modes-grid, .mode-options, .scope-grid, .options, .exam-parts, .knm-modes { grid-template-columns: 1fr; }
   .exam-hero { padding: 20px 18px; border-radius: 22px; }
   .exam-banner { padding: 16px; }
-  .exam-banner .btn, .knm-top .btn { width: 100%; }
+  .exam-banner .btn, .knm-top .btn, .knm-mode .btn { width: 100%; }
   .grade-row { grid-template-columns: repeat(2, 1fr); }
   .fc-card, .q-card, .result-card { padding: 22px 18px; border-radius: 22px; }
   .fc-card { padding-top: 26px; }

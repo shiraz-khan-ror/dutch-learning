@@ -5,6 +5,10 @@
   const t = (k, v) => App.t(k, v);
   const icon = (name) => (App.icons && App.icons[name]) || "";
   const KNM_LENGTH = 10;
+  const MOCK_LENGTH = 40;
+  const MOCK_PER_THEME = 5;
+  const MOCK_TIME = 45 * 60;
+  const MOCK_TARGET = 26;
 
   // ---------- KNM data helpers ----------
   function bank() {
@@ -26,15 +30,47 @@
     return App.isUr() ? App.ur(q.ur) : esc(q.en);
   }
 
+  // Mastered = the last answer was correct. Older saved progress has no
+  // `lastOk`, so fall back to "never answered wrong".
+  function isMastered(q, prog) {
+    const p = prog || App.store.knmProgress();
+    const s = p[q.id];
+    if (!s || !s.seen) return false;
+    if (typeof s.lastOk === "boolean") return s.lastOk;
+    return (s.correct || 0) >= s.seen;
+  }
+  function isWeak(q, prog) {
+    const p = prog || App.store.knmProgress();
+    const s = p[q.id];
+    return !!s && s.seen > 0 && !isMastered(q, p);
+  }
+
   function buildQuestions(themeId, rng) {
     const list = themeId ? bank().filter((q) => q.theme === themeId) : bank();
-    return App.store.shuffle(list, rng || Math.random).slice(0, KNM_LENGTH);
+    const limit = themeId ? list.length : KNM_LENGTH;
+    return App.store.shuffle(list, rng || Math.random).slice(0, limit);
+  }
+
+  function buildMock(rng) {
+    const r = rng || Math.random;
+    const picked = [];
+    themes().forEach((th) => {
+      const list = bank().filter((q) => q.theme === th.id);
+      App.store.shuffle(list, r).slice(0, MOCK_PER_THEME).forEach((q) => picked.push(q));
+    });
+    return App.store.shuffle(picked, r);
+  }
+
+  function weakQuestions(rng) {
+    const list = bank().filter((q) => isWeak(q));
+    return App.store.shuffle(list, rng || Math.random);
   }
 
   function stats() {
     const b = bank();
     const prog = App.store.knmProgress();
     let seen = 0;
+    let mastered = 0;
     let attempts = 0;
     let correct = 0;
     b.forEach((q) => {
@@ -43,16 +79,26 @@
         seen++;
         attempts += s.seen;
         correct += s.correct || 0;
+        if (isMastered(q, prog)) mastered++;
       }
     });
-    return { seen, total: b.length, attempts, correct, pct: attempts ? Math.round((correct / attempts) * 100) : 0 };
+    return {
+      seen,
+      mastered,
+      weak: seen - mastered,
+      total: b.length,
+      attempts,
+      correct,
+      pct: attempts ? Math.round((correct / attempts) * 100) : 0
+    };
   }
 
   function themeStats(themeId) {
     const qs = bank().filter((q) => q.theme === themeId);
     const prog = App.store.knmProgress();
     const done = qs.filter((q) => prog[q.id] && prog[q.id].seen > 0).length;
-    return { done, total: qs.length };
+    const mastered = qs.filter((q) => isMastered(q, prog)).length;
+    return { done, total: qs.length, mastered, weak: done - mastered };
   }
 
   // ---------- page: exam prep (#/exam) ----------
@@ -99,7 +145,7 @@
       partCard("spreken", "🗣️", "exam_spreken", "exam_spreken_desc", practiseBtn("flashcards")) +
       partCard("schrijven", "✍️", "exam_schrijven", "exam_schrijven_desc", practiseBtn("typing")) +
       partCard("knm", "🏛️", "exam_knm", "exam_knm_desc",
-        '<button type="button" class="btn primary sm" data-exam-start="">' + icon("play") + " " + t("exam_start_quiz") + "</button>") +
+        '<button type="button" class="btn primary sm" data-exam-start="quiz">' + icon("play") + " " + t("exam_start_quiz") + "</button>") +
       partCard("extras", "📋", "exam_extras", "exam_extras_desc", "") +
       "</div></section>";
 
@@ -109,7 +155,7 @@
       return '<button type="button" class="knm-theme" data-exam-start="' + esc(th.id) + '" aria-label="' + esc(t("exam_knm_theme_practise", { theme: themePlain(th) })) + '">' +
         '<span class="knm-theme-emoji" aria-hidden="true">' + th.emoji + "</span>" +
         '<span class="knm-theme-name">' + themeName(th) + "</span>" +
-        '<span class="muted small knm-theme-meta">' + t("exam_knm_theme_practised", { done: ts.done, total: ts.total }) + "</span>" +
+        '<span class="muted small knm-theme-meta">' + t("exam_knm_theme_meta", { mastered: ts.mastered, done: ts.done, total: ts.total }) + "</span>" +
         '<span class="bar knm-theme-bar"><span style="width:' + p + '%"></span></span>' +
         "</button>";
     }).join("");
@@ -119,11 +165,21 @@
       '<div class="card knm-card">' +
       '<div class="knm-top">' +
       '<div class="knm-copy"><h3>' + t("exam_knm_quiz_title") + '</h3><p class="muted">' + t("exam_knm_quiz_desc") + "</p></div>" +
-      '<button type="button" class="btn primary lg" data-exam-start="">' + icon("play") + " " + t("exam_start_knm", { n: KNM_LENGTH }) + "</button>" +
+      '<button type="button" class="btn primary lg" data-exam-start="quiz">' + icon("play") + " " + t("exam_start_knm", { n: KNM_LENGTH }) + "</button>" +
+      "</div>" +
+      '<div class="knm-modes">' +
+      '<div class="knm-mode">' +
+      '<div><b>' + t("knm_mock_title") + "</b><p class=\"muted small\">" + t("knm_mock_desc") + "</p></div>" +
+      '<button type="button" class="btn soft sm" data-exam-start="mock">' + icon("exam") + " " + t("exam_start_mock") + "</button>" +
+      "</div>" +
+      '<div class="knm-mode">' +
+      '<div><b>' + t("knm_review_title") + '</b><p class="muted small">' + t("exam_knm_review_desc") + "</p></div>" +
+      '<button type="button" class="btn ghost sm" data-exam-start="review">' + t("exam_start_review", { n: st.weak }) + "</button>" +
+      "</div>" +
       "</div>" +
       '<div class="knm-progress">' +
       '<span class="bar"><span style="width:' + (st.total ? Math.round((st.seen / st.total) * 100) : 0) + '%"></span></span>' +
-      '<span class="muted small">' + t("exam_knm_stats", { seen: st.seen, total: st.total, pct: st.pct }) + "</span>" +
+      '<span class="muted small">' + t("exam_knm_stats", { seen: st.seen, total: st.total, pct: st.pct }) + " · " + t("exam_knm_mastered_n", { n: st.mastered }) + "</span>" +
       "</div>" +
       '<h3 class="knm-themes-title">' + t("exam_knm_themes") + "</h3>" +
       '<div class="knm-themes">' + themeTiles + "</div>" +
@@ -147,9 +203,13 @@
     function bind(root) {
       root.querySelectorAll("[data-exam-start]").forEach((btn) => {
         btn.addEventListener("click", () => {
-          const id = btn.getAttribute("data-exam-start") || null;
+          const id = btn.getAttribute("data-exam-start") || "";
+          let cfg = {};
+          if (id === "mock") cfg = { mode: "mock" };
+          else if (id === "review") cfg = { mode: "review" };
+          else if (id && id !== "quiz") cfg = { themeId: id };
           App.fx.click();
-          onStart(id);
+          onStart(cfg);
         });
       });
     }
@@ -162,31 +222,79 @@
   let cbs = null;
   let S = null;
   let keyHandler = null;
+  let timerId = null;
   let uidCounter = 0;
+
+  function fmtTime(sec) {
+    const s = Math.max(0, Math.floor(sec));
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return String(m).padStart(2, "0") + ":" + String(r).padStart(2, "0");
+  }
 
   function start(config, mount, callbacks) {
     root = mount;
     cbs = callbacks || {};
-    const themeId = config && config.themeId && theme(config.themeId) ? config.themeId : null;
+    const cfgIn = config || {};
+    let mode = "quiz";
+    if (cfgIn.mode === "mock") mode = "mock";
+    else if (cfgIn.mode === "review") mode = "review";
+    else if (cfgIn.themeId && theme(cfgIn.themeId)) mode = "theme";
+    const themeId = mode === "theme" ? cfgIn.themeId : null;
+    const rng = cfgIn.rng;
+    let questions;
+    if (mode === "mock") questions = buildMock(rng);
+    else if (mode === "review") questions = weakQuestions(rng);
+    else if (mode === "theme") questions = buildQuestions(themeId, rng);
+    else questions = buildQuestions(null, rng);
     S = {
       uid: ++uidCounter,
-      config: { themeId },
+      config: { mode: mode === "theme" ? undefined : mode, themeId, rng },
+      mode,
       themeId,
-      questions: buildQuestions(themeId, config && config.rng),
+      questions,
       index: 0,
       selected: null,
       correct: 0,
       answered: 0,
+      skipped: 0,
       xp: 0,
       results: [],
-      done: false
+      done: false,
+      empty: mode === "review" && questions.length === 0,
+      timeLimit: mode === "mock" ? MOCK_TIME : 0,
+      timeLeft: mode === "mock" ? MOCK_TIME : 0,
+      timedOut: false
     };
     bindKeys();
+    if (S.timeLimit) startTimer();
     render();
     return S;
   }
 
+  function startTimer() {
+    stopTimer();
+    if (typeof window.setInterval !== "function") return;
+    timerId = window.setInterval(() => {
+      if (!S || S.done) return;
+      S.timeLeft -= 1;
+      if (S.timeLeft <= 0) {
+        S.timeLeft = 0;
+        finish("time");
+        return;
+      }
+      const el = root && root.querySelector ? root.querySelector(".knm-timer") : null;
+      if (el) el.textContent = fmtTime(S.timeLeft);
+    }, 1000);
+  }
+
+  function stopTimer() {
+    if (timerId !== null && typeof window.clearInterval === "function") window.clearInterval(timerId);
+    timerId = null;
+  }
+
   function cleanup() {
+    stopTimer();
     unbindKeys();
     App.speech.stop();
     S = null;
@@ -204,6 +312,7 @@
   }
 
   function exit() {
+    stopTimer();
     const done = cbs && cbs.onExit;
     cleanup();
     if (done) done();
@@ -213,11 +322,15 @@
     const pos = Math.min(S.index, S.questions.length);
     const total = S.questions.length;
     const pct = total ? Math.round((pos / total) * 100) : 0;
+    const timer = S.timeLimit
+      ? `<span class="session-count knm-timer" role="timer" title="${t("knm_time_left")}">${fmtTime(S.timeLeft)}</span>`
+      : "";
     return `<header class="session-top">
       <button type="button" class="icon-btn" data-action="exit" aria-label="${t("close")}" title="${t("close")}">${icon("x")}</button>
       <div class="session-progress" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100">
         <span class="bar"><span style="width:${pct}%"></span></span>
       </div>
+      ${timer}
       <span class="session-count">${pos} / ${total}</span>
       <span class="session-xp" title="${t("result_xp")}">${icon("star")} ${S.xp}</span>
     </header>`;
@@ -226,7 +339,36 @@
   function render() {
     if (!S || !root) return;
     if (S.done) return renderResults();
+    if (S.empty) return renderEmpty();
     renderQuestion();
+  }
+
+  function renderEmpty() {
+    root.innerHTML = `<div class="session" data-mode="knm">
+      ${headerHtml()}
+      <main class="session-body">
+        <div class="result-card knm-empty">
+          <div class="result-emoji">✨</div>
+          <h2>${t("knm_review_title")}</h2>
+          <p class="muted">${t("knm_review_empty")}</p>
+          <div class="result-actions">
+            <button type="button" class="btn primary lg" data-action="quiz-start">${icon("play")} ${t("exam_start_quiz")}</button>
+            <button type="button" class="btn ghost lg" data-action="back-exam">${t("knm_back_exam")}</button>
+          </div>
+        </div>
+      </main>
+    </div>`;
+    const exitBtn = root.querySelector("[data-action='exit']");
+    if (exitBtn) exitBtn.addEventListener("click", () => exit());
+    const back = root.querySelector("[data-action='back-exam']");
+    if (back) back.addEventListener("click", () => exit());
+    const quizStart = root.querySelector("[data-action='quiz-start']");
+    if (quizStart) {
+      quizStart.addEventListener("click", () => {
+        App.fx.click();
+        start({ mode: "quiz" }, root, cbs);
+      });
+    }
   }
 
   function renderQuestion() {
@@ -241,6 +383,7 @@
     const chosen = answered ? q.options[S.selected] : null;
     const isCorrect = !!chosen && !!chosen.correct;
     const isUr = App.isUr();
+    const modeChip = S.mode === "mock" ? "KNM · " + t("knm_mock_short") : S.mode === "review" ? "KNM · " + t("knm_review_short") : "KNM";
 
     const optionsHtml = q.options
       .map((o, i) => {
@@ -277,13 +420,17 @@
       </div>`;
     }
 
+    const skipBtn = S.mode === "mock" && !answered
+      ? `<button type="button" class="btn ghost sm knm-skip" data-action="skip">${t("knm_skip")}</button>`
+      : "";
+
     root.innerHTML = `<div class="session" data-mode="knm">
       ${headerHtml()}
       <main class="session-body">
         <div class="q-card knm-card">
           <div class="card-meta">
             ${th ? `<span class="chip soft">${th.emoji} ${themeName(th)}</span>` : ""}
-            <span class="chip ghost">KNM</span>
+            <span class="chip ghost">${esc(modeChip)}</span>
           </div>
           <p class="prompt-label">${t("knm_prompt")}</p>
           <div class="knm-q-head">
@@ -292,6 +439,7 @@
           </div>
           <div class="knm-q-tr">${meaning(q)}</div>
           <div class="options knm-options">${optionsHtml}</div>
+          ${skipBtn}
           ${feedback}
         </div>
       </main>
@@ -312,6 +460,8 @@
     root.querySelectorAll("[data-action='option']").forEach((btn) => {
       btn.addEventListener("click", () => selectOption(Number(btn.dataset.index)));
     });
+    const skipBtn = root.querySelector("[data-action='skip']");
+    if (skipBtn) skipBtn.addEventListener("click", skipQuestion);
     const nextBtn = root.querySelector("[data-action='next']");
     if (nextBtn) nextBtn.addEventListener("click", advance);
   }
@@ -337,6 +487,17 @@
     render();
   }
 
+  function skipQuestion() {
+    if (!S || S.done || S.mode !== "mock" || S.selected !== null) return;
+    const q = S.questions[S.index];
+    if (!q) return;
+    S.skipped++;
+    S.results.push({ id: q.id, correct: false, skipped: true });
+    App.store.recordKnm(q.id, false);
+    App.fx.click();
+    advance();
+  }
+
   function advance() {
     if (!S) return;
     S.index++;
@@ -348,13 +509,25 @@
     render();
   }
 
-  function finish() {
+  function finish(reason) {
     if (!S || S.done) return;
     S.done = true;
+    S.timedOut = reason === "time";
+    if (S.mode === "mock") {
+      // Questions that were never reached count as skipped (and therefore wrong).
+      for (let i = S.index; i < S.questions.length; i++) {
+        const q = S.questions[i];
+        S.skipped++;
+        S.results.push({ id: q.id, correct: false, skipped: true });
+        App.store.recordKnm(q.id, false);
+      }
+    }
+    stopTimer();
     App.speech.stop();
     const th = S.themeId ? theme(S.themeId) : null;
-    const scope = th ? "KNM · " + themePlain(th) : "KNM";
-    App.store.logSession({ mode: "knm", scope, correct: S.correct, total: S.answered, xp: S.xp });
+    const scope = S.mode === "mock" ? "KNM mock exam" : S.mode === "review" ? "KNM review" : th ? "KNM · " + themePlain(th) : "KNM";
+    const total = S.mode === "mock" ? S.questions.length : S.answered;
+    App.store.logSession({ mode: "knm", scope, correct: S.correct, total, xp: S.xp });
     App.fx.win();
     render();
   }
@@ -364,13 +537,15 @@
     if (!ids.length) return `<p class="muted">${t("result_none")}</p>`;
     const byId = {};
     bank().forEach((q) => { byId[q.id] = q; });
+    const skipped = {};
+    S.results.forEach((r) => { if (r.skipped) skipped[r.id] = true; });
     const isUr = App.isUr();
     return '<div class="review-list knm-review-list">' + ids.map((id) => {
       const q = byId[id];
       if (!q) return "";
       const co = q.options.find((o) => o.correct) || { nl: "", en: "", ur: "" };
       return `<div class="review-item knm-review-item">
-        <div class="knm-review-q nl" lang="nl" dir="ltr">${esc(q.q)}</div>
+        <div class="knm-review-q nl" lang="nl" dir="ltr">${esc(q.q)}${skipped[id] ? ` <span class="chip ghost">${t("knm_skipped")}</span>` : ""}</div>
         <div class="knm-review-tr">${isUr ? App.ur(q.ur) : esc(q.en)}</div>
         <div class="knm-review-a"><span class="knm-review-label">${t("correct_answer")}</span> <b class="nl" lang="nl" dir="ltr">${esc(co.nl)}</b>
           <button type="button" class="audio-btn tiny" data-action="audio" data-text="${esc(co.nl)}" aria-label="${t("play_audio")}">${icon("speaker")}</button></div>
@@ -380,22 +555,40 @@
   }
 
   function renderResults() {
-    const accuracy = S.answered ? Math.round((S.correct / S.answered) * 100) : 0;
-    const msg = accuracy >= 80 ? t("result_great") : accuracy >= 50 ? t("result_ok") : t("result_low");
+    const isMock = S.mode === "mock";
+    const total = isMock ? S.questions.length : S.answered;
+    const accuracy = total ? Math.round((S.correct / total) * 100) : 0;
+    const passed = S.correct >= MOCK_TARGET;
+    const msg = isMock
+      ? (S.timedOut ? t("knm_mock_time_up") + " " : "") + (passed ? t("knm_mock_pass") : t("knm_mock_fail"))
+      : accuracy >= 80 ? t("result_great") : accuracy >= 50 ? t("result_ok") : t("result_low");
+    const emoji = isMock ? (passed ? "🏆" : "💪") : accuracy >= 80 ? "🎉" : accuracy >= 50 ? "💪" : "🌱";
+    const title = isMock ? t("knm_mock_result_title") : t("knm_result_title");
+    const mockLine = isMock
+      ? `<div class="knm-mock-summary ${passed ? "pass" : "fail"}">
+          <b>${t("knm_mock_score", { correct: S.correct, total: total, target: MOCK_TARGET })}</b>
+          <span class="chip ${passed ? "soft" : "ghost"}">${passed ? t("knm_mock_badge_pass") : t("knm_mock_badge_fail")}</span>
+        </div>`
+      : "";
+    const skippedLine = isMock && S.skipped
+      ? `<div class="result-line"><span>${t("knm_skipped")}</span><b>${S.skipped}</b></div>`
+      : "";
     root.innerHTML = `<div class="session" data-mode="knm">
       ${headerHtml()}
       <main class="session-body">
         <div class="result-card">
-          <div class="result-emoji">${accuracy >= 80 ? "🎉" : accuracy >= 50 ? "💪" : "🌱"}</div>
-          <h2>${t("knm_result_title")}</h2>
+          <div class="result-emoji">${emoji}</div>
+          <h2>${title}</h2>
           <p class="muted">${msg}</p>
+          ${mockLine}
           <div class="result-stats">
             <div class="ring" style="background: conic-gradient(var(--ok) ${accuracy * 3.6}deg, var(--line) 0deg)">
               <div class="ring-inner"><b>${accuracy}%</b><span>${t("result_accuracy")}</span></div>
             </div>
             <div class="result-side">
               <div class="result-line"><span>${t("result_xp")}</span><b>+${S.xp} XP</b></div>
-              <div class="result-line"><span>${t("correct")}</span><b>${S.correct} / ${S.answered}</b></div>
+              <div class="result-line"><span>${t("correct")}</span><b>${S.correct} / ${total}</b></div>
+              ${skippedLine}
             </div>
           </div>
           <h3>${t("knm_review")}</h3>
@@ -430,7 +623,7 @@
   function bindKeys() {
     unbindKeys();
     keyHandler = (e) => {
-      if (!S || !root || S.done) return;
+      if (!S || !root || S.done || S.empty) return;
       const tag = (e.target && e.target.tagName) || "";
       if (tag === "INPUT" || tag === "TEXTAREA") return;
       if (e.metaKey || e.ctrlKey || e.altKey) return;
@@ -474,10 +667,16 @@
     start,
     stop: cleanup,
     buildQuestions,
+    buildMock,
+    weakQuestions,
     stats,
     themeStats,
     bank,
     themes,
-    KNM_LENGTH
+    KNM_LENGTH,
+    MOCK_LENGTH,
+    MOCK_PER_THEME,
+    MOCK_TIME,
+    MOCK_TARGET
   };
 })();
