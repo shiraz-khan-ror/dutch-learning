@@ -369,10 +369,10 @@ test("renderPage shows all exam parts, A2 practice links, KNM themes and officia
   assert.ok(html.includes('id="vocab"'));
   assert.ok(html.includes("Exam vocabulary by topic"));
   const topicCards = html.match(/data-topic-card="/g) || [];
-  assert.strictEqual(topicCards.length, 6, "6 exam vocabulary topics");
-  assert.strictEqual((html.match(/data-topic="/g) || []).length, 12, "quiz + flashcards per topic");
+  assert.strictEqual(topicCards.length, 7, "7 exam vocabulary topics");
+  assert.strictEqual((html.match(/data-topic="/g) || []).length, 14, "quiz + flashcards per topic");
   assert.ok(html.includes("Work &amp; income"), "topic name is escaped");
-  assert.ok(html.includes("20 words · 0 of 20 mastered"));
+  assert.ok(html.includes("32 words · 0 of 32 mastered"));
 });
 
 test("renderPage switches to Urdu", () => {
@@ -388,6 +388,23 @@ test("renderPage switches to Urdu", () => {
     return exam.renderPage({}).html;
   })();
   assert.ok(enHtml.includes("Exam preparation"));
+});
+
+test("exam topic vocabulary: every headword exists, no duplicates within or across topics", () => {
+  const { exam } = makeEnv();
+  const themes = exam.vocabThemes();
+  assert.strictEqual(themes.length, 7);
+  const owner = {};
+  for (const th of themes) {
+    assert.ok(th.id && th.emoji && th.en && th.ur, "topic metadata " + th.id);
+    assert.ok(th.words.length >= 20, th.id + " has at least 20 words");
+    assert.strictEqual(exam.vocabWordIds(th.id).length, th.words.length, th.id + ": every headword resolves to a unique word");
+    for (const nl of th.words) {
+      const key = nl.toLowerCase();
+      assert.ok(!owner[key], '"' + nl + '" is in both ' + owner[key] + " and " + th.id);
+      owner[key] = th.id;
+    }
+  }
 });
 
 test("exam page bind starts KNM, exam skills and topic vocab with the clicked config", () => {
@@ -451,9 +468,9 @@ test("exam page bind starts KNM, exam skills and topic vocab with the clicked co
   assert.ok(called.some((c) => c.themeId === "onderwijs"));
   skillEls.forEach((el) => el._click());
   assert.deepStrictEqual(skillsCalled, ["lezen", "luisteren", "spreken", "schrijven"]);
-  assert.strictEqual(topicEls.length, 12);
+  assert.strictEqual(topicEls.length, 14);
   topicEls.forEach((el) => el._click());
-  assert.strictEqual(topicsCalled.length, 12);
+  assert.strictEqual(topicsCalled.length, 14);
   const expectedTopics = [];
   for (const th of exam.vocabThemes()) {
     expectedTopics.push({ id: th.id, mode: "quiz" });
