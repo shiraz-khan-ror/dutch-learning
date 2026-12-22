@@ -27,7 +27,7 @@
           "appartement", "verdieping", "trap", "tuin", "balkon", "meubel", "koelkast",
           "wasmachine", "verhuizen", "buurt", "woning", "wonen",
           "buurman", "buurvrouw", "overlast", "lawaai", "klagen", "vuilniszak", "container",
-          "glasbak", "scheiden", "verhuurder", "kapot", "repareren"
+          "glasbak", "scheiden", "verhuurder", "kapot", "repareren", "huren"
         ]
       },
       {
@@ -40,7 +40,8 @@
           "voeding", "beweging", "stress", "rust", "verslaving", "dieet", "conditie",
           "klacht", "behandeling", "medicijn", "ziekenhuis", "preventie",
           "huisarts", "apotheek", "recept", "pijn", "koorts", "hoofdpijn", "hoesten",
-          "verkoudheid", "pil", "verzekering", "spreekuur", "beterschap"
+          "verkoudheid", "pil", "verzekering", "spreekuur", "beterschap",
+          "misselijk", "duizelig", "gezond", "allergisch", "griep", "tandarts", "rusten", "herstellen"
         ]
       },
       {

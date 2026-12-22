@@ -1,9 +1,9 @@
-// A2 — Elementary. 17 units, 204 words.
+// A2 — Elementary. 21 units, 252 words.
 window.DUTCH_LEVELS = window.DUTCH_LEVELS || [];
 window.DUTCH_LEVELS.push({
   id: "A2",
   title: { en: "Elementary", ur: "بنیادی" },
-  blurb: { en: "Work, travel, housing, feelings, study, media, errands, nature, shopping, the doctor, the municipality, public transport, phone calls, neighbours, job applications, school and emergencies.", ur: "کام، سفر، رہائش، جذبات، تعلیم، میڈیا، روزمرہ کام، فطرت، خریداری، ڈاکٹر، میونسپلٹی، پبلک ٹرانسپورٹ، فون، پڑوسی، ملازمت کی درخواستیں، اسکول اور ہنگامی حالات۔" },
+  blurb: { en: "Work, travel, housing, feelings, study, media, errands, nature, shopping, the doctor, the municipality, public transport, phone calls, neighbours, job applications, school, emergencies, the body, health, opinions and more verbs.", ur: "کام، سفر، رہائش، جذبات، تعلیم، میڈیا، روزمرہ کام، فطرت، خریداری، ڈاکٹر، میونسپلٹی، پبلک ٹرانسپورٹ، فون، پڑوسی، ملازمت کی درخواستیں، اسکول، ہنگامی حالات، جسم، صحت، رائے اور مزید افعال۔" },
   units: [
     { id: "a2-work", emoji: "💼", title: { en: "Work & professions", ur: "کام اور پیشے" }, words: [
       { nl: "baan", en: "job", ur: "نوکری", pos: "noun", art: "de", pl: "banen", xNl: "Zij heeft een nieuwe baan.", xEn: "She has a new job.", xUr: "اس کی نئی نوکری ہے۔" },
@@ -242,6 +242,62 @@ window.DUTCH_LEVELS.push({
       { nl: "stelen", en: "to steal", ur: "چوری کرنا", pos: "verb", xNl: "Pas op, mensen stelen hier fietsen.", xEn: "Be careful, people steal bicycles here.", xUr: "خیال رکھیں، یہاں لوگ سائیکلیں چوری کرتے ہیں۔" },
       { nl: "aangifte doen", en: "to report (a crime) to the police", ur: "پولیس میں رپورٹ درج کرانا", pos: "verb", xNl: "Ik wil aangifte doen van diefstal.", xEn: "I want to report a theft.", xUr: "میں چوری کی رپورٹ درج کرانا چاہتا ہوں۔" },
       { nl: "help", en: "help! (call for help)", ur: "مدد! (پکار)", pos: "phrase", xNl: "Help! Bel 112!", xEn: "Help! Call 112!", xUr: "مدد! 112 پر فون کریں!" }
+    ]},
+    { id: "a2-body-2", emoji: "🦴", title: { en: "More body parts", ur: "جسم کے مزید اعضا" }, words: [
+      { nl: "rug", en: "back", ur: "کمر", pos: "noun", art: "de", pl: "ruggen", xNl: "Mijn rug doet pijn.", xEn: "My back hurts.", xUr: "میری کمر میں درد ہے۔" },
+      { nl: "buik", en: "belly / stomach", ur: "پیٹ", pos: "noun", art: "de", pl: "buiken", xNl: "Ik heb pijn in mijn buik.", xEn: "I have a pain in my stomach.", xUr: "میرے پیٹ میں درد ہے۔" },
+      { nl: "keel", en: "throat", ur: "گلا", pos: "noun", art: "de", pl: "kelen", xNl: "Mijn keel is rood en dik.", xEn: "My throat is red and swollen.", xUr: "میرا گلا سرخ اور سوجا ہوا ہے۔" },
+      { nl: "schouder", en: "shoulder", ur: "کندھا", pos: "noun", art: "de", pl: "schouders", xNl: "Hij heeft een tas op zijn schouder.", xEn: "He has a bag on his shoulder.", xUr: "اس کے کندھے پر ایک تھیلا ہے۔" },
+      { nl: "knie", en: "knee", ur: "گھٹنا", pos: "noun", art: "de", pl: "knieën", xNl: "Ik ben gevallen op mijn knie.", xEn: "I fell on my knee.", xUr: "میں اپنے گھٹنے کے بل گرا۔" },
+      { nl: "vinger", en: "finger", ur: "انگلی", pos: "noun", art: "de", pl: "vingers", xNl: "Ik heb in mijn vinger gesneden.", xEn: "I have cut my finger.", xUr: "میری انگلی کٹ گئی ہے۔" },
+      { nl: "huid", en: "skin", ur: "جلد", pos: "noun", art: "de", pl: "huiden", xNl: "Mijn huid is erg droog.", xEn: "My skin is very dry.", xUr: "میری جلد بہت خشک ہے۔" },
+      { nl: "bloed", en: "blood", ur: "خون", pos: "noun", art: "het", pl: "", xNl: "De dokter prikt wat bloed.", xEn: "The doctor takes a little blood.", xUr: "ڈاکٹر تھوڑا سا خون لیتا ہے۔" },
+      { nl: "borst", en: "chest", ur: "سینہ", pos: "noun", art: "de", pl: "borsten", xNl: "Ik voel pijn op mijn borst.", xEn: "I feel pain in my chest.", xUr: "مجھے سینے میں درد محسوس ہوتا ہے۔" },
+      { nl: "nek", en: "neck", ur: "گردن", pos: "noun", art: "de", pl: "nekken", xNl: "Ik heb een stijve nek.", xEn: "I have a stiff neck.", xUr: "میری گردن اکڑ گئی ہے۔" },
+      { nl: "gezicht", en: "face", ur: "چہرہ", pos: "noun", art: "het", pl: "gezichten", xNl: "Was je gezicht met koud water.", xEn: "Wash your face with cold water.", xUr: "اپنا چہرہ ٹھنڈے پانی سے دھوئیں۔" },
+      { nl: "teen", en: "toe", ur: "پاؤں کی انگلی", pos: "noun", art: "de", pl: "tenen", xNl: "Ik heb mijn teen gestoten.", xEn: "I have stubbed my toe.", xUr: "میرے پاؤں کی انگلی ٹکرا گئی ہے۔" }
+    ]},
+    { id: "a2-health-2", emoji: "💊", title: { en: "Feeling ill & getting better", ur: "بیماری اور صحت یابی" }, words: [
+      { nl: "misselijk", en: "nauseous / sick", ur: "متلی", pos: "adj", xNl: "Ik ben misselijk en wil overgeven.", xEn: "I feel sick and want to throw up.", xUr: "مجھے متلی ہو رہی ہے اور قے آنے کو ہے۔" },
+      { nl: "duizelig", en: "dizzy", ur: "چکر آنا", pos: "adj", xNl: "Als ik opsta, ben ik duizelig.", xEn: "When I stand up, I feel dizzy.", xUr: "جب میں کھڑا ہوتا ہوں تو مجھے چکر آتے ہیں۔" },
+      { nl: "gezond", en: "healthy", ur: "صحت مند", pos: "adj", xNl: "Groente en fruit zijn gezond.", xEn: "Vegetables and fruit are healthy.", xUr: "سبزیاں اور پھل صحت بخش ہیں۔" },
+      { nl: "allergisch", en: "allergic", ur: "الرجی", pos: "adj", xNl: "Ik ben allergisch voor noten.", xEn: "I am allergic to nuts.", xUr: "مجھے میووں سے الرجی ہے۔" },
+      { nl: "voelen", en: "to feel", ur: "محسوس کرنا", pos: "verb", xNl: "Door de kou kan ik mijn vingers niet voelen.", xEn: "Because of the cold I cannot feel my fingers.", xUr: "سردی کی وجہ سے مجھے اپنی انگلیاں محسوس نہیں ہو رہیں۔" },
+      { nl: "rusten", en: "to rest", ur: "آرام کرنا", pos: "verb", xNl: "U moet een paar dagen rusten.", xEn: "You must rest for a few days.", xUr: "آپ کو چند دن آرام کرنا چاہیے۔" },
+      { nl: "herstellen", en: "to recover", ur: "صحت یاب ہونا", pos: "verb", xNl: "Na de operatie moet hij herstellen.", xEn: "After the operation he has to recover.", xUr: "آپریشن کے بعد اسے صحت یاب ہونا ہے۔" },
+      { nl: "griep", en: "flu", ur: "فلو", pos: "noun", art: "de", pl: "", xNl: "Ik heb griep en blijf in bed.", xEn: "I have the flu and am staying in bed.", xUr: "مجھے فلو ہے اور میں بستر پر رہوں گا۔" },
+      { nl: "tandarts", en: "dentist", ur: "دانتوں کا ڈاکٹر", pos: "noun", art: "de", pl: "tandartsen", xNl: "Ik ga twee keer per jaar naar de tandarts.", xEn: "I go to the dentist twice a year.", xUr: "میں سال میں دو بار دانتوں کے ڈاکٹر کے پاس جاتا ہوں۔" },
+      { nl: "pleister", en: "plaster / band-aid", ur: "پٹی", pos: "noun", art: "de", pl: "pleisters", xNl: "Doe een pleister op de wond.", xEn: "Put a plaster on the wound.", xUr: "زخم پر پٹی لگائیں۔" },
+      { nl: "wond", en: "wound", ur: "زخم", pos: "noun", art: "de", pl: "wonden", xNl: "De wond is bijna dicht.", xEn: "The wound has almost healed.", xUr: "زخم تقریباً بھر گیا ہے۔" },
+      { nl: "ademen", en: "to breathe", ur: "سانس لینا", pos: "verb", xNl: "Probeer rustig te ademen.", xEn: "Try to breathe calmly.", xUr: "آرام سے سانس لینے کی کوشش کریں۔" }
+    ]},
+    { id: "a2-opinions", emoji: "💭", title: { en: "Describing & giving opinions", ur: "رائے دینا اور بیان کرنا" }, words: [
+      { nl: "leuk", en: "nice / fun", ur: "اچھا / مزے دار", pos: "adj", xNl: "Het feest was heel leuk.", xEn: "The party was really fun.", xUr: "پارٹی بہت مزے دار تھی۔" },
+      { nl: "saai", en: "boring", ur: "بورنگ / اکتا دینے والا", pos: "adj", xNl: "De film was saai.", xEn: "The film was boring.", xUr: "فلم بورنگ تھی۔" },
+      { nl: "mooi", en: "beautiful / nice", ur: "خوبصورت", pos: "adj", xNl: "Wat een mooi huis!", xEn: "What a beautiful house!", xUr: "کتنا خوبصورت گھر ہے!" },
+      { nl: "lelijk", en: "ugly", ur: "بدصورت", pos: "adj", xNl: "Ik vind die jas lelijk.", xEn: "I think that coat is ugly.", xUr: "مجھے وہ کوٹ بدصورت لگتا ہے۔" },
+      { nl: "interessant", en: "interesting", ur: "دلچسپ", pos: "adj", xNl: "Het boek is erg interessant.", xEn: "The book is very interesting.", xUr: "کتاب بہت دلچسپ ہے۔" },
+      { nl: "moeilijk", en: "difficult", ur: "مشکل", pos: "adj", xNl: "Nederlands is soms moeilijk.", xEn: "Dutch is sometimes difficult.", xUr: "ڈچ کبھی کبھی مشکل ہوتی ہے۔" },
+      { nl: "makkelijk", en: "easy", ur: "آسان", pos: "adj", xNl: "Deze oefening is makkelijk.", xEn: "This exercise is easy.", xUr: "یہ مشق آسان ہے۔" },
+      { nl: "belangrijk", en: "important", ur: "اہم", pos: "adj", xNl: "Het is belangrijk om op tijd te komen.", xEn: "It is important to arrive on time.", xUr: "وقت پر آنا اہم ہے۔" },
+      { nl: "druk", en: "busy", ur: "مصروف", pos: "adj", xNl: "Ik heb het deze week erg druk.", xEn: "I am very busy this week.", xUr: "میں اس ہفتے بہت مصروف ہوں۔" },
+      { nl: "tevreden", en: "satisfied / content", ur: "مطمئن", pos: "adj", xNl: "Ik ben tevreden met mijn nieuwe baan.", xEn: "I am satisfied with my new job.", xUr: "میں اپنی نئی نوکری سے مطمئن ہوں۔" },
+      { nl: "teleurgesteld", en: "disappointed", ur: "مایوس", pos: "adj", xNl: "Hij is teleurgesteld over de uitslag.", xEn: "He is disappointed about the result.", xUr: "وہ نتیجے سے مایوس ہے۔" },
+      { nl: "jammer", en: "a pity / too bad", ur: "افسوس کی بات", pos: "adj", xNl: "Wat jammer dat je niet kunt komen!", xEn: "What a pity that you cannot come!", xUr: "افسوس کی بات ہے کہ تم نہیں آ سکتے!" }
+    ]},
+    { id: "a2-verbs-2", emoji: "🔁", title: { en: "More common verbs", ur: "مزید عام افعال" }, words: [
+      { nl: "vergeten", en: "to forget", ur: "بھول جانا", pos: "verb", xNl: "Ik ben mijn sleutels vergeten.", xEn: "I have forgotten my keys.", xUr: "میں اپنی چابیاں بھول گیا ہوں۔" },
+      { nl: "onthouden", en: "to remember", ur: "یاد رکھنا", pos: "verb", xNl: "Kun je mijn nummer onthouden?", xEn: "Can you remember my number?", xUr: "کیا تم میرا نمبر یاد رکھ سکتے ہو؟" },
+      { nl: "hopen", en: "to hope", ur: "امید کرنا", pos: "verb", xNl: "Wij hopen op mooi weer.", xEn: "We hope for nice weather.", xUr: "ہمیں اچھے موسم کی امید ہے۔" },
+      { nl: "geloven", en: "to believe", ur: "یقین کرنا", pos: "verb", xNl: "Ik kan het bijna niet geloven.", xEn: "I can hardly believe it.", xUr: "مجھے اس پر یقین ہی نہیں آتا۔" },
+      { nl: "kiezen", en: "to choose", ur: "چننا", pos: "verb", xNl: "Je mag zelf een kleur kiezen.", xEn: "You can choose a colour yourself.", xUr: "تم خود کوئی رنگ چن سکتے ہو۔" },
+      { nl: "verliezen", en: "to lose", ur: "کھو دینا / ہارنا", pos: "verb", xNl: "Ik wil mijn pinpas niet verliezen.", xEn: "I do not want to lose my debit card.", xUr: "میں اپنا ڈیبٹ کارڈ کھونا نہیں چاہتا۔" },
+      { nl: "ontmoeten", en: "to meet", ur: "ملنا", pos: "verb", xNl: "Leuk je te ontmoeten!", xEn: "Nice to meet you!", xUr: "تم سے مل کر خوشی ہوئی!" },
+      { nl: "bezoeken", en: "to visit", ur: "ملنے جانا", pos: "verb", xNl: "Wij gaan oma in het ziekenhuis bezoeken.", xEn: "We are going to visit grandma in the hospital.", xUr: "ہم دادی سے ملنے ہسپتال جا رہے ہیں۔" },
+      { nl: "vertellen", en: "to tell", ur: "بتانا", pos: "verb", xNl: "Kun je mij de weg vertellen?", xEn: "Can you tell me the way?", xUr: "کیا تم مجھے راستہ بتا سکتے ہو؟" },
+      { nl: "antwoorden", en: "to answer", ur: "جواب دینا", pos: "verb", xNl: "Je moet op de vraag antwoorden.", xEn: "You have to answer the question.", xUr: "تمہیں سوال کا جواب دینا ہے۔" },
+      { nl: "lenen", en: "to borrow / lend", ur: "ادھار لینا / دینا", pos: "verb", xNl: "Mag ik je fiets lenen?", xEn: "May I borrow your bicycle?", xUr: "کیا میں تمہاری سائیکل ادھار لے سکتا ہوں؟" },
+      { nl: "huren", en: "to rent", ur: "کرائے پر لینا", pos: "verb", xNl: "Wij willen een appartement huren.", xEn: "We want to rent an apartment.", xUr: "ہم ایک اپارٹمنٹ کرائے پر لینا چاہتے ہیں۔" }
     ]}
   ]
 });
