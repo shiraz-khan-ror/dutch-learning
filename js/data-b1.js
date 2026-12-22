@@ -1,0 +1,123 @@
+// B1 — Intermediate. 8 units, 98 words.
+window.DUTCH_LEVELS = window.DUTCH_LEVELS || [];
+window.DUTCH_LEVELS.push({
+  id: "B1",
+  title: { en: "Intermediate", ur: "درمیانی" },
+  blurb: { en: "Opinions, society, career, health, relationships, abstract verbs, environment and linking words.", ur: "رائے، معاشرہ، کیریئر، صحت، تعلقات، تجریدی افعال، ماحول اور ربط کے الفاظ۔" },
+  units: [
+    { id: "b1-opinions", emoji: "💬", title: { en: "Opinions & discussion", ur: "رائے اور بحث" }, words: [
+      { nl: "mening", en: "opinion", ur: "رائے", pos: "noun", art: "de", pl: "meningen", xNl: "Naar mijn mening is dit goed.", xEn: "In my opinion this is good.", xUr: "میری رائے میں یہ اچھا ہے۔" },
+      { nl: "idee", en: "idea", ur: "خیال", pos: "noun", art: "het", pl: "ideeën", xNl: "Dat is een goed idee.", xEn: "That is a good idea.", xUr: "یہ ایک اچھا خیال ہے۔" },
+      { nl: "voorbeeld", en: "example", ur: "مثال", pos: "noun", art: "het", pl: "voorbeelden", xNl: "Kun je een voorbeeld geven?", xEn: "Can you give an example?", xUr: "کیا آپ ایک مثال دے سکتے ہیں؟" },
+      { nl: "reden", en: "reason", ur: "وجہ", pos: "noun", art: "de", pl: "redenen", xNl: "Wat is de reden?", xEn: "What is the reason?", xUr: "وجہ کیا ہے؟" },
+      { nl: "gevolg", en: "consequence", ur: "نتیجہ", pos: "noun", art: "het", pl: "gevolgen", xNl: "Het gevolg is duidelijk.", xEn: "The consequence is clear.", xUr: "نتیجہ واضح ہے۔" },
+      { nl: "voordeel", en: "advantage", ur: "فائدہ", pos: "noun", art: "het", pl: "voordelen", xNl: "Het voordeel is de prijs.", xEn: "The advantage is the price.", xUr: "فائدہ قیمت ہے۔" },
+      { nl: "nadeel", en: "disadvantage", ur: "نقصان", pos: "noun", art: "het", pl: "nadelen", xNl: "Het nadeel is de afstand.", xEn: "The disadvantage is the distance.", xUr: "نقصان فاصلہ ہے۔" },
+      { nl: "eens", en: "agreeing", ur: "متفق", pos: "other", xNl: "Ik ben het met je eens.", xEn: "I agree with you.", xUr: "میں آپ سے متفق ہوں۔" },
+      { nl: "oneens", en: "disagreeing", ur: "متفق نہیں", pos: "other", xNl: "Ik ben het oneens.", xEn: "I disagree.", xUr: "میں متفق نہیں ہوں۔" },
+      { nl: "misschien", en: "maybe", ur: "شاید", pos: "adv", xNl: "Misschien kom ik later.", xEn: "Maybe I will come later.", xUr: "شاید میں بعد میں آؤں۔" },
+      { nl: "waarschijnlijk", en: "probably", ur: "غالباً", pos: "adv", xNl: "Hij komt waarschijnlijk te laat.", xEn: "He will probably be late.", xUr: "وہ غالباً دیر سے آئے گا۔" },
+      { nl: "volgens mij", en: "in my opinion", ur: "میرے خیال میں", pos: "phrase", xNl: "Volgens mij heeft hij gelijk.", xEn: "In my opinion he is right.", xUr: "میرے خیال میں وہ ٹھیک کہتا ہے۔" }
+    ]},
+    { id: "b1-society", emoji: "🏛️", title: { en: "Society & institutions", ur: "معاشرہ اور ادارے" }, words: [
+      { nl: "overheid", en: "government", ur: "حکومت", pos: "noun", art: "de", pl: "overheden", xNl: "De overheid maakt de wet.", xEn: "The government makes the law.", xUr: "حکومت قانون بناتی ہے۔" },
+      { nl: "wet", en: "law", ur: "قانون", pos: "noun", art: "de", pl: "wetten", xNl: "De wet is streng.", xEn: "The law is strict.", xUr: "قانون سخت ہے۔" },
+      { nl: "recht", en: "right", ur: "حق", pos: "noun", art: "het", pl: "rechten", xNl: "Iedereen heeft recht op onderwijs.", xEn: "Everyone has the right to education.", xUr: "ہر ایک کو تعلیم کا حق ہے۔" },
+      { nl: "vrijheid", en: "freedom", ur: "آزادی", pos: "noun", art: "de", pl: "vrijheden", xNl: "Vrijheid is belangrijk.", xEn: "Freedom is important.", xUr: "آزادی اہم ہے۔" },
+      { nl: "samenleving", en: "society", ur: "معاشرہ", pos: "noun", art: "de", pl: "samenlevingen", xNl: "De samenleving verandert snel.", xEn: "Society is changing quickly.", xUr: "معاشرہ تیزی سے بدل رہا ہے۔" },
+      { nl: "cultuur", en: "culture", ur: "ثقافت", pos: "noun", art: "de", pl: "culturen", xNl: "Nederland heeft een rijke cultuur.", xEn: "The Netherlands has a rich culture.", xUr: "نیدرلینڈز کی ثقافت بھرپور ہے۔" },
+      { nl: "religie", en: "religion", ur: "مذہب", pos: "noun", art: "de", pl: "religies", xNl: "Religie is voor veel mensen belangrijk.", xEn: "Religion is important to many people.", xUr: "مذہب بہت سے لوگوں کے لیے اہم ہے۔" },
+      { nl: "onderwijs", en: "education", ur: "تعلیم", pos: "noun", art: "het", pl: "", xNl: "Het onderwijs is gratis.", xEn: "Education is free.", xUr: "تعلیم مفت ہے۔" },
+      { nl: "gezondheid", en: "health", ur: "صحت", pos: "noun", art: "de", pl: "", xNl: "Gezondheid is het belangrijkste.", xEn: "Health is the most important thing.", xUr: "صحت سب سے اہم ہے۔" },
+      { nl: "milieu", en: "environment", ur: "ماحول", pos: "noun", art: "het", pl: "", xNl: "Wij zorgen voor het milieu.", xEn: "We take care of the environment.", xUr: "ہم ماحول کا خیال رکھتے ہیں۔" },
+      { nl: "economie", en: "economy", ur: "معیشت", pos: "noun", art: "de", pl: "economieën", xNl: "De economie groeit.", xEn: "The economy is growing.", xUr: "معیشت بڑھ رہی ہے۔" },
+      { nl: "politiek", en: "politics", ur: "سیاست", pos: "noun", art: "de", pl: "", xNl: "Politiek is soms saai.", xEn: "Politics is sometimes boring.", xUr: "سیاست کبھی کبھی بورنگ ہوتی ہے۔" }
+    ]},
+    { id: "b1-career", emoji: "📈", title: { en: "Work & career", ur: "کام اور کیریئر" }, words: [
+      { nl: "carrière", en: "career", ur: "کیریئر", pos: "noun", art: "de", pl: "carrières", xNl: "Zij heeft een mooie carrière.", xEn: "She has a fine career.", xUr: "اس کا اچھا کیریئر ہے۔" },
+      { nl: "functie", en: "position / role", ur: "عہدہ", pos: "noun", art: "de", pl: "functies", xNl: "Hij heeft een nieuwe functie.", xEn: "He has a new position.", xUr: "اس کا نیا عہدہ ہے۔" },
+      { nl: "leidinggevende", en: "manager / supervisor", ur: "مینیجر", pos: "noun", art: "de", pl: "leidinggevenden", xNl: "Mijn leidinggevende is tevreden.", xEn: "My manager is satisfied.", xUr: "میرا مینیجر مطمئن ہے۔" },
+      { nl: "verantwoordelijkheid", en: "responsibility", ur: "ذمہ داری", pos: "noun", art: "de", pl: "verantwoordelijkheden", xNl: "Dit is jouw verantwoordelijkheid.", xEn: "This is your responsibility.", xUr: "یہ آپ کی ذمہ داری ہے۔" },
+      { nl: "samenwerken", en: "to cooperate", ur: "مل کر کام کرنا", pos: "verb", xNl: "Wij moeten goed samenwerken.", xEn: "We must cooperate well.", xUr: "ہمیں مل کر اچھا کام کرنا چاہیے۔" },
+      { nl: "overleggen", en: "to consult / discuss", ur: "مشورہ کرنا", pos: "verb", xNl: "Wij overleggen met het team.", xEn: "We consult with the team.", xUr: "ہم ٹیم سے مشورہ کرتے ہیں۔" },
+      { nl: "deadline", en: "deadline", ur: "آخری تاریخ", pos: "noun", art: "de", pl: "deadlines", xNl: "De deadline is vrijdag.", xEn: "The deadline is Friday.", xUr: "آخری تاریخ جمعہ ہے۔" },
+      { nl: "efficiënt", en: "efficient", ur: "مؤثر", pos: "adj", xNl: "Zij werkt efficiënt.", xEn: "She works efficiently.", xUr: "وہ مؤثر طریقے سے کام کرتی ہے۔" },
+      { nl: "uitdaging", en: "challenge", ur: "چیلنج", pos: "noun", art: "de", pl: "uitdagingen", xNl: "Deze baan is een uitdaging.", xEn: "This job is a challenge.", xUr: "یہ نوکری ایک چیلنج ہے۔" },
+      { nl: "ontwikkeling", en: "development", ur: "ترقی", pos: "noun", art: "de", pl: "ontwikkelingen", xNl: "Er is veel ontwikkeling in het bedrijf.", xEn: "There is a lot of development in the company.", xUr: "کمپنی میں بہت ترقی ہو رہی ہے۔" },
+      { nl: "doel", en: "goal", ur: "مقصد", pos: "noun", art: "het", pl: "doelen", xNl: "Wat is je doel?", xEn: "What is your goal?", xUr: "آپ کا مقصد کیا ہے؟" },
+      { nl: "prestatie", en: "performance / achievement", ur: "کارکردگی", pos: "noun", art: "de", pl: "prestaties", xNl: "Zij levert een goede prestatie.", xEn: "She delivers good performance.", xUr: "وہ اچھی کارکردگی دکھاتی ہے۔" }
+    ]},
+    { id: "b1-health", emoji: "🥗", title: { en: "Health & lifestyle", ur: "صحت اور طرز زندگی" }, words: [
+      { nl: "voeding", en: "nutrition / food", ur: "خوراک", pos: "noun", art: "de", pl: "", xNl: "Gezonde voeding is belangrijk.", xEn: "Healthy food is important.", xUr: "صحتمند خوراک اہم ہے۔" },
+      { nl: "beweging", en: "exercise / movement", ur: "حرکت", pos: "noun", art: "de", pl: "bewegingen", xNl: "Beweging is goed voor je.", xEn: "Exercise is good for you.", xUr: "حرکت آپ کے لیے اچھی ہے۔" },
+      { nl: "stress", en: "stress", ur: "ذہنی دباؤ", pos: "noun", art: "de", pl: "", xNl: "Werk geeft veel stress.", xEn: "Work causes a lot of stress.", xUr: "کام بہت ذہنی دباؤ دیتا ہے۔" },
+      { nl: "rust", en: "rest", ur: "آرام", pos: "noun", art: "de", pl: "", xNl: "Je hebt rust nodig.", xEn: "You need rest.", xUr: "آپ کو آرام کی ضرورت ہے۔" },
+      { nl: "verslaving", en: "addiction", ur: "لت", pos: "noun", art: "de", pl: "verslavingen", xNl: "Een verslaving is moeilijk te stoppen.", xEn: "An addiction is hard to stop.", xUr: "لت چھوڑنا مشکل ہے۔" },
+      { nl: "dieet", en: "diet", ur: "ڈائٹ", pos: "noun", art: "het", pl: "diëten", xNl: "Hij volgt een streng dieet.", xEn: "He is on a strict diet.", xUr: "وہ سخت ڈائٹ پر ہے۔" },
+      { nl: "conditie", en: "fitness / condition", ur: "فٹنس", pos: "noun", art: "de", pl: "", xNl: "Zij heeft een goede conditie.", xEn: "She is in good condition.", xUr: "اس کی فٹنس اچھی ہے۔" },
+      { nl: "klacht", en: "complaint / symptom", ur: "شکایت", pos: "noun", art: "de", pl: "klachten", xNl: "Wat is uw klacht?", xEn: "What is your complaint?", xUr: "آپ کی کیا شکایت ہے؟" },
+      { nl: "behandeling", en: "treatment", ur: "علاج", pos: "noun", art: "de", pl: "behandelingen", xNl: "De behandeling duurt twee weken.", xEn: "The treatment takes two weeks.", xUr: "علاج دو ہفتے چلتا ہے۔" },
+      { nl: "medicijn", en: "medicine", ur: "دوا", pos: "noun", art: "het", pl: "medicijnen", xNl: "Neem dit medicijn na het eten.", xEn: "Take this medicine after eating.", xUr: "یہ دوا کھانے کے بعد لیں۔" },
+      { nl: "ziekenhuis", en: "hospital", ur: "ہسپتال", pos: "noun", art: "het", pl: "ziekenhuizen", xNl: "Zij ligt in het ziekenhuis.", xEn: "She is in hospital.", xUr: "وہ ہسپتال میں داخل ہے۔" },
+      { nl: "preventie", en: "prevention", ur: "بچاؤ", pos: "noun", art: "de", pl: "", xNl: "Preventie is beter dan genezen.", xEn: "Prevention is better than cure.", xUr: "بچاؤ علاج سے بہتر ہے۔" }
+    ]},
+    { id: "b1-relationships", emoji: "🤝", title: { en: "Emotions & relationships", ur: "جذبات اور تعلقات" }, words: [
+      { nl: "vertrouwen", en: "trust", ur: "اعتماد", pos: "noun", art: "het", pl: "", xNl: "Vertrouwen is belangrijk in een relatie.", xEn: "Trust is important in a relationship.", xUr: "تعلقات میں اعتماد اہم ہے۔" },
+      { nl: "respect", en: "respect", ur: "عزت", pos: "noun", art: "het", pl: "", xNl: "Wij hebben veel respect voor haar.", xEn: "We have a lot of respect for her.", xUr: "ہمیں اس کی بہت عزت ہے۔" },
+      { nl: "geduld", en: "patience", ur: "صبر", pos: "noun", art: "het", pl: "", xNl: "Hij heeft veel geduld.", xEn: "He has a lot of patience.", xUr: "اس میں بہت صبر ہے۔" },
+      { nl: "ruzie", en: "quarrel / argument", ur: "جھگڑا", pos: "noun", art: "de", pl: "ruzies", xNl: "Zij hebben ruzie over geld.", xEn: "They are arguing about money.", xUr: "ان کا پیسوں پر جھگڑا ہے۔" },
+      { nl: "relatie", en: "relationship", ur: "رشتہ", pos: "noun", art: "de", pl: "relaties", xNl: "Hun relatie is sterk.", xEn: "Their relationship is strong.", xUr: "ان کا رشتہ مضبوط ہے۔" },
+      { nl: "steun", en: "support", ur: "مدد", pos: "noun", art: "de", pl: "", xNl: "Ik heb jouw steun nodig.", xEn: "I need your support.", xUr: "مجھے آپ کی مدد کی ضرورت ہے۔" },
+      { nl: "begrip", en: "understanding", ur: "سمجھ", pos: "noun", art: "het", pl: "", xNl: "Dank je voor je begrip.", xEn: "Thank you for your understanding.", xUr: "آپ کی سمجھ کے لیے شکریہ۔" },
+      { nl: "spijt", en: "regret", ur: "افسوس", pos: "noun", art: "de", pl: "", xNl: "Ik heb spijt van mijn woorden.", xEn: "I regret my words.", xUr: "مجھے اپنے الفاظ پر افسوس ہے۔" },
+      { nl: "trots", en: "proud", ur: "فخر", pos: "adj", xNl: "Hij is trots op zijn dochter.", xEn: "He is proud of his daughter.", xUr: "اسے اپنی بیٹی پر فخر ہے۔" },
+      { nl: "dankbaar", en: "grateful", ur: "شکرگزار", pos: "adj", xNl: "Ik ben je dankbaar.", xEn: "I am grateful to you.", xUr: "میں آپ کا شکرگزار ہوں۔" },
+      { nl: "bezorgd", en: "worried", ur: "فکرمند", pos: "adj", xNl: "Zij is bezorgd over haar moeder.", xEn: "She is worried about her mother.", xUr: "وہ اپنی ماں کے بارے میں فکرمند ہے۔" },
+      { nl: "gewoonte", en: "habit", ur: "عادت", pos: "noun", art: "de", pl: "gewoonten", xNl: "Roken is een slechte gewoonte.", xEn: "Smoking is a bad habit.", xUr: "سگریٹ نوشی ایک بری عادت ہے۔" }
+    ]},
+    { id: "b1-verbs", emoji: "⚙️", title: { en: "Abstract verbs", ur: "تجریدی افعال" }, words: [
+      { nl: "beslissen", en: "to decide", ur: "فیصلہ کرنا", pos: "verb", xNl: "Wij moeten vandaag beslissen.", xEn: "We have to decide today.", xUr: "ہمیں آج فیصلہ کرنا ہے۔" },
+      { nl: "proberen", en: "to try", ur: "کوشش کرنا", pos: "verb", xNl: "Ik probeer Nederlands te spreken.", xEn: "I try to speak Dutch.", xUr: "میں ڈچ بولنے کی کوشش کرتا ہوں۔" },
+      { nl: "veranderen", en: "to change", ur: "بدلنا", pos: "verb", xNl: "De wereld verandert snel.", xEn: "The world is changing quickly.", xUr: "دنیا تیزی سے بدل رہی ہے۔" },
+      { nl: "vergelijken", en: "to compare", ur: "موازنہ کرنا", pos: "verb", xNl: "Wij vergelijken de prijzen.", xEn: "We compare the prices.", xUr: "ہم قیمتوں کا موازنہ کرتے ہیں۔" },
+      { nl: "beseffen", en: "to realise", ur: "سمجھنا", pos: "verb", xNl: "Je moet beseffen dat dit belangrijk is.", xEn: "You must realise that this is important.", xUr: "آپ کو سمجھنا چاہیے کہ یہ اہم ہے۔" },
+      { nl: "ontdekken", en: "to discover", ur: "دریافت کرنا", pos: "verb", xNl: "Wij willen de stad ontdekken.", xEn: "We want to discover the city.", xUr: "ہم شہر دریافت کرنا چاہتے ہیں۔" },
+      { nl: "ontwikkelen", en: "to develop", ur: "تیار کرنا", pos: "verb", xNl: "Zij willen een nieuwe app ontwikkelen.", xEn: "They want to develop a new app.", xUr: "وہ ایک نیا ایپ تیار کرنا چاہتے ہیں۔" },
+      { nl: "bijdragen", en: "to contribute", ur: "حصہ ڈالنا", pos: "verb", xNl: "Iedereen kan bijdragen aan een beter milieu.", xEn: "Everyone can contribute to a better environment.", xUr: "ہر کوئی بہتر ماحول میں حصہ ڈال سکتا ہے۔" },
+      { nl: "voorkomen", en: "to prevent", ur: "روکنا", pos: "verb", xNl: "Wij willen problemen voorkomen.", xEn: "We want to prevent problems.", xUr: "ہم مسائل کو روکنا چاہتے ہیں۔" },
+      { nl: "verwachten", en: "to expect", ur: "توقع کرنا", pos: "verb", xNl: "Ik verwacht een bericht van hem.", xEn: "I expect a message from him.", xUr: "مجھے اس سے ایک پیغام کی توقع ہے۔" },
+      { nl: "bereiken", en: "to reach / achieve", ur: "حاصل کرنا", pos: "verb", xNl: "Wij willen ons doel bereiken.", xEn: "We want to achieve our goal.", xUr: "ہم اپنا مقصد حاصل کرنا چاہتے ہیں۔" },
+      { nl: "oplossen", en: "to solve", ur: "حل کرنا", pos: "verb", xNl: "Kun je dit probleem oplossen?", xEn: "Can you solve this problem?", xUr: "کیا آپ یہ مسئلہ حل کر سکتے ہیں؟" },
+      { nl: "bespreken", en: "to discuss", ur: "بحث کرنا", pos: "verb", xNl: "Wij bespreken het plan morgen.", xEn: "We will discuss the plan tomorrow.", xUr: "ہم کل منصوبے پر بحث کریں گے۔" },
+      { nl: "twijfelen", en: "to doubt", ur: "شک کرنا", pos: "verb", xNl: "Ik twijfel over de beslissing.", xEn: "I doubt the decision.", xUr: "مجھے فیصلے پر شک ہے۔" }
+    ]},
+    { id: "b1-environment", emoji: "🌍", title: { en: "Environment & global issues", ur: "ماحول اور عالمی مسائل" }, words: [
+      { nl: "klimaat", en: "climate", ur: "آب و ہوا", pos: "noun", art: "het", pl: "klimaten", xNl: "Het klimaat verandert.", xEn: "The climate is changing.", xUr: "آب و ہوا بدل رہی ہے۔" },
+      { nl: "energie", en: "energy", ur: "توانائی", pos: "noun", art: "de", pl: "", xNl: "Wij gebruiken te veel energie.", xEn: "We use too much energy.", xUr: "ہم بہت زیادہ توانائی استعمال کرتے ہیں۔" },
+      { nl: "afval", en: "waste", ur: "کچرا", pos: "noun", art: "het", pl: "", xNl: "Het afval is een groot probleem.", xEn: "Waste is a big problem.", xUr: "کچرا ایک بڑا مسئلہ ہے۔" },
+      { nl: "vervuiling", en: "pollution", ur: "آلودگی", pos: "noun", art: "de", pl: "", xNl: "Vervuiling is slecht voor de gezondheid.", xEn: "Pollution is bad for health.", xUr: "آلودگی صحت کے لیے مضر ہے۔" },
+      { nl: "duurzaam", en: "sustainable", ur: "پائیدار", pos: "adj", xNl: "Ons huis is duurzaam.", xEn: "Our house is sustainable.", xUr: "ہمارا گھر پائیدار ہے۔" },
+      { nl: "verbruiken", en: "to consume", ur: "استعمال کرنا", pos: "verb", xNl: "Wij verbruiken veel water.", xEn: "We consume a lot of water.", xUr: "ہم بہت زیادہ پانی استعمال کرتے ہیں۔" },
+      { nl: "besparen", en: "to save", ur: "بچانا", pos: "verb", xNl: "Wij willen geld besparen.", xEn: "We want to save money.", xUr: "ہم پیسے بچانا چاہتے ہیں۔" },
+      { nl: "opwarming", en: "warming", ur: "گرمی بڑھنا", pos: "noun", art: "de", pl: "", xNl: "De opwarming van de aarde is een groot probleem.", xEn: "The warming of the earth is a big problem.", xUr: "زمین کا گرم ہونا ایک بڑا مسئلہ ہے۔" },
+      { nl: "zeespiegel", en: "sea level", ur: "سطح سمندر", pos: "noun", art: "de", pl: "zeespiegels", xNl: "De zeespiegel stijgt.", xEn: "The sea level is rising.", xUr: "سطح سمندر بلند ہو رہی ہے۔" },
+      { nl: "droogte", en: "drought", ur: "خشک سالی", pos: "noun", art: "de", pl: "droogtes", xNl: "Door de droogte is er weinig water.", xEn: "Because of the drought there is little water.", xUr: "خشک سالی کی وجہ سے پانی کم ہے۔" },
+      { nl: "overstroming", en: "flood", ur: "سیلاب", pos: "noun", art: "de", pl: "overstromingen", xNl: "De overstroming heeft veel schade veroorzaakt.", xEn: "The flood caused a lot of damage.", xUr: "سیلاب نے بہت نقصان کیا ہے۔" },
+      { nl: "maatregel", en: "measure", ur: "اقدام", pos: "noun", art: "de", pl: "maatregelen", xNl: "De regering neemt een maatregel.", xEn: "The government takes a measure.", xUr: "حکومت ایک اقدام اٹھاتی ہے۔" }
+    ]},
+    { id: "b1-linkers", emoji: "🔗", title: { en: "Linking words & phrases", ur: "ربط کے الفاظ" }, words: [
+      { nl: "eigenlijk", en: "actually", ur: "دراصل", pos: "adv", xNl: "Eigenlijk heb ik geen tijd.", xEn: "Actually I have no time.", xUr: "دراصل میرے پاس وقت نہیں ہے۔" },
+      { nl: "trouwens", en: "by the way", ur: "ویسے", pos: "adv", xNl: "Trouwens, ik heb je boek.", xEn: "By the way, I have your book.", xUr: "ویسے، میرے پاس آپ کی کتاب ہے۔" },
+      { nl: "daarom", en: "that is why / therefore", ur: "اس لیے", pos: "adv", xNl: "Het regent, daarom blijf ik thuis.", xEn: "It is raining, that is why I am staying home.", xUr: "بارش ہو رہی ہے، اس لیے میں گھر رہوں گا۔" },
+      { nl: "hoewel", en: "although", ur: "اگرچہ", pos: "other", xNl: "Hoewel het koud is, ga ik wandelen.", xEn: "Although it is cold, I am going for a walk.", xUr: "اگرچہ سردی ہے، میں ٹہلنے جاؤں گا۔" },
+      { nl: "terwijl", en: "while", ur: "جبکہ", pos: "other", xNl: "Ik luister naar muziek terwijl ik werk.", xEn: "I listen to music while I work.", xUr: "میں کام کرتے ہوئے موسیقی سنتا ہوں۔" },
+      { nl: "ondertussen", en: "meanwhile", ur: "اس دوران", pos: "adv", xNl: "Ondertussen kook ik het eten.", xEn: "Meanwhile I am cooking the food.", xUr: "اس دوران میں کھانا پکاتا ہوں۔" },
+      { nl: "toch", en: "yet / still", ur: "پھر بھی", pos: "adv", xNl: "Het is duur, maar ik koop het toch.", xEn: "It is expensive, but I am buying it anyway.", xUr: "یہ مہنگا ہے، پھر بھی میں اسے خریدوں گا۔" },
+      { nl: "bovendien", en: "moreover / besides", ur: "مزید برآں", pos: "adv", xNl: "Het is duur; bovendien hebben we geen tijd.", xEn: "It is expensive; besides, we have no time.", xUr: "یہ مہنگا ہے؛ مزید برآں ہمارے پاس وقت نہیں ہے۔" },
+      { nl: "kortom", en: "in short", ur: "الغرض", pos: "adv", xNl: "Kortom, het plan is goed.", xEn: "In short, the plan is good.", xUr: "الغرض، منصوبہ اچھا ہے۔" },
+      { nl: "wat mij betreft", en: "as far as I am concerned", ur: "جہاں تک میرا تعلق ہے", pos: "phrase", xNl: "Wat mij betreft kunnen we beginnen.", xEn: "As far as I am concerned, we can begin.", xUr: "جہاں تک میرا تعلق ہے، ہم شروع کر سکتے ہیں۔" },
+      { nl: "het maakt niet uit", en: "it does not matter", ur: "اس سے کوئی فرق نہیں پڑتا", pos: "phrase", xNl: "Het maakt niet uit hoe laat je komt.", xEn: "It does not matter what time you come.", xUr: "اس سے کوئی فرق نہیں پڑتا کہ آپ کتنی دیر سے آئیں۔" },
+      { nl: "aan de ene kant", en: "on the one hand", ur: "ایک طرف", pos: "phrase", xNl: "Aan de ene kant is het handig.", xEn: "On the one hand it is handy.", xUr: "ایک طرف یہ آسان ہے۔" }
+    ]}
+  ]
+});

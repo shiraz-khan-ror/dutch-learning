@@ -1,0 +1,108 @@
+# AGENTS.md — Taalmaatje (Dutch-learning app)
+
+Project memory for AI assistants working on this app. Read this first, then `README.md` for the user-facing guide.
+
+## What this is
+
+**Taalmaatje** is a standalone Dutch-learning web app for learning Dutch from **English and Urdu**, CEFR **A0–B1**. It is fully built and verified (as of 2026-12-22); there is no pending work unless the user asks for changes or additions.
+
+- Location: `/Users/shiraz/projects/dutch-learning`
+- Not a git repo, no build step, no `package.json`, no dependencies.
+- Unrelated to `/Users/shiraz/projects/webapp` (the Appical Rails repo) and `/Users/shiraz/projects/translator`. Do not mix changes across these projects.
+- User preference: build/change things in **small pieces** (small edits and short responses, not giant rewrites).
+
+## Run it
+
+- Open `index.html` directly (`file://` works, including `localStorage`), or
+- From the project folder: `python3 -m http.server 8080` → http://localhost:8080/
+- A server was left running on port 8080 in the last session (`pkill -f "http.server 8080"` stops it).
+
+## Features
+
+- **Pages** (hash routes): `#/` home, `#/level/:id` (e.g. `#/level/A0`), `#/words`, `#/practice`, `#/progress`.
+  - Query params: words `?level=A1` / `?unit=a0-food`; practice `?mode=quiz&scope=level:A0`; progress `?focus=settings`.
+  - Settings live inline on the Progress page (`#settings` anchor). The top-bar gear goes to `#/progress?focus=settings` or scrolls to settings.
+- **Word data**: 376 words, 31 units, 4 levels — A0: 7 units / 86 words, A1: 8 / 96, A2: 8 / 96, B1: 8 / 98.
+  - Each word: Dutch (`nl`), English (`en`), Urdu (`ur`), part of speech (`pos`), optional article `art` (`de`/`het`) and plural `pl`, trilingual example (`xNl`, `xEn`, `xUr`). `full` = `art + " " + nl` for nouns with an article, otherwise `nl`.
+  - Data lives in `js/data-a0.js`, `js/data-a1.js`, `js/data-a2.js`, `js/data-b1.js`; each pushes onto `window.DUTCH_LEVELS`. Word IDs are generated as `<unit-id>-<index>`; keep unit IDs unique and Dutch headwords unique.
+  - `README.md` documents the vocab entry format.
+- **6 practice modes** (`SESSION_LENGTH` in `js/session.js`):
+  - `flashcards` (up to 20): reveal both translations + example, grade Again / Hard / Good / Easy.
+  - `quiz` (10): mixed multiple choice (meaning both ways, listening, fill-in-the-blank sentence).
+  - `listening` (10): hear Dutch, pick meaning or spelling.
+  - `typing` (10): see English or Urdu (or a gapped sentence) and type the Dutch; article optional, case/accent-insensitive; "Don't know" works with an empty input.
+  - `match` (up to 18 words): rounds of 6 pairs (Dutch ↔ meaning); unit scope (12 words) = 2 rounds; pairs deduplicated by meaning; match has no 1–4 keyboard shortcuts.
+  - `smart` (12): due reviews from any level first, then weak learning words and new words from the recommended level; unseen words become flashcards, seen words become quiz questions. If nothing is due, practice "Due for review (0)" falls back to fresh words after a notice.
+- **Home quick tiles** start sessions scoped as expected (smart = smart 12, quiz = A0 scoped, etc.).
+- **Words page**: search Dutch/English/Urdu + example sentences, accent-insensitive (`carriere` finds `de carrière`), level chips and unit select, load more (12 at a time).
+- **Progress page**: overall mastery ring, per-level rows, recent sessions, settings (speech rate 1× / 0.6×, autoplay, sound effects, voice test, reset progress, interface language).
+
+## Interface language (EN / UR)
+
+- `js/i18n.js`: `App.i18n` dictionaries `en` and `ur` — **177 keys each, kept in sync** (including `hero_cta_due_one` for due = 1). `App.t(key, vars)`, `App.esc`, `App.ur`, `App.isUr`.
+- Urdu mode sets `<html lang="ur" dir="rtl">`, `body.ui-ur` and Noto Nastaliq Urdu; Dutch text stays LTR in a Latin font. Meanings are always shown in both English and Urdu.
+- Dynamic keys: `pos_*` (phrase, other, noun, num, adj, adv, verb), `mode_*` / `mode_*_desc` / `session_*` (flashcards, quiz, listening, typing, match, smart), `grade_*`, `prompt_*` are all present.
+- If adding i18n keys, add them to **both** `en` and `ur`.
+
+## Audio (`js/speech.js`)
+
+- Dutch TTS via Web Speech API, voice preference `nl-NL` → `nl-BE` → any `nl` voice; normal and 0.6× slow; `App.speech.hasDutch()`, `App.speech.init()`, `App.fx` for subtle Web Audio effects.
+- If no Dutch voice exists, listening questions drop `listen-*` types, show the word as text, and a notice banner explains why. Test fallback by stubbing `App.speech.hasDutch = () => false` before opening a listening session.
+- Headless Chrome on this machine reports a Dutch voice ("Xander"), so listening exercises real `listen-*` questions there.
+
+## Progress / SRS (`js/store.js`)
+
+- Persisted in `localStorage` under `taalmaatje.v1`; `store.resetProgress()` preserves `uiLang` and `settings`; reset from UI shows a toast.
+- SRS boxes `0–6`, intervals in minutes `[5, 1d, 3d, 7d, 14d, 30d, 60d]`; mastered = box ≥ 4. `gradeWord(id, grade, now?)`: `good` +1 box, `easy` +2 capped at 6, `hard` stays, `again` (wrong) resets to box 0. In quizzes/typing a wrong answer grades `again`.
+- XP: MCQ correct +10, typing correct +12, match pair +3 first try / +1 after a mistake, flashcards again 0 / hard 3 / good 5 / easy 6. Daily goal 50 XP, streak, recent sessions log.
+- `catalog()` returns `{ levels, words, units, byId, unitById, levelById }`; `levelById` records carry resolved `units` and `wordIds` (bug fixed once — keep them populated; level cards/statistics and level-scoped `pickWords` depend on them).
+- `recommendedLevel()` = first level with < ~90% mastery; smart sessions use it for new words.
+- Session results "Back to home" calls `exit()` then sets `location.hash = "#/"` if needed — keep this so sessions started from level/practice pages return home.
+
+## Key files
+
+```
+index.html                  # loads fonts, css, then classic scripts in order: data-a0..b1 → i18n → speech → store → questions → session → app
+css/styles.css              # all styles incl. RTL/Urdu and responsive; .session-progress .bar needs display:block
+js/data-a0.js … data-b1.js  # vocabulary
+js/i18n.js                  # EN/UR strings + helpers
+js/speech.js                # App.speech (nl-NL TTS) + App.fx
+js/store.js                 # catalog, localStorage, SRS, XP, selection
+js/questions.js             # norm/checkTyping/blankExample/exampleContains/distractors/questionTypes/makeQuestion
+js/session.js               # session engine, keyboard shortcuts, results
+js/app.js                   # shell, icons (App.icons initialized at top — keep `App.icons = App.icons || {}`), routing, pages, settings, overlay
+test/validate-data.js       # node test/validate-data.js  → "Data OK" + 12 expected soft warnings
+test/logic.test.js          # node test/logic.test.js     → 18 passing tests
+README.md                   # user-facing docs
+```
+
+- Scripts are classic IIFEs sharing `window.App` (no ES modules, no bundler) so `file://` works. Keep it that way.
+- Escaping user-visible data goes through `App.esc`.
+
+## Tests & verification
+
+- `node test/validate-data.js` → `Data OK`. The 12 warnings are expected: example sentences for some verbs use a conjugated form instead of the infinitive (e.g. "Zij werkt…") and `oog` doesn't literally appear in its example; those words simply fall back to other question types (they don't break fill-in-the-blank). Don't treat them as failures.
+- `node test/logic.test.js` → 18 tests passed (catalog, SRS, XP/streak, settings/reset/persistence, `pickWords`, `smartWordIds`, `recommendedLevel`, typing normalization, blank example, distractors, question types, `makeQuestion`, typing prompts).
+- `node --check js/*.js` for syntax.
+- Browser smoke tests were run with headless Google Chrome + `dev-browser` (managed Chromium is broken on this machine):
+  - Launch: `"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --remote-debugging-port=9222 --user-data-dir=<temp dir> --no-first-run --no-default-browser-check --disable-gpu --log-level=3 about:blank` (background), then `dev-browser --connect http://127.0.0.1:9222 --timeout 70 <<'EOF' ... EOF`.
+  - Gotchas: native `window.confirm` blocks the page/dev-browser script — stub `window.confirm = () => true` (or capture the message) before triggering exit/Esc/reset. Chrome heuristically caches JS/CSS; restart Chrome with a fresh profile after edits. `fullPage` screenshots misplace fixed/sticky elements (use viewport screenshots for topbar/bottom nav/session overlay). Keep each dev-browser script under ~60s.
+  - Tested desktop (1280×900) and mobile (390×844, no horizontal overflow on any page or session), Urdu RTL UI, no-voice fallback, keyboard shortcuts (`1`–`4` select/grade, `Enter` reveal/advance, `Esc` exit with confirm), `file://` loading with working `localStorage`, deep links.
+  - Always pick up `session.js`/`app.js`/`store.js` bugs found this way and re-run `node --check` + both test scripts afterwards.
+
+## Verified behaviours / don't regress
+
+- `App.icons` must be initialized before use (`const icons = (App.icons = App.icons || {});`).
+- Typing "Don't know" submits blank (`submitTyping(task, "", true)`), and blank Enter alone does nothing.
+- Session progress bar has non-zero height (`.session-progress .bar { display: block; height: 10px; ... }`).
+- Results "Back to home" returns to `#/` and hides the overlay.
+- Hero CTA uses singular `hero_cta_due_one` when due = 1 ("Review 1 due word" / "1 لفظ دہرائیں").
+- Exit with 0 answers closes immediately; with ≥1 answer asks `window.confirm` with message from `t("session_leave")`.
+- Smart scope hides the scope picker (shows a smart banner); quiz/other modes show 7 scope options; "due" with 0 due shows a notice and falls back to fresh words.
+- Reset progress keeps language + settings and shows the toast "Progress reset" / "پیش رفت مٹا دی گئی".
+- `index.html` script order matters (data → i18n → speech → store → questions → session → app).
+
+## Possible next steps (only if asked)
+
+- Add more vocabulary/units/levels or richer example sentences (fix warnings only if the user wants exact-infinitives in examples).
+- Any new content/feature work should stay zero-build and be tested with both node tests plus a quick headless browser smoke test.

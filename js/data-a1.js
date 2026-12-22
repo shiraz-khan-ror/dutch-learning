@@ -1,0 +1,121 @@
+// A1 — Beginner. 8 units, 96 words.
+window.DUTCH_LEVELS = window.DUTCH_LEVELS || [];
+window.DUTCH_LEVELS.push({
+  id: "A1",
+  title: { en: "Beginner", ur: "ابتدائی" },
+  blurb: { en: "Describe people, daily verbs, the town, weather, body parts, clothes and eating out.", ur: "لوگوں کا تعارف، روزمرہ کے افعال، شہر، موسم، جسم کے اعضا، کپڑے اور باہر کھانا۔" },
+  units: [
+    { id: "a1-people", emoji: "🧑", title: { en: "Describing people", ur: "لوگوں کی صفات" }, words: [
+      { nl: "man", en: "man", ur: "آدمی", pos: "noun", art: "de", pl: "mannen", xNl: "De man is lang.", xEn: "The man is tall.", xUr: "آدمی لمبا ہے۔" },
+      { nl: "vrouw", en: "woman", ur: "عورت", pos: "noun", art: "de", pl: "vrouwen", xNl: "De vrouw werkt in het ziekenhuis.", xEn: "The woman works in the hospital.", xUr: "عورت ہسپتال میں کام کرتی ہے۔" },
+      { nl: "jongen", en: "boy", ur: "لڑکا", pos: "noun", art: "de", pl: "jongens", xNl: "De jongen speelt voetbal.", xEn: "The boy plays football.", xUr: "لڑکا فٹبال کھیل رہا ہے۔" },
+      { nl: "meisje", en: "girl", ur: "لڑکی", pos: "noun", art: "het", pl: "meisjes", xNl: "Het meisje zingt een lied.", xEn: "The girl sings a song.", xUr: "لڑکی گانا گا رہی ہے۔" },
+      { nl: "groot", en: "big", ur: "بڑا", pos: "adj", xNl: "Ons huis is groot.", xEn: "Our house is big.", xUr: "ہمارا گھر بڑا ہے۔" },
+      { nl: "klein", en: "small", ur: "چھوٹا", pos: "adj", xNl: "De baby is klein.", xEn: "The baby is small.", xUr: "بچہ چھوٹا ہے۔" },
+      { nl: "oud", en: "old", ur: "بوڑھا / پرانا", pos: "adj", xNl: "Mijn opa is oud.", xEn: "My grandfather is old.", xUr: "میرے دادا بوڑھے ہیں۔" },
+      { nl: "jong", en: "young", ur: "جوان", pos: "adj", xNl: "Zij is nog jong.", xEn: "She is still young.", xUr: "وہ ابھی جوان ہے۔" },
+      { nl: "lang", en: "tall / long", ur: "لمبا", pos: "adj", xNl: "Mijn broer is lang.", xEn: "My brother is tall.", xUr: "میرا بھائی لمبا ہے۔" },
+      { nl: "kort", en: "short", ur: "مختصر", pos: "adj", xNl: "Het verhaal is kort.", xEn: "The story is short.", xUr: "کہانی مختصر ہے۔" },
+      { nl: "aardig", en: "kind / nice", ur: "مہربان", pos: "adj", xNl: "De leraar is aardig.", xEn: "The teacher is kind.", xUr: "استاد مہربان ہیں۔" },
+      { nl: "moe", en: "tired", ur: "تھکا ہوا", pos: "adj", xNl: "Ik ben moe na het werk.", xEn: "I am tired after work.", xUr: "میں کام کے بعد تھکا ہوا ہوں۔" }
+    ]},
+    { id: "a1-verbs", emoji: "🏃", title: { en: "Everyday verbs", ur: "روزمرہ کے افعال" }, words: [
+      { nl: "gaan", en: "to go", ur: "جانا", pos: "verb", xNl: "Ik wil naar huis gaan.", xEn: "I want to go home.", xUr: "میں گھر جانا چاہتا ہوں۔" },
+      { nl: "komen", en: "to come", ur: "آنا", pos: "verb", xNl: "Kun je morgen komen?", xEn: "Can you come tomorrow?", xUr: "کیا تم کل آ سکتے ہو؟" },
+      { nl: "eten", en: "to eat", ur: "کھانا", pos: "verb", xNl: "Wij gaan samen eten.", xEn: "We are going to eat together.", xUr: "ہم مل کر کھانا کھائیں گے۔" },
+      { nl: "drinken", en: "to drink", ur: "پینا", pos: "verb", xNl: "Wil je iets drinken?", xEn: "Would you like something to drink?", xUr: "کیا تم کچھ پینا چاہو گے؟" },
+      { nl: "slapen", en: "to sleep", ur: "سونا", pos: "verb", xNl: "Ik moet vroeg slapen.", xEn: "I have to sleep early.", xUr: "مجھے جلدی سونا ہے۔" },
+      { nl: "werken", en: "to work", ur: "کام کرنا", pos: "verb", xNl: "Zij werkt in een winkel.", xEn: "She works in a shop.", xUr: "وہ ایک دکان میں کام کرتی ہے۔" },
+      { nl: "wonen", en: "to live / reside", ur: "رہنا", pos: "verb", xNl: "Wij wonen in Amsterdam.", xEn: "We live in Amsterdam.", xUr: "ہم ایمسٹرڈیم میں رہتے ہیں۔" },
+      { nl: "spreken", en: "to speak", ur: "بولنا", pos: "verb", xNl: "Spreekt u Engels?", xEn: "Do you speak English?", xUr: "کیا آپ انگریزی بولتے ہیں؟" },
+      { nl: "lezen", en: "to read", ur: "پڑھنا", pos: "verb", xNl: "Hij leest de krant.", xEn: "He reads the newspaper.", xUr: "وہ اخبار پڑھتا ہے۔" },
+      { nl: "schrijven", en: "to write", ur: "لکھنا", pos: "verb", xNl: "Ik schrijf een brief.", xEn: "I am writing a letter.", xUr: "میں ایک خط لکھ رہا ہوں۔" },
+      { nl: "kijken", en: "to look / watch", ur: "دیکھنا", pos: "verb", xNl: "Wij kijken televisie.", xEn: "We watch television.", xUr: "ہم ٹیلی ویژن دیکھتے ہیں۔" },
+      { nl: "luisteren", en: "to listen", ur: "سننا", pos: "verb", xNl: "Luister je naar muziek?", xEn: "Are you listening to music?", xUr: "کیا تم موسیقی سنتے ہو؟" }
+    ]},
+    { id: "a1-town", emoji: "🏙️", title: { en: "Around town", ur: "شہر میں" }, words: [
+      { nl: "stad", en: "city", ur: "شہر", pos: "noun", art: "de", pl: "steden", xNl: "De stad is druk.", xEn: "The city is busy.", xUr: "شہر مصروف ہے۔" },
+      { nl: "dorp", en: "village", ur: "گاؤں", pos: "noun", art: "het", pl: "dorpen", xNl: "Het dorp is klein.", xEn: "The village is small.", xUr: "گاؤں چھوٹا ہے۔" },
+      { nl: "straat", en: "street", ur: "گلی", pos: "noun", art: "de", pl: "straten", xNl: "De straat is stil.", xEn: "The street is quiet.", xUr: "گلی خاموش ہے۔" },
+      { nl: "winkel", en: "shop", ur: "دکان", pos: "noun", art: "de", pl: "winkels", xNl: "De winkel is vandaag dicht.", xEn: "The shop is closed today.", xUr: "دکان آج بند ہے۔" },
+      { nl: "markt", en: "market", ur: "بازار", pos: "noun", art: "de", pl: "markten", xNl: "De markt is elke zaterdag.", xEn: "The market is every Saturday.", xUr: "بازار ہر ہفتے ہوتا ہے۔" },
+      { nl: "station", en: "station", ur: "اسٹیشن", pos: "noun", art: "het", pl: "stations", xNl: "Het station is dichtbij.", xEn: "The station is nearby.", xUr: "اسٹیشن قریب ہے۔" },
+      { nl: "trein", en: "train", ur: "ٹرین", pos: "noun", art: "de", pl: "treinen", xNl: "De trein is op tijd.", xEn: "The train is on time.", xUr: "ٹرین وقت پر ہے۔" },
+      { nl: "bus", en: "bus", ur: "بس", pos: "noun", art: "de", pl: "bussen", xNl: "De bus komt eraan.", xEn: "The bus is coming.", xUr: "بس آ رہی ہے۔" },
+      { nl: "fiets", en: "bicycle", ur: "سائیکل", pos: "noun", art: "de", pl: "fietsen", xNl: "Mijn fiets is nieuw.", xEn: "My bicycle is new.", xUr: "میری سائیکل نئی ہے۔" },
+      { nl: "auto", en: "car", ur: "گاڑی", pos: "noun", art: "de", pl: "auto's", xNl: "De auto staat voor het huis.", xEn: "The car is in front of the house.", xUr: "گاڑی گھر کے سامنے کھڑی ہے۔" },
+      { nl: "park", en: "park", ur: "پارک", pos: "noun", art: "het", pl: "parken", xNl: "Wij wandelen in het park.", xEn: "We walk in the park.", xUr: "ہم پارک میں ٹہلتے ہیں۔" },
+      { nl: "supermarkt", en: "supermarket", ur: "سپر مارکیٹ", pos: "noun", art: "de", pl: "supermarkten", xNl: "De supermarkt is open.", xEn: "The supermarket is open.", xUr: "سپر مارکیٹ کھلی ہے۔" }
+    ]},
+    { id: "a1-time", emoji: "⏰", title: { en: "Time & routines", ur: "وقت اور معمول" }, words: [
+      { nl: "morgen", en: "tomorrow", ur: "کل (آنے والا)", pos: "adv", xNl: "Tot morgen!", xEn: "See you tomorrow!", xUr: "کل ملتے ہیں!" },
+      { nl: "gisteren", en: "yesterday", ur: "کل (گزرا ہوا)", pos: "adv", xNl: "Gisteren was ik ziek.", xEn: "Yesterday I was ill.", xUr: "کل میں بیمار تھا۔" },
+      { nl: "avond", en: "evening", ur: "شام", pos: "noun", art: "de", pl: "avonden", xNl: "In de avond kijk ik tv.", xEn: "In the evening I watch TV.", xUr: "شام کو میں ٹی وی دیکھتا ہوں۔" },
+      { nl: "ochtend", en: "morning", ur: "صبح", pos: "noun", art: "de", pl: "ochtenden", xNl: "In de ochtend drink ik koffie.", xEn: "In the morning I drink coffee.", xUr: "صبح میں کافی پیتا ہوں۔" },
+      { nl: "middag", en: "afternoon / noon", ur: "دوپہر", pos: "noun", art: "de", pl: "middagen", xNl: "In de middag eet ik brood.", xEn: "In the afternoon I eat bread.", xUr: "دوپہر میں روٹی کھاتا ہوں۔" },
+      { nl: "nacht", en: "night", ur: "رات", pos: "noun", art: "de", pl: "nachten", xNl: "De nacht is stil.", xEn: "The night is quiet.", xUr: "رات خاموش ہے۔" },
+      { nl: "uur", en: "hour / o'clock", ur: "گھنٹہ", pos: "noun", art: "het", pl: "uren", xNl: "De les duurt een uur.", xEn: "The lesson lasts an hour.", xUr: "سبق ایک گھنٹہ چلتا ہے۔" },
+      { nl: "minuut", en: "minute", ur: "منٹ", pos: "noun", art: "de", pl: "minuten", xNl: "Wacht een minuut.", xEn: "Wait a minute.", xUr: "ایک منٹ انتظار کریں۔" },
+      { nl: "vroeg", en: "early", ur: "سویرے", pos: "adv", xNl: "Ik sta vroeg op.", xEn: "I get up early.", xUr: "میں سویرے اٹھتا ہوں۔" },
+      { nl: "laat", en: "late", ur: "دیر سے", pos: "adv", xNl: "Sorry, ik ben laat.", xEn: "Sorry, I am late.", xUr: "معاف کیجیے، مجھے دیر ہو گئی۔" },
+      { nl: "altijd", en: "always", ur: "ہمیشہ", pos: "adv", xNl: "Zij drinkt altijd thee.", xEn: "She always drinks tea.", xUr: "وہ ہمیشہ چائے پیتی ہے۔" },
+      { nl: "nooit", en: "never", ur: "کبھی نہیں", pos: "adv", xNl: "Ik drink nooit koffie.", xEn: "I never drink coffee.", xUr: "میں کبھی کافی نہیں پیتا۔" }
+    ]},
+    { id: "a1-weather", emoji: "🌦️", title: { en: "Weather & seasons", ur: "موسم اور فصلیں" }, words: [
+      { nl: "weer", en: "weather", ur: "موسم", pos: "noun", art: "het", pl: "", xNl: "Het weer is vandaag mooi.", xEn: "The weather is nice today.", xUr: "آج موسم اچھا ہے۔" },
+      { nl: "zon", en: "sun", ur: "سورج", pos: "noun", art: "de", pl: "zonnen", xNl: "De zon schijnt.", xEn: "The sun is shining.", xUr: "سورج چمک رہا ہے۔" },
+      { nl: "regen", en: "rain", ur: "بارش", pos: "noun", art: "de", pl: "", xNl: "De regen is koud.", xEn: "The rain is cold.", xUr: "بارش ٹھنڈی ہے۔" },
+      { nl: "wind", en: "wind", ur: "ہوا", pos: "noun", art: "de", pl: "winden", xNl: "De wind is sterk.", xEn: "The wind is strong.", xUr: "ہوا تیز ہے۔" },
+      { nl: "sneeuw", en: "snow", ur: "برف", pos: "noun", art: "de", pl: "", xNl: "De sneeuw is wit.", xEn: "The snow is white.", xUr: "برف سفید ہے۔" },
+      { nl: "wolk", en: "cloud", ur: "بادل", pos: "noun", art: "de", pl: "wolken", xNl: "De wolk is grijs.", xEn: "The cloud is grey.", xUr: "بادل سرمئی ہے۔" },
+      { nl: "warm", en: "warm", ur: "گرم", pos: "adj", xNl: "Het is warm vandaag.", xEn: "It is warm today.", xUr: "آج گرمی ہے۔" },
+      { nl: "koud", en: "cold", ur: "ٹھنڈا", pos: "adj", xNl: "Het water is koud.", xEn: "The water is cold.", xUr: "پانی ٹھنڈا ہے۔" },
+      { nl: "zomer", en: "summer", ur: "گرمیوں", pos: "noun", art: "de", pl: "zomers", xNl: "In de zomer is het warm.", xEn: "In summer it is warm.", xUr: "گرمیوں میں موسم گرم ہوتا ہے۔" },
+      { nl: "winter", en: "winter", ur: "سردیاں", pos: "noun", art: "de", pl: "winters", xNl: "De winter is koud.", xEn: "The winter is cold.", xUr: "سردیاں ٹھنڈی ہوتی ہیں۔" },
+      { nl: "lente", en: "spring", ur: "بہار", pos: "noun", art: "de", pl: "lentes", xNl: "In de lente bloeien de bloemen.", xEn: "In spring the flowers bloom.", xUr: "بہار میں پھول کھلتے ہیں۔" },
+      { nl: "herfst", en: "autumn", ur: "خزاں", pos: "noun", art: "de", pl: "herfsten", xNl: "In de herfst regent het veel.", xEn: "In autumn it rains a lot.", xUr: "خزاں میں بہت بارش ہوتی ہے۔" }
+    ]},
+    { id: "a1-body", emoji: "🫀", title: { en: "Body & health", ur: "جسم اور صحت" }, words: [
+      { nl: "hoofd", en: "head", ur: "سر", pos: "noun", art: "het", pl: "hoofden", xNl: "Mijn hoofd doet pijn.", xEn: "My head hurts.", xUr: "میرے سر میں درد ہے۔" },
+      { nl: "hand", en: "hand", ur: "ہاتھ", pos: "noun", art: "de", pl: "handen", xNl: "Was je handen.", xEn: "Wash your hands.", xUr: "اپنے ہاتھ دھوؤ۔" },
+      { nl: "oog", en: "eye", ur: "آنکھ", pos: "noun", art: "het", pl: "ogen", xNl: "Zij heeft blauwe ogen.", xEn: "She has blue eyes.", xUr: "اس کی آنکھیں نیلی ہیں۔" },
+      { nl: "oor", en: "ear", ur: "کان", pos: "noun", art: "het", pl: "oren", xNl: "Mijn oor doet pijn.", xEn: "My ear hurts.", xUr: "میرے کان میں درد ہے۔" },
+      { nl: "neus", en: "nose", ur: "ناک", pos: "noun", art: "de", pl: "neuzen", xNl: "De neus is rood.", xEn: "The nose is red.", xUr: "ناک سرخ ہے۔" },
+      { nl: "mond", en: "mouth", ur: "منہ", pos: "noun", art: "de", pl: "monden", xNl: "Doe je mond open.", xEn: "Open your mouth.", xUr: "اپنا منہ کھولو۔" },
+      { nl: "tand", en: "tooth", ur: "دانت", pos: "noun", art: "de", pl: "tanden", xNl: "Mijn tand is wit.", xEn: "My tooth is white.", xUr: "میرا دانت سفید ہے۔" },
+      { nl: "arm", en: "arm", ur: "بازو", pos: "noun", art: "de", pl: "armen", xNl: "Mijn arm is gebroken.", xEn: "My arm is broken.", xUr: "میرا بازو ٹوٹ گیا ہے۔" },
+      { nl: "been", en: "leg", ur: "ٹانگ", pos: "noun", art: "het", pl: "benen", xNl: "Mijn been doet pijn.", xEn: "My leg hurts.", xUr: "میری ٹانگ میں درد ہے۔" },
+      { nl: "voet", en: "foot", ur: "پاؤں", pos: "noun", art: "de", pl: "voeten", xNl: "Mijn voet is koud.", xEn: "My foot is cold.", xUr: "میرا پاؤں ٹھنڈا ہے۔" },
+      { nl: "hart", en: "heart", ur: "دل", pos: "noun", art: "het", pl: "harten", xNl: "Mijn hart klopt snel.", xEn: "My heart beats fast.", xUr: "میرا دل تیزی سے دھڑکتا ہے۔" },
+      { nl: "ziek", en: "ill / sick", ur: "بیمار", pos: "adj", xNl: "Ik ben vandaag ziek.", xEn: "I am ill today.", xUr: "میں آج بیمار ہوں۔" }
+    ]},
+    { id: "a1-clothes", emoji: "👕", title: { en: "Clothes & shopping", ur: "کپڑے اور خریداری" }, words: [
+      { nl: "hemd", en: "shirt", ur: "قمیض", pos: "noun", art: "het", pl: "hemden", xNl: "Hij draagt een wit hemd.", xEn: "He is wearing a white shirt.", xUr: "وہ سفید قمیض پہنتا ہے۔" },
+      { nl: "broek", en: "trousers", ur: "پتلون", pos: "noun", art: "de", pl: "broeken", xNl: "De broek is te lang.", xEn: "The trousers are too long.", xUr: "پتلون بہت لمبی ہے۔" },
+      { nl: "jurk", en: "dress", ur: "فراک", pos: "noun", art: "de", pl: "jurken", xNl: "Zij draagt een mooie jurk.", xEn: "She is wearing a beautiful dress.", xUr: "وہ ایک خوبصورت فراک پہنتی ہے۔" },
+      { nl: "schoen", en: "shoe", ur: "جوتا", pos: "noun", art: "de", pl: "schoenen", xNl: "Mijn schoen is nieuw.", xEn: "My shoe is new.", xUr: "میرا جوتا نیا ہے۔" },
+      { nl: "jas", en: "coat / jacket", ur: "کوٹ", pos: "noun", art: "de", pl: "jassen", xNl: "De jas is warm.", xEn: "The coat is warm.", xUr: "کوٹ گرم ہے۔" },
+      { nl: "tas", en: "bag", ur: "تھیلا", pos: "noun", art: "de", pl: "tassen", xNl: "De tas is zwaar.", xEn: "The bag is heavy.", xUr: "تھیلا بھاری ہے۔" },
+      { nl: "hoed", en: "hat", ur: "ٹوپی", pos: "noun", art: "de", pl: "hoeden", xNl: "De hoed is bruin.", xEn: "The hat is brown.", xUr: "ٹوپی بھوری ہے۔" },
+      { nl: "sok", en: "sock", ur: "جراب", pos: "noun", art: "de", pl: "sokken", xNl: "Waar is mijn sok?", xEn: "Where is my sock?", xUr: "میری جراب کہاں ہے؟" },
+      { nl: "kopen", en: "to buy", ur: "خریدنا", pos: "verb", xNl: "Ik wil een fiets kopen.", xEn: "I want to buy a bicycle.", xUr: "میں ایک سائیکل خریدنا چاہتا ہوں۔" },
+      { nl: "betalen", en: "to pay", ur: "ادا کرنا", pos: "verb", xNl: "U kunt hier betalen.", xEn: "You can pay here.", xUr: "آپ یہاں ادائیگی کر سکتے ہیں۔" },
+      { nl: "prijs", en: "price", ur: "قیمت", pos: "noun", art: "de", pl: "prijzen", xNl: "De prijs is hoog.", xEn: "The price is high.", xUr: "قیمت زیادہ ہے۔" },
+      { nl: "geld", en: "money", ur: "پیسے", pos: "noun", art: "het", pl: "", xNl: "Ik heb geen geld.", xEn: "I have no money.", xUr: "میرے پاس پیسے نہیں ہیں۔" }
+    ]},
+    { id: "a1-restaurant", emoji: "🍽️", title: { en: "Food & restaurant", ur: "کھانا اور ریسٹورنٹ" }, words: [
+      { nl: "restaurant", en: "restaurant", ur: "ریسٹورنٹ", pos: "noun", art: "het", pl: "restaurants", xNl: "Het restaurant is vol.", xEn: "The restaurant is full.", xUr: "ریسٹورنٹ بھرا ہوا ہے۔" },
+      { nl: "menu", en: "menu", ur: "مینو", pos: "noun", art: "het", pl: "menu's", xNl: "Mag ik het menu?", xEn: "May I have the menu?", xUr: "کیا مجھے مینو مل سکتا ہے؟" },
+      { nl: "broodje", en: "sandwich / bread roll", ur: "سینڈوچ", pos: "noun", art: "het", pl: "broodjes", xNl: "Ik eet een broodje kaas.", xEn: "I am eating a cheese sandwich.", xUr: "میں پنیر والا سینڈوچ کھاتا ہوں۔" },
+      { nl: "vis", en: "fish", ur: "مچھلی", pos: "noun", art: "de", pl: "vissen", xNl: "De vis is vers.", xEn: "The fish is fresh.", xUr: "مچھلی تازہ ہے۔" },
+      { nl: "vlees", en: "meat", ur: "گوشت", pos: "noun", art: "het", pl: "", xNl: "Ik eet geen vlees.", xEn: "I do not eat meat.", xUr: "میں گوشت نہیں کھاتا۔" },
+      { nl: "groente", en: "vegetable", ur: "سبزی", pos: "noun", art: "de", pl: "groenten", xNl: "Groente is gezond.", xEn: "Vegetables are healthy.", xUr: "سبزی صحت بخش ہے۔" },
+      { nl: "fruit", en: "fruit", ur: "پھل", pos: "noun", art: "het", pl: "", xNl: "Fruit is lekker.", xEn: "Fruit is tasty.", xUr: "پھل مزیدار ہے۔" },
+      { nl: "soep", en: "soup", ur: "سوپ", pos: "noun", art: "de", pl: "soepen", xNl: "De soep is warm.", xEn: "The soup is hot.", xUr: "سوپ گرم ہے۔" },
+      { nl: "rijst", en: "rice", ur: "چاول", pos: "noun", art: "de", pl: "", xNl: "Wij eten rijst met groente.", xEn: "We eat rice with vegetables.", xUr: "ہم سبزی کے ساتھ چاول کھاتے ہیں۔" },
+      { nl: "lekker", en: "tasty / nice", ur: "مزیدار", pos: "adj", xNl: "De soep is lekker.", xEn: "The soup is tasty.", xUr: "سوپ مزیدار ہے۔" },
+      { nl: "rekening", en: "bill", ur: "بل", pos: "noun", art: "de", pl: "rekeningen", xNl: "Mag ik de rekening?", xEn: "May I have the bill?", xUr: "کیا مجھے بل مل سکتا ہے؟" },
+      { nl: "bestellen", en: "to order", ur: "آرڈر کرنا", pos: "verb", xNl: "Wij willen graag bestellen.", xEn: "We would like to order.", xUr: "ہم آرڈر کرنا چاہیں گے۔" }
+    ]}
+  ]
+});

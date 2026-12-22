@@ -1,0 +1,121 @@
+// A2 — Elementary. 8 units, 96 words.
+window.DUTCH_LEVELS = window.DUTCH_LEVELS || [];
+window.DUTCH_LEVELS.push({
+  id: "A2",
+  title: { en: "Elementary", ur: "بنیادی" },
+  blurb: { en: "Work, travel, housing, feelings, study, media, errands and nature.", ur: "کام، سفر، رہائش، جذبات، تعلیم، میڈیا، روزمرہ کام اور فطرت۔" },
+  units: [
+    { id: "a2-work", emoji: "💼", title: { en: "Work & professions", ur: "کام اور پیشے" }, words: [
+      { nl: "baan", en: "job", ur: "نوکری", pos: "noun", art: "de", pl: "banen", xNl: "Zij heeft een nieuwe baan.", xEn: "She has a new job.", xUr: "اس کی نئی نوکری ہے۔" },
+      { nl: "baas", en: "boss / manager", ur: "باس", pos: "noun", art: "de", pl: "bazen", xNl: "Mijn baas is aardig.", xEn: "My boss is kind.", xUr: "میرا باس مہربان ہے۔" },
+      { nl: "collega", en: "colleague", ur: "ساتھی", pos: "noun", art: "de", pl: "collega's", xNl: "Mijn collega helpt mij.", xEn: "My colleague helps me.", xUr: "میرا ساتھی میری مدد کرتا ہے۔" },
+      { nl: "kantoor", en: "office", ur: "دفتر", pos: "noun", art: "het", pl: "kantoren", xNl: "Ik werk op kantoor.", xEn: "I work at the office.", xUr: "میں دفتر میں کام کرتا ہوں۔" },
+      { nl: "vergadering", en: "meeting", ur: "میٹنگ", pos: "noun", art: "de", pl: "vergaderingen", xNl: "De vergadering begint om tien uur.", xEn: "The meeting starts at ten o'clock.", xUr: "میٹنگ دس بجے شروع ہوتی ہے۔" },
+      { nl: "dokter", en: "doctor", ur: "ڈاکٹر", pos: "noun", art: "de", pl: "dokters", xNl: "De dokter werkt in het ziekenhuis.", xEn: "The doctor works in the hospital.", xUr: "ڈاکٹر ہسپتال میں کام کرتا ہے۔" },
+      { nl: "monteur", en: "mechanic", ur: "مکینک", pos: "noun", art: "de", pl: "monteurs", xNl: "De monteur repareert de auto.", xEn: "The mechanic repairs the car.", xUr: "مکینک گاڑی کی مرمت کرتا ہے۔" },
+      { nl: "kok", en: "cook / chef", ur: "باورچی", pos: "noun", art: "de", pl: "koks", xNl: "De kok maakt heerlijk eten.", xEn: "The cook makes delicious food.", xUr: "باورچی مزیدار کھانا بناتا ہے۔" },
+      { nl: "salaris", en: "salary", ur: "تنخواہ", pos: "noun", art: "het", pl: "salarissen", xNl: "Het salaris is goed.", xEn: "The salary is good.", xUr: "تنخواہ اچھی ہے۔" },
+      { nl: "solliciteren", en: "to apply for a job", ur: "درخواست دینا", pos: "verb", xNl: "Ik ga morgen solliciteren.", xEn: "I am going to apply for a job tomorrow.", xUr: "میں کل نوکری کے لیے درخواست دوں گا۔" },
+      { nl: "ervaring", en: "experience", ur: "تجربہ", pos: "noun", art: "de", pl: "", xNl: "Hij heeft veel ervaring.", xEn: "He has a lot of experience.", xUr: "اسے بہت تجربہ ہے۔" },
+      { nl: "pauze", en: "break", ur: "وقفہ", pos: "noun", art: "de", pl: "pauzes", xNl: "Wij hebben pauze om twaalf uur.", xEn: "We have a break at twelve o'clock.", xUr: "ہمارا وقفہ بارہ بجے ہے۔" }
+    ]},
+    { id: "a2-travel", emoji: "✈️", title: { en: "Travel & transport", ur: "سفر اور سواری" }, words: [
+      { nl: "reis", en: "trip / journey", ur: "سفر", pos: "noun", art: "de", pl: "reizen", xNl: "De reis duurt drie uur.", xEn: "The journey takes three hours.", xUr: "سفر تین گھنٹے کا ہے۔" },
+      { nl: "vliegtuig", en: "aeroplane", ur: "ہوائی جہاز", pos: "noun", art: "het", pl: "vliegtuigen", xNl: "Het vliegtuig vertrekt om acht uur.", xEn: "The plane leaves at eight o'clock.", xUr: "ہوائی جہاز آٹھ بجے روانہ ہوتا ہے۔" },
+      { nl: "vliegveld", en: "airport", ur: "ہوائی اڈہ", pos: "noun", art: "het", pl: "vliegvelden", xNl: "Het vliegveld is groot.", xEn: "The airport is big.", xUr: "ہوائی اڈہ بڑا ہے۔" },
+      { nl: "kaartje", en: "ticket", ur: "ٹکٹ", pos: "noun", art: "het", pl: "kaartjes", xNl: "Ik koop een kaartje voor de trein.", xEn: "I am buying a ticket for the train.", xUr: "میں ٹرین کا ٹکٹ خریدتا ہوں۔" },
+      { nl: "paspoort", en: "passport", ur: "پاسپورٹ", pos: "noun", art: "het", pl: "paspoorten", xNl: "Laat uw paspoort zien.", xEn: "Show your passport.", xUr: "اپنا پاسپورٹ دکھائیں۔" },
+      { nl: "hotel", en: "hotel", ur: "ہوٹل", pos: "noun", art: "het", pl: "hotels", xNl: "Het hotel is dichtbij het station.", xEn: "The hotel is near the station.", xUr: "ہوٹل اسٹیشن کے قریب ہے۔" },
+      { nl: "bagage", en: "luggage", ur: "سامان", pos: "noun", art: "de", pl: "", xNl: "Mijn bagage is zwaar.", xEn: "My luggage is heavy.", xUr: "میرا سامان بھاری ہے۔" },
+      { nl: "aankomen", en: "to arrive", ur: "پہنچنا", pos: "verb", xNl: "De trein komt om drie uur aan.", xEn: "The train arrives at three o'clock.", xUr: "ٹرین تین بجے پہنچتی ہے۔" },
+      { nl: "vertrekken", en: "to depart", ur: "روانہ ہونا", pos: "verb", xNl: "Wij vertrekken vroeg in de ochtend.", xEn: "We depart early in the morning.", xUr: "ہم صبح سویرے روانہ ہوتے ہیں۔" },
+      { nl: "onderweg", en: "on the way", ur: "راستے میں", pos: "adv", xNl: "Ik ben onderweg naar huis.", xEn: "I am on the way home.", xUr: "میں گھر کے راستے میں ہوں۔" },
+      { nl: "links", en: "on the left", ur: "بائیں طرف", pos: "adv", xNl: "De winkel is links.", xEn: "The shop is on the left.", xUr: "دکان بائیں طرف ہے۔" },
+      { nl: "rechts", en: "on the right", ur: "دائیں طرف", pos: "adv", xNl: "Het station is rechts.", xEn: "The station is on the right.", xUr: "اسٹیشن دائیں طرف ہے۔" }
+    ]},
+    { id: "a2-housing", emoji: "🏘️", title: { en: "Housing & living", ur: "رہائش" }, words: [
+      { nl: "huur", en: "rent", ur: "کرایہ", pos: "noun", art: "de", pl: "", xNl: "De huur is hoog.", xEn: "The rent is high.", xUr: "کرایہ زیادہ ہے۔" },
+      { nl: "appartement", en: "apartment", ur: "فلیٹ", pos: "noun", art: "het", pl: "appartementen", xNl: "Ons appartement is klein.", xEn: "Our apartment is small.", xUr: "ہمارا فلیٹ چھوٹا ہے۔" },
+      { nl: "verdieping", en: "floor (storey)", ur: "منزل", pos: "noun", art: "de", pl: "verdiepingen", xNl: "Wij wonen op de tweede verdieping.", xEn: "We live on the second floor.", xUr: "ہم دوسری منزل پر رہتے ہیں۔" },
+      { nl: "trap", en: "stairs", ur: "سیڑھیاں", pos: "noun", art: "de", pl: "trappen", xNl: "Wij nemen de trap.", xEn: "We take the stairs.", xUr: "ہم سیڑھیاں استعمال کرتے ہیں۔" },
+      { nl: "tuin", en: "garden", ur: "باغ", pos: "noun", art: "de", pl: "tuinen", xNl: "De tuin is groot.", xEn: "The garden is big.", xUr: "باغ بڑا ہے۔" },
+      { nl: "balkon", en: "balcony", ur: "بالکونی", pos: "noun", art: "het", pl: "balkons", xNl: "Wij zitten op het balkon.", xEn: "We are sitting on the balcony.", xUr: "ہم بالکونی میں بیٹھے ہیں۔" },
+      { nl: "meubel", en: "piece of furniture", ur: "فرنیچر", pos: "noun", art: "het", pl: "meubels", xNl: "Dit meubel is oud.", xEn: "This piece of furniture is old.", xUr: "یہ فرنیچر پرانا ہے۔" },
+      { nl: "koelkast", en: "fridge", ur: "فریج", pos: "noun", art: "de", pl: "koelkasten", xNl: "De melk staat in de koelkast.", xEn: "The milk is in the fridge.", xUr: "دودھ فریج میں ہے۔" },
+      { nl: "wasmachine", en: "washing machine", ur: "واشنگ مشین", pos: "noun", art: "de", pl: "wasmachines", xNl: "De wasmachine is kapot.", xEn: "The washing machine is broken.", xUr: "واشنگ مشین خراب ہے۔" },
+      { nl: "verhuizen", en: "to move house", ur: "گھر بدلنا", pos: "verb", xNl: "Wij gaan volgende maand verhuizen.", xEn: "We are moving house next month.", xUr: "ہم اگلے مہینے گھر بدلیں گے۔" },
+      { nl: "buurt", en: "neighbourhood", ur: "محلہ", pos: "noun", art: "de", pl: "buurten", xNl: "De buurt is rustig.", xEn: "The neighbourhood is quiet.", xUr: "محلہ پرسکون ہے۔" },
+      { nl: "woning", en: "house / dwelling", ur: "مکان", pos: "noun", art: "de", pl: "woningen", xNl: "De woning is nieuw.", xEn: "The house is new.", xUr: "مکان نیا ہے۔" }
+    ]},
+    { id: "a2-feelings", emoji: "😊", title: { en: "Feelings & character", ur: "جذبات اور مزاج" }, words: [
+      { nl: "blij", en: "happy", ur: "خوش", pos: "adj", xNl: "Ik ben blij met het nieuws.", xEn: "I am happy with the news.", xUr: "میں خبر سے خوش ہوں۔" },
+      { nl: "verdrietig", en: "sad", ur: "اداس", pos: "adj", xNl: "Zij is verdrietig.", xEn: "She is sad.", xUr: "وہ اداس ہے۔" },
+      { nl: "boos", en: "angry", ur: "ناراض", pos: "adj", xNl: "Mijn baas is boos.", xEn: "My boss is angry.", xUr: "میرا باس ناراض ہے۔" },
+      { nl: "bang", en: "afraid", ur: "ڈرا ہوا", pos: "adj", xNl: "Het kind is bang voor de hond.", xEn: "The child is afraid of the dog.", xUr: "بچہ کتے سے ڈرتا ہے۔" },
+      { nl: "zenuwachtig", en: "nervous", ur: "گھبرایا ہوا", pos: "adj", xNl: "Ik ben zenuwachtig voor het examen.", xEn: "I am nervous about the exam.", xUr: "میں امتحان سے گھبرایا ہوا ہوں۔" },
+      { nl: "rustig", en: "calm / quiet", ur: "پرسکون", pos: "adj", xNl: "Blijf rustig, alsjeblieft.", xEn: "Stay calm, please.", xUr: "براہ کرم پرسکون رہیں۔" },
+      { nl: "vrolijk", en: "cheerful", ur: "خوش مزاج", pos: "adj", xNl: "Zij is altijd vrolijk.", xEn: "She is always cheerful.", xUr: "وہ ہمیشہ خوش مزاج ہے۔" },
+      { nl: "serieus", en: "serious", ur: "سنجیدہ", pos: "adj", xNl: "De dokter is serieus.", xEn: "The doctor is serious.", xUr: "ڈاکٹر سنجیدہ ہے۔" },
+      { nl: "geduldig", en: "patient", ur: "صبر والا", pos: "adj", xNl: "Een leraar moet geduldig zijn.", xEn: "A teacher must be patient.", xUr: "استاد کو صبر والا ہونا چاہیے۔" },
+      { nl: "ongeduldig", en: "impatient", ur: "بے صبر", pos: "adj", xNl: "Hij wordt snel ongeduldig.", xEn: "He quickly becomes impatient.", xUr: "وہ جلد بے صبر ہو جاتا ہے۔" },
+      { nl: "verliefd", en: "in love", ur: "فدا", pos: "adj", xNl: "Zij is verliefd op hem.", xEn: "She is in love with him.", xUr: "وہ اس پر فدا ہے۔" },
+      { nl: "eenzaam", en: "lonely", ur: "تنہا", pos: "adj", xNl: "Opa voelt zich eenzaam.", xEn: "Grandfather feels lonely.", xUr: "دادا خود کو تنہا محسوس کرتے ہیں۔" }
+    ]},
+    { id: "a2-school", emoji: "🎓", title: { en: "Education & study", ur: "تعلیم اور مطالعہ" }, words: [
+      { nl: "school", en: "school", ur: "اسکول", pos: "noun", art: "de", pl: "scholen", xNl: "De school is dichtbij.", xEn: "The school is nearby.", xUr: "اسکول قریب ہے۔" },
+      { nl: "klas", en: "class / classroom", ur: "کلاس", pos: "noun", art: "de", pl: "klassen", xNl: "De klas heeft twintig leerlingen.", xEn: "The class has twenty pupils.", xUr: "کلاس میں بیس طالب علم ہیں۔" },
+      { nl: "leerling", en: "pupil", ur: "طالب علم", pos: "noun", art: "de", pl: "leerlingen", xNl: "De leerling stelt een vraag.", xEn: "The pupil asks a question.", xUr: "طالب علم ایک سوال پوچھتا ہے۔" },
+      { nl: "studie", en: "study / degree", ur: "ڈگری", pos: "noun", art: "de", pl: "studies", xNl: "Mijn studie duurt vier jaar.", xEn: "My degree takes four years.", xUr: "میری ڈگری چار سال کی ہے۔" },
+      { nl: "examen", en: "exam", ur: "امتحان", pos: "noun", art: "het", pl: "examens", xNl: "Het examen is moeilijk.", xEn: "The exam is difficult.", xUr: "امتحان مشکل ہے۔" },
+      { nl: "huiswerk", en: "homework", ur: "ہوم ورک", pos: "noun", art: "het", pl: "", xNl: "Ik maak mijn huiswerk.", xEn: "I do my homework.", xUr: "میں اپنا ہوم ورک کرتا ہوں۔" },
+      { nl: "vraag", en: "question", ur: "سوال", pos: "noun", art: "de", pl: "vragen", xNl: "Mag ik een vraag stellen?", xEn: "May I ask a question?", xUr: "کیا میں ایک سوال پوچھ سکتا ہوں؟" },
+      { nl: "antwoord", en: "answer", ur: "جواب", pos: "noun", art: "het", pl: "antwoorden", xNl: "Het antwoord is goed.", xEn: "The answer is correct.", xUr: "جواب درست ہے۔" },
+      { nl: "woord", en: "word", ur: "لفظ", pos: "noun", art: "het", pl: "woorden", xNl: "Ik ken dit woord niet.", xEn: "I do not know this word.", xUr: "میں یہ لفظ نہیں جانتا۔" },
+      { nl: "zin", en: "sentence", ur: "جملہ", pos: "noun", art: "de", pl: "zinnen", xNl: "Maak een zin met dit woord.", xEn: "Make a sentence with this word.", xUr: "اس لفظ سے جملہ بنائیں۔" },
+      { nl: "taal", en: "language", ur: "زبان", pos: "noun", art: "de", pl: "talen", xNl: "Nederlands is een mooie taal.", xEn: "Dutch is a beautiful language.", xUr: "ڈچ ایک خوبصورت زبان ہے۔" },
+      { nl: "uitleggen", en: "to explain", ur: "سمجھانا", pos: "verb", xNl: "Kun je dat uitleggen?", xEn: "Can you explain that?", xUr: "کیا آپ یہ سمجھا سکتے ہیں؟" }
+    ]},
+    { id: "a2-media", emoji: "📺", title: { en: "Communication & media", ur: "ابلاغ اور میڈیا" }, words: [
+      { nl: "nieuws", en: "news", ur: "خبریں", pos: "noun", art: "het", pl: "", xNl: "Het nieuws is belangrijk.", xEn: "The news is important.", xUr: "خبریں اہم ہیں۔" },
+      { nl: "krant", en: "newspaper", ur: "اخبار", pos: "noun", art: "de", pl: "kranten", xNl: "Ik lees de krant in de ochtend.", xEn: "I read the newspaper in the morning.", xUr: "میں صبح اخبار پڑھتا ہوں۔" },
+      { nl: "tv", en: "TV", ur: "ٹی وی", pos: "noun", art: "de", pl: "tv's", xNl: "De tv staat aan.", xEn: "The TV is on.", xUr: "ٹی وی آن ہے۔" },
+      { nl: "radio", en: "radio", ur: "ریڈیو", pos: "noun", art: "de", pl: "radio's", xNl: "De radio speelt muziek.", xEn: "The radio is playing music.", xUr: "ریڈیو موسیقی چلا رہا ہے۔" },
+      { nl: "internet", en: "internet", ur: "انٹرنیٹ", pos: "noun", art: "het", pl: "", xNl: "Ik zoek informatie op het internet.", xEn: "I look for information on the internet.", xUr: "میں انٹرنیٹ پر معلومات ڈھونڈتا ہوں۔" },
+      { nl: "bericht", en: "message", ur: "پیغام", pos: "noun", art: "het", pl: "berichten", xNl: "Ik stuur een bericht.", xEn: "I am sending a message.", xUr: "میں ایک پیغام بھیجتا ہوں۔" },
+      { nl: "bellen", en: "to call", ur: "فون کرنا", pos: "verb", xNl: "Ik moet mijn moeder bellen.", xEn: "I have to call my mother.", xUr: "مجھے اپنی ماں کو فون کرنا ہے۔" },
+      { nl: "praten", en: "to talk", ur: "بات کرنا", pos: "verb", xNl: "Wij praten over het weer.", xEn: "We talk about the weather.", xUr: "ہم موسم کے بارے میں بات کرتے ہیں۔" },
+      { nl: "verhaal", en: "story", ur: "کہانی", pos: "noun", art: "het", pl: "verhalen", xNl: "Het verhaal is spannend.", xEn: "The story is exciting.", xUr: "کہانی دلچسپ ہے۔" },
+      { nl: "foto", en: "photo", ur: "تصویر", pos: "noun", art: "de", pl: "foto's", xNl: "Ik maak een foto.", xEn: "I am taking a photo.", xUr: "میں ایک تصویر لیتا ہوں۔" },
+      { nl: "film", en: "film / movie", ur: "فلم", pos: "noun", art: "de", pl: "films", xNl: "De film is lang.", xEn: "The film is long.", xUr: "فلم لمبی ہے۔" },
+      { nl: "muziek", en: "music", ur: "موسیقی", pos: "noun", art: "de", pl: "", xNl: "Ik luister graag naar muziek.", xEn: "I like listening to music.", xUr: "مجھے موسیقی سننا پسند ہے۔" }
+    ]},
+    { id: "a2-errands", emoji: "🧾", title: { en: "Daily life & errands", ur: "روزمرہ کام" }, words: [
+      { nl: "boodschappen", en: "groceries / shopping", ur: "خریداری", pos: "noun", art: "de", pl: "boodschappen", xNl: "Ik doe boodschappen op zaterdag.", xEn: "I do the shopping on Saturday.", xUr: "میں ہفتے کو خریداری کرتا ہوں۔" },
+      { nl: "afspraak", en: "appointment", ur: "ملاقات", pos: "noun", art: "de", pl: "afspraken", xNl: "Ik heb een afspraak bij de dokter.", xEn: "I have an appointment with the doctor.", xUr: "میرا ڈاکٹر سے اپائنٹمنٹ ہے۔" },
+      { nl: "formulier", en: "form", ur: "فارم", pos: "noun", art: "het", pl: "formulieren", xNl: "Vul het formulier in.", xEn: "Fill in the form.", xUr: "فارم بھریں۔" },
+      { nl: "gemeente", en: "municipality / town hall", ur: "بلدیہ", pos: "noun", art: "de", pl: "gemeenten", xNl: "De gemeente is gesloten.", xEn: "The town hall is closed.", xUr: "بلدیہ بند ہے۔" },
+      { nl: "post", en: "post / mail", ur: "ڈاک", pos: "noun", art: "de", pl: "", xNl: "De post komt om twaalf uur.", xEn: "The mail comes at twelve o'clock.", xUr: "ڈاک بارہ بجے آتی ہے۔" },
+      { nl: "pinnen", en: "to pay by card", ur: "کارڈ سے ادائیگی کرنا", pos: "verb", xNl: "Kan ik hier pinnen?", xEn: "Can I pay by card here?", xUr: "کیا میں یہاں کارڈ سے ادائیگی کر سکتا ہوں؟" },
+      { nl: "wachten", en: "to wait", ur: "انتظار کرنا", pos: "verb", xNl: "Wij moeten hier wachten.", xEn: "We have to wait here.", xUr: "ہمیں یہاں انتظار کرنا ہے۔" },
+      { nl: "regelen", en: "to arrange", ur: "بندوبست کرنا", pos: "verb", xNl: "Ik regel een afspraak.", xEn: "I am arranging an appointment.", xUr: "میں ایک ملاقات کا بندوبست کرتا ہوں۔" },
+      { nl: "open", en: "open", ur: "کھلا", pos: "adj", xNl: "De winkel is open.", xEn: "The shop is open.", xUr: "دکان کھلی ہے۔" },
+      { nl: "dicht", en: "closed", ur: "بند", pos: "adj", xNl: "Het kantoor is dicht.", xEn: "The office is closed.", xUr: "دفتر بند ہے۔" },
+      { nl: "op tijd", en: "on time", ur: "وقت پر", pos: "phrase", xNl: "Kom op tijd.", xEn: "Come on time.", xUr: "وقت پر آئیں۔" },
+      { nl: "haast", en: "haste", ur: "جلدی", pos: "noun", art: "de", pl: "", xNl: "Ik heb haast.", xEn: "I am in a hurry.", xUr: "مجھے جلدی ہے۔" }
+    ]},
+    { id: "a2-nature", emoji: "🌳", title: { en: "Nature & animals", ur: "فطرت اور جانور" }, words: [
+      { nl: "natuur", en: "nature", ur: "فطرت", pos: "noun", art: "de", pl: "", xNl: "De natuur is mooi.", xEn: "Nature is beautiful.", xUr: "فطرت خوبصورت ہے۔" },
+      { nl: "boom", en: "tree", ur: "درخت", pos: "noun", art: "de", pl: "bomen", xNl: "De boom is hoog.", xEn: "The tree is tall.", xUr: "درخت اونچا ہے۔" },
+      { nl: "bloem", en: "flower", ur: "پھول", pos: "noun", art: "de", pl: "bloemen", xNl: "De bloem ruikt lekker.", xEn: "The flower smells nice.", xUr: "پھول اچھی خوشبو دیتا ہے۔" },
+      { nl: "gras", en: "grass", ur: "گھاس", pos: "noun", art: "het", pl: "", xNl: "Het gras is nat.", xEn: "The grass is wet.", xUr: "گھاس گیلی ہے۔" },
+      { nl: "dier", en: "animal", ur: "جانور", pos: "noun", art: "het", pl: "dieren", xNl: "Het dier is klein.", xEn: "The animal is small.", xUr: "جانور چھوٹا ہے۔" },
+      { nl: "hond", en: "dog", ur: "کتا", pos: "noun", art: "de", pl: "honden", xNl: "De hond speelt in de tuin.", xEn: "The dog plays in the garden.", xUr: "کتا باغ میں کھیل رہا ہے۔" },
+      { nl: "kat", en: "cat", ur: "بلی", pos: "noun", art: "de", pl: "katten", xNl: "De kat slaapt op de stoel.", xEn: "The cat sleeps on the chair.", xUr: "بلی کرسی پر سو رہی ہے۔" },
+      { nl: "vogel", en: "bird", ur: "پرندہ", pos: "noun", art: "de", pl: "vogels", xNl: "De vogel zingt.", xEn: "The bird sings.", xUr: "پرندہ گاتا ہے۔" },
+      { nl: "paard", en: "horse", ur: "گھوڑا", pos: "noun", art: "het", pl: "paarden", xNl: "Het paard rent snel.", xEn: "The horse runs fast.", xUr: "گھوڑا تیزی سے دوڑتا ہے۔" },
+      { nl: "rivier", en: "river", ur: "دریا", pos: "noun", art: "de", pl: "rivieren", xNl: "De rivier is lang.", xEn: "The river is long.", xUr: "دریا لمبا ہے۔" },
+      { nl: "zee", en: "sea", ur: "سمندر", pos: "noun", art: "de", pl: "zeeën", xNl: "De zee is koud.", xEn: "The sea is cold.", xUr: "سمندر ٹھنڈا ہے۔" },
+      { nl: "berg", en: "mountain", ur: "پہاڑ", pos: "noun", art: "de", pl: "bergen", xNl: "De berg is hoog.", xEn: "The mountain is high.", xUr: "پہاڑ اونچا ہے۔" }
+    ]}
+  ]
+});
