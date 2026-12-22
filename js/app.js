@@ -34,7 +34,8 @@
     globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18z"/>',
     play: '<path d="m7 4 13 8-13 8z" fill="currentColor" stroke="none"/>',
     eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/>',
-    moon: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>'
+    moon: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
+    exam: '<path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/><path d="M22 10v6"/>'
   };
   Object.keys(ICONS).forEach((name) => {
     icons[name] = '<svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + ICONS[name] + "</svg>";
@@ -96,7 +97,7 @@
   function modeLabel(mode) {
     return t("session_" + mode);
   }
-  const MODE_ICONS = { flashcards: "cards", quiz: "help", listening: "headphones", typing: "keyboard", match: "shuffle", smart: "sparkles" };
+  const MODE_ICONS = { flashcards: "cards", quiz: "help", listening: "headphones", typing: "keyboard", match: "shuffle", smart: "sparkles", knm: "exam" };
   const MODES = ["flashcards", "quiz", "listening", "typing", "match", "smart"];
 
   // ---------- app state ----------
@@ -128,6 +129,7 @@
       levelId = decodeURIComponent(seg[1]).toUpperCase();
     } else if (seg[0] === "words") name = "words";
     else if (seg[0] === "practice") name = "practice";
+    else if (seg[0] === "exam") name = "exam";
     else if (seg[0] === "progress") name = "progress";
     return { name, levelId, params, hash: location.hash || "#/" };
   }
@@ -170,6 +172,7 @@
     { id: "home", href: "#/", icon: "home", key: "nav_home" },
     { id: "words", href: "#/words", icon: "words", key: "nav_words" },
     { id: "practice", href: "#/practice", icon: "target", key: "nav_practice" },
+    { id: "exam", href: "#/exam", icon: "exam", key: "nav_exam" },
     { id: "progress", href: "#/progress", icon: "chart", key: "nav_progress" }
   ];
 
@@ -285,7 +288,13 @@
         "</div></section>";
     }
 
-    return { html: hero + stats + streakCard + levelsSection + quick + wodHtml, bind: bindHome };
+    const examBanner = '<section class="exam-banner">' +
+      '<span class="exam-banner-ico">' + icons.exam + "</span>" +
+      '<div class="exam-banner-copy"><h2>' + t("home_exam_title") + "</h2><p>" + t("home_exam_desc") + "</p></div>" +
+      '<a class="btn soft" href="#/exam">' + t("home_exam_cta") + " " + icons.arrowRight + "</a>" +
+      "</section>";
+
+    return { html: hero + stats + streakCard + levelsSection + examBanner + quick + wodHtml, bind: bindHome };
   }
 
   function statCard(iconName, color, value, label) {
@@ -859,6 +868,16 @@
     try { overlay.scrollTop = 0; } catch (e) { /* ignore */ }
   }
 
+  function startKnmSession(themeId) {
+    const overlay = document.getElementById("session-overlay");
+    if (!overlay || !App.exam) return;
+    overlay.innerHTML = "";
+    overlay.hidden = false;
+    document.body.classList.add("session-open");
+    App.exam.start({ themeId: themeId || null }, overlay, { onExit: closeSession });
+    try { overlay.scrollTop = 0; } catch (e) { /* ignore */ }
+  }
+
   function closeSession() {
     const overlay = document.getElementById("session-overlay");
     if (overlay) {
@@ -890,6 +909,7 @@
     if (route.name === "level") page = renderLevel(route);
     else if (route.name === "words") page = renderWords(route);
     else if (route.name === "practice") page = renderPractice(route);
+    else if (route.name === "exam") page = App.exam.renderPage({ onStartKnm: startKnmSession });
     else if (route.name === "progress") page = renderProgress(route);
     else page = renderHome(route);
 
