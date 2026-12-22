@@ -1,9 +1,9 @@
-// A2 — Elementary. 13 units, 156 words.
+// A2 — Elementary. 17 units, 204 words.
 window.DUTCH_LEVELS = window.DUTCH_LEVELS || [];
 window.DUTCH_LEVELS.push({
   id: "A2",
   title: { en: "Elementary", ur: "بنیادی" },
-  blurb: { en: "Work, travel, housing, feelings, study, media, errands, nature, shopping, the doctor, the municipality, public transport and phone calls.", ur: "کام، سفر، رہائش، جذبات، تعلیم، میڈیا، روزمرہ کام، فطرت، خریداری، ڈاکٹر، میونسپلٹی، پبلک ٹرانسپورٹ اور فون۔" },
+  blurb: { en: "Work, travel, housing, feelings, study, media, errands, nature, shopping, the doctor, the municipality, public transport, phone calls, neighbours, job applications, school and emergencies.", ur: "کام، سفر، رہائش، جذبات، تعلیم، میڈیا، روزمرہ کام، فطرت، خریداری، ڈاکٹر، میونسپلٹی، پبلک ٹرانسپورٹ، فون، پڑوسی، ملازمت کی درخواستیں، اسکول اور ہنگامی حالات۔" },
   units: [
     { id: "a2-work", emoji: "💼", title: { en: "Work & professions", ur: "کام اور پیشے" }, words: [
       { nl: "baan", en: "job", ur: "نوکری", pos: "noun", art: "de", pl: "banen", xNl: "Zij heeft een nieuwe baan.", xEn: "She has a new job.", xUr: "اس کی نئی نوکری ہے۔" },
@@ -186,6 +186,62 @@ window.DUTCH_LEVELS.push({
       { nl: "een momentje", en: "one moment, please", ur: "ایک لمحہ", pos: "phrase", xNl: "Een momentje, alstublieft.", xEn: "One moment, please.", xUr: "ایک لمحہ، براہِ کرم۔" },
       { nl: "met wie spreek ik", en: "who am I speaking to?", ur: "میں کس سے بات کر رہا ہوں؟", pos: "phrase", xNl: "Goedemiddag, met wie spreek ik?", xEn: "Good afternoon, who am I speaking to?", xUr: "سہ پہر بخیر، میں کس سے بات کر رہا ہوں؟" },
       { nl: "in de wacht", en: "on hold", ur: "(فون پر) انتظار میں", pos: "phrase", xNl: "Ik sta al tien minuten in de wacht.", xEn: "I have been on hold for ten minutes.", xUr: "میں دس منٹ سے فون پر انتظار میں ہوں۔" }
+    ]},
+    { id: "a2-neighbours", emoji: "🏘️", title: { en: "Neighbours & house rules", ur: "پڑوسی اور گھر کے اصول" }, words: [
+      { nl: "buurman", en: "neighbour (male)", ur: "پڑوسی", pos: "noun", art: "de", pl: "buren", xNl: "Mijn buurman helpt mij vaak.", xEn: "My neighbour often helps me.", xUr: "میرا پڑوسی اکثر میری مدد کرتا ہے۔" },
+      { nl: "buurvrouw", en: "neighbour (female)", ur: "پڑوسن", pos: "noun", art: "de", pl: "buurvrouwen", xNl: "De buurvrouw geeft mijn planten water.", xEn: "The neighbour waters my plants.", xUr: "پڑوسن میرے پودوں کو پانی دیتی ہے۔" },
+      { nl: "overlast", en: "nuisance", ur: "تکلیف / پریشانی", pos: "noun", art: "de", pl: "", xNl: "Harde muziek geeft overlast.", xEn: "Loud music causes a nuisance.", xUr: "اونچی موسیقی سے تکلیف ہوتی ہے۔" },
+      { nl: "lawaai", en: "noise", ur: "شور", pos: "noun", art: "het", pl: "", xNl: "Na tien uur 's avonds geen lawaai, alstublieft.", xEn: "No noise after ten in the evening, please.", xUr: "رات دس بجے کے بعد شور نہ کریں۔" },
+      { nl: "klagen", en: "to complain", ur: "شکایت کرنا", pos: "verb", xNl: "De buren gaan klagen over de muziek.", xEn: "The neighbours are going to complain about the music.", xUr: "پڑوسی موسیقی کی شکایت کریں گے۔" },
+      { nl: "vuilniszak", en: "rubbish bag", ur: "کوڑے کا تھیلا", pos: "noun", art: "de", pl: "vuilniszakken", xNl: "Zet de vuilniszak in de container.", xEn: "Put the rubbish bag in the bin.", xUr: "کوڑے کا تھیلا کوڑے دان میں ڈالیں۔" },
+      { nl: "container", en: "wheelie bin / container", ur: "کوڑے دان", pos: "noun", art: "de", pl: "containers", xNl: "De container wordt elke week geleegd.", xEn: "The bin is emptied every week.", xUr: "کوڑے دان ہر ہفتے خالی کیا جاتا ہے۔" },
+      { nl: "glasbak", en: "bottle bank", ur: "شیشے کا کوڑے دان", pos: "noun", art: "de", pl: "glasbakken", xNl: "Lege flessen gaan in de glasbak.", xEn: "Empty bottles go in the bottle bank.", xUr: "خالی بوتلیں شیشے کے کوڑے دان میں جاتی ہیں۔" },
+      { nl: "scheiden", en: "to separate (waste)", ur: "الگ کرنا", pos: "verb", xNl: "In Nederland moet je papier en plastic scheiden.", xEn: "In the Netherlands you have to separate paper and plastic.", xUr: "نیدرلینڈز میں کاغذ اور پلاسٹک الگ کرنا ضروری ہے۔" },
+      { nl: "verhuurder", en: "landlord", ur: "مالک مکان", pos: "noun", art: "de", pl: "verhuurders", xNl: "Bel de verhuurder als de verwarming kapot is.", xEn: "Call the landlord if the heating is broken.", xUr: "اگر ہیٹنگ خراب ہو تو مالک مکان کو فون کریں۔" },
+      { nl: "kapot", en: "broken", ur: "خراب / ٹوٹا ہوا", pos: "adj", xNl: "De wasmachine is kapot.", xEn: "The washing machine is broken.", xUr: "واشنگ مشین خراب ہے۔" },
+      { nl: "repareren", en: "to repair", ur: "مرمت کرنا", pos: "verb", xNl: "De monteur komt de lamp repareren.", xEn: "The mechanic is coming to repair the lamp.", xUr: "مستری لیمپ کی مرمت کرنے آ رہا ہے۔" }
+    ]},
+    { id: "a2-job-search", emoji: "📝", title: { en: "Jobs & applications", ur: "ملازمت اور درخواستیں" }, words: [
+      { nl: "vacature", en: "vacancy", ur: "خالی آسامی", pos: "noun", art: "de", pl: "vacatures", xNl: "Ik heb een leuke vacature gezien.", xEn: "I have seen a nice vacancy.", xUr: "میں نے ایک اچھی خالی آسامی دیکھی ہے۔" },
+      { nl: "sollicitatiebrief", en: "job application letter", ur: "ملازمت کی درخواست کا خط", pos: "noun", art: "de", pl: "sollicitatiebrieven", xNl: "Ik schrijf een sollicitatiebrief.", xEn: "I am writing a job application letter.", xUr: "میں ملازمت کی درخواست کا خط لکھ رہا ہوں۔" },
+      { nl: "cv", en: "CV / résumé", ur: "سی وی", pos: "noun", art: "het", pl: "cv's", xNl: "Stuur uw cv naar dit adres.", xEn: "Send your CV to this address.", xUr: "اپنی سی وی اس پتے پر بھیجیں۔" },
+      { nl: "sollicitatiegesprek", en: "job interview", ur: "ملازمت کا انٹرویو", pos: "noun", art: "het", pl: "sollicitatiegesprekken", xNl: "Morgen heb ik een sollicitatiegesprek.", xEn: "Tomorrow I have a job interview.", xUr: "کل میرا ملازمت کا انٹرویو ہے۔" },
+      { nl: "contract", en: "contract", ur: "معاہدہ", pos: "noun", art: "het", pl: "contracten", xNl: "Ik heb een contract voor een jaar.", xEn: "I have a contract for one year.", xUr: "میرا ایک سال کا معاہدہ ہے۔" },
+      { nl: "werkgever", en: "employer", ur: "آجر", pos: "noun", art: "de", pl: "werkgevers", xNl: "Mijn werkgever betaalt de reiskosten.", xEn: "My employer pays the travel costs.", xUr: "میرا آجر سفر کا خرچ دیتا ہے۔" },
+      { nl: "werknemer", en: "employee", ur: "ملازم", pos: "noun", art: "de", pl: "werknemers", xNl: "Elke werknemer krijgt vakantiegeld.", xEn: "Every employee gets holiday pay.", xUr: "ہر ملازم کو چھٹیوں کی تنخواہ ملتی ہے۔" },
+      { nl: "parttime", en: "part-time", ur: "جز وقتی", pos: "adj", xNl: "Ik werk parttime, drie dagen per week.", xEn: "I work part-time, three days a week.", xUr: "میں جز وقتی کام کرتا ہوں، ہفتے میں تین دن۔" },
+      { nl: "fulltime", en: "full-time", ur: "کل وقتی", pos: "adj", xNl: "Zij werkt fulltime in het ziekenhuis.", xEn: "She works full-time at the hospital.", xUr: "وہ ہسپتال میں کل وقتی کام کرتی ہے۔" },
+      { nl: "ziekmelden", en: "to call in sick", ur: "بیماری کی اطلاع دینا", pos: "verb", xNl: "Je moet je voor negen uur ziekmelden.", xEn: "You have to call in sick before nine o'clock.", xUr: "آپ کو نو بجے سے پہلے بیماری کی اطلاع دینی ہوگی۔" },
+      { nl: "uitzendbureau", en: "temp agency", ur: "عارضی ملازمت کی ایجنسی", pos: "noun", art: "het", pl: "uitzendbureaus", xNl: "Via het uitzendbureau vond ik snel werk.", xEn: "I quickly found work through the temp agency.", xUr: "عارضی ملازمت کی ایجنسی کے ذریعے مجھے جلد کام مل گیا۔" },
+      { nl: "verdienen", en: "to earn", ur: "کمانا", pos: "verb", xNl: "Hoeveel ga je verdienen?", xEn: "How much are you going to earn?", xUr: "تم کتنا کماؤ گے؟" }
+    ]},
+    { id: "a2-children", emoji: "🧒", title: { en: "School & children", ur: "اسکول اور بچے" }, words: [
+      { nl: "basisschool", en: "primary school", ur: "پرائمری اسکول", pos: "noun", art: "de", pl: "basisscholen", xNl: "Mijn zoon zit op de basisschool.", xEn: "My son goes to primary school.", xUr: "میرا بیٹا پرائمری اسکول میں پڑھتا ہے۔" },
+      { nl: "juf", en: "teacher (female, primary school)", ur: "استانی", pos: "noun", art: "de", pl: "juffen", xNl: "De juf is heel aardig.", xEn: "The teacher is very kind.", xUr: "استانی بہت مہربان ہیں۔" },
+      { nl: "meester", en: "teacher (male, primary school)", ur: "استاد", pos: "noun", art: "de", pl: "meesters", xNl: "De meester leest een verhaal voor.", xEn: "The teacher reads a story aloud.", xUr: "استاد ایک کہانی پڑھ کر سناتے ہیں۔" },
+      { nl: "ouder", en: "parent", ur: "والد / والدہ", pos: "noun", art: "de", pl: "ouders", xNl: "Elke ouder wil het beste voor zijn kind.", xEn: "Every parent wants the best for their child.", xUr: "ہر والد یا والدہ اپنے بچے کے لیے بہترین چاہتے ہیں۔" },
+      { nl: "tienminutengesprek", en: "parent-teacher meeting", ur: "والدین اور استاد کی ملاقات", pos: "noun", art: "het", pl: "tienminutengesprekken", xNl: "Vanavond is het tienminutengesprek op school.", xEn: "Tonight is the parent-teacher meeting at school.", xUr: "آج رات اسکول میں والدین اور استاد کی ملاقات ہے۔" },
+      { nl: "kinderopvang", en: "childcare / day care", ur: "بچوں کی نگہداشت", pos: "noun", art: "de", pl: "", xNl: "Mijn dochter gaat drie dagen naar de kinderopvang.", xEn: "My daughter goes to day care three days a week.", xUr: "میری بیٹی ہفتے میں تین دن بچوں کی نگہداشت کے مرکز جاتی ہے۔" },
+      { nl: "schoolplein", en: "school playground", ur: "اسکول کا صحن", pos: "noun", art: "het", pl: "schoolpleinen", xNl: "De kinderen spelen op het schoolplein.", xEn: "The children play in the school playground.", xUr: "بچے اسکول کے صحن میں کھیلتے ہیں۔" },
+      { nl: "rapport", en: "school report", ur: "رپورٹ کارڈ", pos: "noun", art: "het", pl: "rapporten", xNl: "Mijn zoon heeft een goed rapport.", xEn: "My son has a good school report.", xUr: "میرے بیٹے کا رپورٹ کارڈ اچھا ہے۔" },
+      { nl: "leerplicht", en: "compulsory education", ur: "لازمی تعلیم", pos: "noun", art: "de", pl: "", xNl: "De leerplicht begint als een kind vijf jaar is.", xEn: "Compulsory education starts when a child is five.", xUr: "لازمی تعلیم پانچ سال کی عمر سے شروع ہوتی ہے۔" },
+      { nl: "spelen", en: "to play", ur: "کھیلنا", pos: "verb", xNl: "Mogen de kinderen buiten spelen?", xEn: "May the children play outside?", xUr: "کیا بچے باہر کھیل سکتے ہیں؟" },
+      { nl: "brengen", en: "to bring / take (someone somewhere)", ur: "پہنچانا", pos: "verb", xNl: "Wie gaat de kinderen naar school brengen?", xEn: "Who is going to take the children to school?", xUr: "بچوں کو اسکول کون پہنچائے گا؟" },
+      { nl: "schoolreisje", en: "school trip", ur: "اسکول کا تفریحی دورہ", pos: "noun", art: "het", pl: "schoolreisjes", xNl: "Morgen gaan de kinderen op schoolreisje.", xEn: "Tomorrow the children are going on a school trip.", xUr: "کل بچے اسکول کے تفریحی دورے پر جا رہے ہیں۔" }
+    ]},
+    { id: "a2-emergency", emoji: "🚨", title: { en: "Safety & emergencies", ur: "حفاظت اور ہنگامی حالات" }, words: [
+      { nl: "alarmnummer", en: "emergency number", ur: "ایمرجنسی نمبر", pos: "noun", art: "het", pl: "alarmnummers", xNl: "Het alarmnummer in Nederland is 112.", xEn: "The emergency number in the Netherlands is 112.", xUr: "نیدرلینڈز میں ایمرجنسی نمبر 112 ہے۔" },
+      { nl: "politie", en: "police", ur: "پولیس", pos: "noun", art: "de", pl: "", xNl: "Bel de politie!", xEn: "Call the police!", xUr: "پولیس کو فون کریں!" },
+      { nl: "brandweer", en: "fire brigade", ur: "فائر بریگیڈ", pos: "noun", art: "de", pl: "", xNl: "De brandweer komt heel snel.", xEn: "The fire brigade comes very quickly.", xUr: "فائر بریگیڈ بہت جلد آتی ہے۔" },
+      { nl: "ambulance", en: "ambulance", ur: "ایمبولینس", pos: "noun", art: "de", pl: "ambulances", xNl: "De ambulance brengt hem naar het ziekenhuis.", xEn: "The ambulance takes him to the hospital.", xUr: "ایمبولینس اسے ہسپتال لے جاتی ہے۔" },
+      { nl: "brand", en: "fire", ur: "آگ", pos: "noun", art: "de", pl: "branden", xNl: "Er is brand in de keuken!", xEn: "There is a fire in the kitchen!", xUr: "باورچی خانے میں آگ لگی ہے!" },
+      { nl: "ongeluk", en: "accident", ur: "حادثہ", pos: "noun", art: "het", pl: "ongelukken", xNl: "Er is een ongeluk gebeurd op de snelweg.", xEn: "There has been an accident on the motorway.", xUr: "موٹروے پر ایک حادثہ ہوا ہے۔" },
+      { nl: "gewond", en: "injured", ur: "زخمی", pos: "adj", xNl: "De fietser is gewond.", xEn: "The cyclist is injured.", xUr: "سائیکل سوار زخمی ہے۔" },
+      { nl: "gevaarlijk", en: "dangerous", ur: "خطرناک", pos: "adj", xNl: "Fietsen zonder licht is gevaarlijk.", xEn: "Cycling without lights is dangerous.", xUr: "بغیر روشنی کے سائیکل چلانا خطرناک ہے۔" },
+      { nl: "veilig", en: "safe", ur: "محفوظ", pos: "adj", xNl: "Is het hier 's nachts veilig?", xEn: "Is it safe here at night?", xUr: "کیا یہاں رات کو محفوظ ہے؟" },
+      { nl: "stelen", en: "to steal", ur: "چوری کرنا", pos: "verb", xNl: "Pas op, mensen stelen hier fietsen.", xEn: "Be careful, people steal bicycles here.", xUr: "خیال رکھیں، یہاں لوگ سائیکلیں چوری کرتے ہیں۔" },
+      { nl: "aangifte doen", en: "to report (a crime) to the police", ur: "پولیس میں رپورٹ درج کرانا", pos: "verb", xNl: "Ik wil aangifte doen van diefstal.", xEn: "I want to report a theft.", xUr: "میں چوری کی رپورٹ درج کرانا چاہتا ہوں۔" },
+      { nl: "help", en: "help! (call for help)", ur: "مدد! (پکار)", pos: "phrase", xNl: "Help! Bel 112!", xEn: "Help! Call 112!", xUr: "مدد! 112 پر فون کریں!" }
     ]}
   ]
 });
