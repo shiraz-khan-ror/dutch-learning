@@ -51,13 +51,13 @@ function seeded(seed) {
 
 console.log("catalog");
 
-test("catalog has 472 words, 39 units and 4 levels", () => {
+test("catalog has 520 words, 43 units and 4 levels", () => {
   const { store } = makeEnv();
   const cat = store.catalog();
-  assert.strictEqual(cat.words.length, 472);
-  assert.strictEqual(cat.units.length, 39);
+  assert.strictEqual(cat.words.length, 520);
+  assert.strictEqual(cat.units.length, 43);
   assert.strictEqual(cat.levels.length, 4);
-  const counts = { A0: 122, A1: 156, A2: 96, B1: 98 };
+  const counts = { A0: 122, A1: 156, A2: 144, B1: 98 };
   for (const id of Object.keys(counts)) {
     assert.strictEqual(store.levelWordIds(id).length, counts[id], "level " + id);
     assert.strictEqual(store.levelStats(id).total, counts[id], "levelStats " + id);
@@ -80,7 +80,7 @@ console.log("spaced repetition");
 test("fresh state: nothing mastered, A0 recommended", () => {
   const { store } = makeEnv();
   const st = store.overallStats(1000);
-  assert.strictEqual(st.total, 472);
+  assert.strictEqual(st.total, 520);
   assert.strictEqual(st.mastered, 0);
   assert.strictEqual(st.learning, 0);
   assert.strictEqual(st.due, 0);
@@ -231,9 +231,9 @@ test("pickWords honours scope and limits, due words first", () => {
   assert.strictEqual(lvl.length, 20);
   assert.ok(lvl.every((id) => store.catalog().byId[id].levelId === "B1"));
 
-  const all = store.pickWords({ type: "all" }, 500);
-  assert.strictEqual(all.length, 472);
-  assert.strictEqual(new Set(all).size, 472);
+  const all = store.pickWords({ type: "all" }, 1000);
+  assert.strictEqual(all.length, 520);
+  assert.strictEqual(new Set(all).size, 520);
 
   assert.strictEqual(store.pickWords({ type: "due" }, 10).length, 0, "nothing due on a fresh profile");
 

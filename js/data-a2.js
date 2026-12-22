@@ -1,9 +1,9 @@
-// A2 — Elementary. 8 units, 96 words.
+// A2 — Elementary. 12 units, 144 words.
 window.DUTCH_LEVELS = window.DUTCH_LEVELS || [];
 window.DUTCH_LEVELS.push({
   id: "A2",
   title: { en: "Elementary", ur: "بنیادی" },
-  blurb: { en: "Work, travel, housing, feelings, study, media, errands and nature.", ur: "کام، سفر، رہائش، جذبات، تعلیم، میڈیا، روزمرہ کام اور فطرت۔" },
+  blurb: { en: "Work, travel, housing, feelings, study, media, errands, nature, shopping, the doctor, the municipality and public transport.", ur: "کام، سفر، رہائش، جذبات، تعلیم، میڈیا، روزمرہ کام، فطرت، خریداری، ڈاکٹر، میونسپلٹی اور پبلک ٹرانسپورٹ۔" },
   units: [
     { id: "a2-work", emoji: "💼", title: { en: "Work & professions", ur: "کام اور پیشے" }, words: [
       { nl: "baan", en: "job", ur: "نوکری", pos: "noun", art: "de", pl: "banen", xNl: "Zij heeft een nieuwe baan.", xEn: "She has a new job.", xUr: "اس کی نئی نوکری ہے۔" },
@@ -116,6 +116,62 @@ window.DUTCH_LEVELS.push({
       { nl: "rivier", en: "river", ur: "دریا", pos: "noun", art: "de", pl: "rivieren", xNl: "De rivier is lang.", xEn: "The river is long.", xUr: "دریا لمبا ہے۔" },
       { nl: "zee", en: "sea", ur: "سمندر", pos: "noun", art: "de", pl: "zeeën", xNl: "De zee is koud.", xEn: "The sea is cold.", xUr: "سمندر ٹھنڈا ہے۔" },
       { nl: "berg", en: "mountain", ur: "پہاڑ", pos: "noun", art: "de", pl: "bergen", xNl: "De berg is hoog.", xEn: "The mountain is high.", xUr: "پہاڑ اونچا ہے۔" }
+    ]},
+    { id: "a2-shopping", emoji: "🛒", title: { en: "Shopping & money", ur: "خریداری اور پیسے" }, words: [
+      { nl: "kassa", en: "checkout / till", ur: "کیش کاؤنٹر", pos: "noun", art: "de", pl: "kassa's", xNl: "U kunt betalen bij de kassa.", xEn: "You can pay at the checkout.", xUr: "آپ کیش کاؤنٹر پر ادائیگی کر سکتے ہیں۔" },
+      { nl: "bon", en: "receipt", ur: "رسید", pos: "noun", art: "de", pl: "bonnen", xNl: "Mag ik de bon?", xEn: "May I have the receipt?", xUr: "کیا مجھے رسید مل سکتی ہے؟" },
+      { nl: "aanbieding", en: "special offer", ur: "خصوصی پیشکش", pos: "noun", art: "de", pl: "aanbiedingen", xNl: "De kaas is in de aanbieding.", xEn: "The cheese is on special offer.", xUr: "پنیر خصوصی پیشکش پر ہے۔" },
+      { nl: "korting", en: "discount", ur: "رعایت", pos: "noun", art: "de", pl: "kortingen", xNl: "Ik krijg tien procent korting.", xEn: "I get a ten percent discount.", xUr: "مجھے دس فیصد رعایت ملتی ہے۔" },
+      { nl: "duur", en: "expensive", ur: "مہنگا", pos: "adj", xNl: "Die jas is te duur.", xEn: "That coat is too expensive.", xUr: "وہ کوٹ بہت مہنگا ہے۔" },
+      { nl: "goedkoop", en: "cheap", ur: "سستا", pos: "adj", xNl: "Deze schoenen zijn goedkoop.", xEn: "These shoes are cheap.", xUr: "یہ جوتے سستے ہیں۔" },
+      { nl: "kosten", en: "to cost", ur: "قیمت ہونا", pos: "verb", xNl: "Hoeveel gaat dit kosten?", xEn: "How much is this going to cost?", xUr: "اس کی کتنی قیمت ہوگی؟" },
+      { nl: "pinpas", en: "debit card", ur: "ڈیبٹ کارڈ", pos: "noun", art: "de", pl: "pinpassen", xNl: "Ik betaal met mijn pinpas.", xEn: "I pay with my debit card.", xUr: "میں اپنے ڈیبٹ کارڈ سے ادائیگی کرتا ہوں۔" },
+      { nl: "contant", en: "in cash", ur: "نقد", pos: "adv", xNl: "Kan ik contant betalen?", xEn: "Can I pay in cash?", xUr: "کیا میں نقد ادائیگی کر سکتا ہوں؟" },
+      { nl: "wisselgeld", en: "change (money back)", ur: "بقایا رقم", pos: "noun", art: "het", pl: "", xNl: "Hier is uw wisselgeld.", xEn: "Here is your change.", xUr: "یہ رہی آپ کی بقایا رقم۔" },
+      { nl: "ruilen", en: "to exchange (a product)", ur: "تبدیل کرنا", pos: "verb", xNl: "Kan ik deze broek ruilen?", xEn: "Can I exchange these trousers?", xUr: "کیا میں یہ پتلون تبدیل کر سکتا ہوں؟" },
+      { nl: "maat", en: "size", ur: "سائز / ناپ", pos: "noun", art: "de", pl: "maten", xNl: "Welke maat heeft u?", xEn: "What size are you?", xUr: "آپ کا سائز کیا ہے؟" }
+    ]},
+    { id: "a2-doctor", emoji: "🩺", title: { en: "Doctor & pharmacy", ur: "ڈاکٹر اور فارمیسی" }, words: [
+      { nl: "huisarts", en: "GP / family doctor", ur: "فیملی ڈاکٹر", pos: "noun", art: "de", pl: "huisartsen", xNl: "Ik heb een afspraak bij de huisarts.", xEn: "I have an appointment with the GP.", xUr: "میری فیملی ڈاکٹر کے پاس ملاقات ہے۔" },
+      { nl: "apotheek", en: "pharmacy", ur: "فارمیسی / دواخانہ", pos: "noun", art: "de", pl: "apotheken", xNl: "De apotheek is tot zes uur open.", xEn: "The pharmacy is open until six.", xUr: "فارمیسی چھ بجے تک کھلی ہے۔" },
+      { nl: "recept", en: "prescription", ur: "نسخہ", pos: "noun", art: "het", pl: "recepten", xNl: "De dokter geeft mij een recept.", xEn: "The doctor gives me a prescription.", xUr: "ڈاکٹر مجھے نسخہ دیتا ہے۔" },
+      { nl: "pijn", en: "pain", ur: "درد", pos: "noun", art: "de", pl: "", xNl: "Ik heb pijn in mijn rug.", xEn: "I have pain in my back.", xUr: "میری کمر میں درد ہے۔" },
+      { nl: "koorts", en: "fever", ur: "بخار", pos: "noun", art: "de", pl: "", xNl: "Mijn zoon heeft koorts.", xEn: "My son has a fever.", xUr: "میرے بیٹے کو بخار ہے۔" },
+      { nl: "hoofdpijn", en: "headache", ur: "سر درد", pos: "noun", art: "de", pl: "", xNl: "Ik heb al twee dagen hoofdpijn.", xEn: "I have had a headache for two days.", xUr: "مجھے دو دن سے سر درد ہے۔" },
+      { nl: "hoesten", en: "to cough", ur: "کھانسنا", pos: "verb", xNl: "Ik moet de hele nacht hoesten.", xEn: "I keep coughing all night.", xUr: "میں ساری رات کھانستا رہتا ہوں۔" },
+      { nl: "verkoudheid", en: "a cold", ur: "زکام", pos: "noun", art: "de", pl: "", xNl: "Een verkoudheid duurt ongeveer een week.", xEn: "A cold lasts about a week.", xUr: "زکام تقریباً ایک ہفتہ رہتا ہے۔" },
+      { nl: "pil", en: "pill / tablet", ur: "گولی", pos: "noun", art: "de", pl: "pillen", xNl: "Neem elke ochtend één pil.", xEn: "Take one pill every morning.", xUr: "ہر صبح ایک گولی لیں۔" },
+      { nl: "verzekering", en: "insurance", ur: "بیمہ", pos: "noun", art: "de", pl: "verzekeringen", xNl: "De verzekering betaalt de rekening.", xEn: "The insurance pays the bill.", xUr: "بیمہ بل ادا کرتا ہے۔" },
+      { nl: "spreekuur", en: "consulting hours", ur: "ڈاکٹر کے ملاقات کے اوقات", pos: "noun", art: "het", pl: "spreekuren", xNl: "Het spreekuur is elke ochtend.", xEn: "Consulting hours are every morning.", xUr: "ڈاکٹر کے ملاقات کے اوقات ہر صبح ہیں۔" },
+      { nl: "beterschap", en: "get well soon", ur: "جلد صحت یاب ہوں", pos: "phrase", xNl: "Ik wens je veel beterschap.", xEn: "I hope you get well soon.", xUr: "میری دعا ہے کہ تم جلد صحت یاب ہو جاؤ۔" }
+    ]},
+    { id: "a2-municipality", emoji: "🏛️", title: { en: "Municipality & post", ur: "میونسپلٹی اور ڈاک" }, words: [
+      { nl: "loket", en: "counter / service desk", ur: "کاؤنٹر", pos: "noun", art: "het", pl: "loketten", xNl: "U kunt bij het loket wachten.", xEn: "You can wait at the counter.", xUr: "آپ کاؤنٹر پر انتظار کر سکتے ہیں۔" },
+      { nl: "identiteitsbewijs", en: "proof of identity / ID", ur: "شناختی ثبوت", pos: "noun", art: "het", pl: "identiteitsbewijzen", xNl: "Neem uw identiteitsbewijs mee.", xEn: "Bring your ID with you.", xUr: "اپنا شناختی ثبوت ساتھ لائیں۔" },
+      { nl: "adres", en: "address", ur: "پتہ", pos: "noun", art: "het", pl: "adressen", xNl: "Wat is uw adres?", xEn: "What is your address?", xUr: "آپ کا پتہ کیا ہے؟" },
+      { nl: "handtekening", en: "signature", ur: "دستخط", pos: "noun", art: "de", pl: "handtekeningen", xNl: "Zet hier uw handtekening.", xEn: "Put your signature here.", xUr: "یہاں اپنے دستخط کریں۔" },
+      { nl: "geboortedatum", en: "date of birth", ur: "تاریخ پیدائش", pos: "noun", art: "de", pl: "geboortedata", xNl: "Wat is uw geboortedatum?", xEn: "What is your date of birth?", xUr: "آپ کی تاریخ پیدائش کیا ہے؟" },
+      { nl: "inschrijven", en: "to register", ur: "اندراج کروانا", pos: "verb", xNl: "Ik moet me bij de gemeente inschrijven.", xEn: "I have to register with the municipality.", xUr: "مجھے میونسپلٹی میں اندراج کروانا ہے۔" },
+      { nl: "brief", en: "letter", ur: "خط", pos: "noun", art: "de", pl: "brieven", xNl: "Ik heb een brief van de gemeente.", xEn: "I have a letter from the municipality.", xUr: "میرے پاس میونسپلٹی کا خط ہے۔" },
+      { nl: "pakket", en: "parcel", ur: "پارسل", pos: "noun", art: "het", pl: "pakketten", xNl: "Het pakket komt morgen.", xEn: "The parcel is coming tomorrow.", xUr: "پارسل کل آئے گا۔" },
+      { nl: "postzegel", en: "stamp", ur: "ڈاک ٹکٹ", pos: "noun", art: "de", pl: "postzegels", xNl: "Ik heb een postzegel nodig.", xEn: "I need a stamp.", xUr: "مجھے ایک ڈاک ٹکٹ چاہیے۔" },
+      { nl: "versturen", en: "to send", ur: "بھیجنا", pos: "verb", xNl: "Ik wil dit pakket versturen.", xEn: "I want to send this parcel.", xUr: "میں یہ پارسل بھیجنا چاہتا ہوں۔" },
+      { nl: "brievenbus", en: "letterbox / postbox", ur: "لیٹر باکس", pos: "noun", art: "de", pl: "brievenbussen", xNl: "De brief zit in de brievenbus.", xEn: "The letter is in the letterbox.", xUr: "خط لیٹر باکس میں ہے۔" },
+      { nl: "verblijfsvergunning", en: "residence permit", ur: "رہائشی اجازت نامہ", pos: "noun", art: "de", pl: "verblijfsvergunningen", xNl: "Mijn verblijfsvergunning is vijf jaar geldig.", xEn: "My residence permit is valid for five years.", xUr: "میرا رہائشی اجازت نامہ پانچ سال کے لیے کارآمد ہے۔" }
+    ]},
+    { id: "a2-transport", emoji: "🚆", title: { en: "Public transport", ur: "پبلک ٹرانسپورٹ" }, words: [
+      { nl: "perron", en: "platform", ur: "پلیٹ فارم", pos: "noun", art: "het", pl: "perrons", xNl: "De trein vertrekt van perron vijf.", xEn: "The train leaves from platform five.", xUr: "ٹرین پلیٹ فارم پانچ سے روانہ ہوتی ہے۔" },
+      { nl: "halte", en: "stop (bus/tram)", ur: "اسٹاپ", pos: "noun", art: "de", pl: "haltes", xNl: "Ik stap uit bij de volgende halte.", xEn: "I get off at the next stop.", xUr: "میں اگلے اسٹاپ پر اتروں گا۔" },
+      { nl: "OV-chipkaart", en: "public transport card", ur: "پبلک ٹرانسپورٹ کارڈ", pos: "noun", art: "de", pl: "OV-chipkaarten", xNl: "Ik reis met mijn OV-chipkaart.", xEn: "I travel with my public transport card.", xUr: "میں اپنے پبلک ٹرانسپورٹ کارڈ سے سفر کرتا ہوں۔" },
+      { nl: "inchecken", en: "to check in (public transport)", ur: "چیک ان کرنا", pos: "verb", xNl: "Je moet altijd inchecken in de bus.", xEn: "You always have to check in on the bus.", xUr: "بس میں ہمیشہ چیک ان کرنا ضروری ہے۔" },
+      { nl: "instappen", en: "to get on / board", ur: "سوار ہونا", pos: "verb", xNl: "U kunt nu instappen.", xEn: "You can board now.", xUr: "آپ اب سوار ہو سکتے ہیں۔" },
+      { nl: "uitstappen", en: "to get off", ur: "اترنا", pos: "verb", xNl: "Wij moeten hier uitstappen.", xEn: "We have to get off here.", xUr: "ہمیں یہاں اترنا ہے۔" },
+      { nl: "overstappen", en: "to change (trains or buses)", ur: "گاڑی بدلنا", pos: "verb", xNl: "In Utrecht moet je overstappen.", xEn: "You have to change in Utrecht.", xUr: "یوٹریخت میں گاڑی بدلنی ہوگی۔" },
+      { nl: "vertraging", en: "delay", ur: "تاخیر", pos: "noun", art: "de", pl: "vertragingen", xNl: "De trein heeft tien minuten vertraging.", xEn: "The train is ten minutes late.", xUr: "ٹرین دس منٹ تاخیر سے ہے۔" },
+      { nl: "dienstregeling", en: "timetable", ur: "ٹائم ٹیبل", pos: "noun", art: "de", pl: "dienstregelingen", xNl: "Kijk even op de dienstregeling.", xEn: "Just check the timetable.", xUr: "ذرا ٹائم ٹیبل دیکھ لیں۔" },
+      { nl: "conducteur", en: "conductor / ticket inspector", ur: "کنڈکٹر", pos: "noun", art: "de", pl: "conducteurs", xNl: "De conducteur controleert de kaartjes.", xEn: "The conductor checks the tickets.", xUr: "کنڈکٹر ٹکٹ چیک کرتا ہے۔" },
+      { nl: "tram", en: "tram", ur: "ٹرام", pos: "noun", art: "de", pl: "trams", xNl: "Ik neem de tram naar het centrum.", xEn: "I take the tram to the centre.", xUr: "میں شہر کے مرکز کے لیے ٹرام لیتا ہوں۔" },
+      { nl: "enkele reis", en: "single ticket / one way", ur: "یک طرفہ ٹکٹ", pos: "phrase", xNl: "Een enkele reis naar Utrecht, alstublieft.", xEn: "A single ticket to Utrecht, please.", xUr: "یوٹریخت کا ایک یک طرفہ ٹکٹ، براہِ کرم۔" }
     ]}
   ]
 });
