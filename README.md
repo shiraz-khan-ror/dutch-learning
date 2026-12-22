@@ -39,10 +39,11 @@ Every word includes:
 
 ### Pages
 
-- **Home** — progress summary, daily goal and streak, level cards with a recommended next level, quick-start tiles for every practice mode, and a "Word of the day".
+- **Home** — progress summary, daily goal and streak, level cards with a recommended next level, an exam-prep banner, quick-start tiles for every practice mode, and a "Word of the day".
 - **Level** — units in the level, with Study / Quiz / Match shortcuts and an expandable word list per unit.
 - **Words** — search all 376 words (Dutch, English, Urdu or example sentences, accent-insensitive), filter by level or unit, and load more results.
 - **Practice** — pick a mode and which words to practise (smart mix, due reviews, a level, or all words).
+- **Exam** — preparation for the Dutch citizenship / integration exam (*inburgeringsexamen* A2): what each exam part involves, links to A2 practice, and a free KNM quiz.
 - **Progress** — overall mastery, progress by level, recent sessions, and settings.
 
 ### Practice modes
@@ -58,7 +59,16 @@ Every word includes:
 
 Keyboard shortcuts are available in sessions: `1`–`4` to choose options or grade cards, `Enter` to reveal/continue, and `Esc` to exit.
 
-### Audio
+### Exam preparation (inburgeringsexamen A2)
+
+The **Exam** page (`#/exam`) helps you prepare for Dutch citizenship through naturalisation:
+
+- An overview of the five exam parts — **Lezen** (reading), **Luisteren** (listening), **Spreken** (speaking), **Schrijven** (writing) and **KNM** (*Kennis van de Nederlandse Maatschappij*) — with exam durations, plus a note about ONA and the participation declaration (PVT).
+- One-click A2 practice for the four language parts: reading → quiz, listening → listening, speaking → flashcards, writing → typing (all scoped to A2).
+- A **KNM quiz**: 32 questions covering the 8 KNM themes (work & income, manners/values & norms, housing, health, history & geography, authorities & services, government & rule of law, education & upbringing). Each session gives 10 random questions (or all 4 questions of a chosen theme). Questions are in simple Dutch with an English or Urdu translation, and the answer feedback explains the rule in Dutch, English and Urdu.
+- KNM progress is tracked per question (seen / correct) and shown on the exam page, with a per-theme breakdown. KNM sessions earn 10 XP per correct answer and appear in Progress → Recent sessions.
+
+Taalmaatje is an unofficial study aid and is not connected to DUO or the IND. Rules, costs and exam formats can change — always check [inburgeren.nl](https://www.inburgeren.nl) and [ind.nl](https://www.ind.nl).
 
 Dutch words and example sentences use the browser's built-in **Web Speech API** (`nl-NL`). No audio files or network calls are needed.
 
@@ -70,7 +80,7 @@ Dutch words and example sentences use the browser's built-in **Web Speech API** 
 
 - Each word moves through SRS boxes `0–6` with review intervals of 5 minutes, 1 day, 3 days, 7 days, 14 days, 30 days and 60 days. A word counts as **mastered** from box 4 (14 days).
 - Answering correctly moves a word up a box; a wrong answer puts it back in box 0 for a quick review.
-- Progress, XP (daily goal 50 XP), streaks, recent sessions and settings are stored in `localStorage` under the key `taalmaatje.v1`.
+- Progress, XP (daily goal 50 XP), streaks, recent sessions, KNM exam progress and settings are stored in `localStorage` under the key `taalmaatje.v1`.
 - Reset progress any time from Progress → Settings. The reset keeps your UI language and preferences.
 
 ### Interface language
@@ -111,6 +121,27 @@ window.DUTCH_LEVELS.push({
 
 Word IDs are generated automatically as `<unit-id>-<index>`. Keep unit IDs unique and avoid duplicate Dutch headwords (the validator checks this). After editing, run the validator.
 
+## Add or edit KNM questions
+
+KNM exam questions live in `js/exam-knm.js` (`window.EXAM_KNM`). Each question has a unique `id`, a `theme` (one of the 8 theme ids in `EXAM_KNM.themes`), the Dutch question `q`, English and Urdu translations `en`/`ur`, exactly four `options` (`{ nl, en, ur, correct }`), and an `explain` in all three languages:
+
+```js
+{
+  id: "knm-werk-5",
+  theme: "werk",
+  q: "…", en: "…", ur: "…",
+  options: [
+    { nl: "…", en: "…", ur: "…", correct: true },
+    { nl: "…", en: "…", ur: "…" },
+    { nl: "…", en: "…", ur: "…" },
+    { nl: "…", en: "…", ur: "…" }
+  ],
+  explain: { nl: "…", en: "…", ur: "…" }
+}
+```
+
+Run `node test/exam.test.js` afterwards to check the bank.
+
 ## Project structure
 
 ```
@@ -124,10 +155,13 @@ dutch-learning/
 │   ├── store.js        # catalog, localStorage progress, SRS, XP, word selection
 │   ├── questions.js    # question builders, answer checking, distractors
 │   ├── session.js      # session engine (flashcards, quiz, listening, typing, match, smart)
+│   ├── exam-knm.js     # KNM question bank (8 themes, 32 questions, NL/EN/UR)
+│   ├── exam.js         # exam prep page + KNM quiz engine
 │   └── app.js          # app shell, routing, pages, settings, session overlay
 └── test/
     ├── validate-data.js  # offline vocabulary validator
-    └── logic.test.js     # offline store/question logic tests
+    ├── logic.test.js     # offline store/question logic tests
+    └── exam.test.js      # offline exam page, KNM bank, store + quiz engine tests
 ```
 
 ## Tests
@@ -137,13 +171,15 @@ No dependencies are required; the tests run with Node:
 ```bash
 node test/validate-data.js
 node test/logic.test.js
+node test/exam.test.js
 ```
 
 - `validate-data.js` checks every level, unit and word for required fields, valid articles, unique Dutch headwords, and example sentences containing the headword.
 - `logic.test.js` exercises the store (catalog, SRS grading, XP, stats, word selection) and question helpers (typing checks, blanks, distractors).
+- `exam.test.js` checks the KNM question bank, question selection, KNM progress persistence/reset, EN/UR i18n key parity, the exam page markup and the KNM quiz flow (answers, keyboard, results, review, XP, sessions).
 
 ## Notes
 
-- Routing uses hash URLs (`#/`, `#/level/A0`, `#/words`, `#/practice`, `#/progress`), with query params such as `#/words?level=A1`, `#/practice?mode=quiz&scope=level:A0`, and `#/progress?focus=settings`.
+- Routing uses hash URLs (`#/`, `#/level/A0`, `#/words`, `#/practice`, `#/exam`, `#/progress`), with query params such as `#/words?level=A1`, `#/practice?mode=quiz&scope=level=A0`, and `#/progress?focus=settings`.
 - Fonts (Plus Jakarta Sans and Noto Nastaliq Urdu) load from Google Fonts when online; offline, the app falls back to system fonts.
 - Best experienced in a modern browser (Chrome, Edge, Safari or Firefox) with sound enabled.
