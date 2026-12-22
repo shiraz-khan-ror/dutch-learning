@@ -35,6 +35,8 @@
     play: '<path d="m7 4 13 8-13 8z" fill="currentColor" stroke="none"/>',
     eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/>',
     moon: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
+    book: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
+    mic: '<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/>',
     exam: '<path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/><path d="M22 10v6"/>'
   };
   Object.keys(ICONS).forEach((name) => {
@@ -97,7 +99,7 @@
   function modeLabel(mode) {
     return t("session_" + mode);
   }
-  const MODE_ICONS = { flashcards: "cards", quiz: "help", listening: "headphones", typing: "keyboard", match: "shuffle", smart: "sparkles", knm: "exam" };
+  const MODE_ICONS = { flashcards: "cards", quiz: "help", listening: "headphones", typing: "keyboard", match: "shuffle", smart: "sparkles", knm: "exam", lezen: "book", luisteren: "headphones", spreken: "mic", schrijven: "keyboard" };
   const MODES = ["flashcards", "quiz", "listening", "typing", "match", "smart"];
 
   // ---------- app state ----------
@@ -881,12 +883,23 @@
     try { overlay.scrollTop = 0; } catch (e) { /* ignore */ }
   }
 
+  function startExamSkill(skill) {
+    const overlay = document.getElementById("session-overlay");
+    if (!overlay || !App.examSkills) return;
+    overlay.innerHTML = "";
+    overlay.hidden = false;
+    document.body.classList.add("session-open");
+    App.examSkills.start({ skill: skill }, overlay, { onExit: closeSession });
+    try { overlay.scrollTop = 0; } catch (e) { /* ignore */ }
+  }
+
   function closeSession() {
     const overlay = document.getElementById("session-overlay");
     if (overlay) {
       overlay.hidden = true;
       overlay.innerHTML = "";
     }
+    if (App.examSkills && App.examSkills.stop) App.examSkills.stop();
     document.body.classList.remove("session-open");
     App.speech.stop();
     render({ keepScroll: true });
@@ -912,7 +925,7 @@
     if (route.name === "level") page = renderLevel(route);
     else if (route.name === "words") page = renderWords(route);
     else if (route.name === "practice") page = renderPractice(route);
-    else if (route.name === "exam") page = App.exam.renderPage({ onStartKnm: startKnmSession });
+    else if (route.name === "exam") page = App.exam.renderPage({ onStartKnm: startKnmSession, onSkill: startExamSkill });
     else if (route.name === "progress") page = renderProgress(route);
     else page = renderHome(route);
 

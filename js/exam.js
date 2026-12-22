@@ -101,6 +101,95 @@
     return { done, total: qs.length, mastered, weak: done - mastered };
   }
 
+  // ---------- exam skills & readiness ----------
+  function clamp01(n) {
+    return Math.max(0, Math.min(1, Number.isFinite(n) ? n : 0));
+  }
+
+  function skillCounts() {
+    if (App.examSkills && typeof App.examSkills.counts === "function") return App.examSkills.counts();
+    const d = window.EXAM_SKILLS || {};
+    const lezen = Array.isArray(d.lezen) ? d.lezen : [];
+    return {
+      lezen: { texts: lezen.length, questions: lezen.reduce((n, tx) => n + ((tx.questions || []).length), 0) },
+      luisteren: { items: Array.isArray(d.luisteren) ? d.luisteren.length : 0 },
+      spreken: { items: Array.isArray(d.spreken) ? d.spreken.length : 0 },
+      schrijven: { items: Array.isArray(d.schrijven) ? d.schrijven.length : 0 }
+    };
+  }
+
+  // Motivational practice indicator (not an official score). Weights:
+  // A2 vocabulary 20%, KNM 25%, Lezen 15%, Luisteren 15%, Spreken 12.5%, Schrijven 12.5%.
+  function readiness() {
+    const a2 = App.store.levelStats ? App.store.levelStats("A2") : { total: 0, mastered: 0 };
+    const wordVal = clamp01(a2.total ? a2.mastered / a2.total : 0);
+    const ks = stats();
+    const knmCoverage = clamp01(ks.total ? ks.seen / ks.total : 0);
+    const knmAccuracy = clamp01(ks.attempts ? ks.correct / ks.attempts : 0);
+    const knmVal = clamp01(0.6 * knmCoverage + 0.4 * knmAccuracy);
+    const sp = App.store.skillProgress ? App.store.skillProgress() : {};
+    const cnt = skillCounts();
+
+    function mcqPart(skill, target) {
+      const p = sp[skill] || {};
+      const total = p.total || 0;
+      const correct = p.correct || 0;
+      const accuracy = total ? correct / total : 0;
+      const coverage = target ? Math.min(1, total / target) : 0;
+      return { value: clamp01(accuracy * coverage), total: total, correct: correct, accuracy: clamp01(accuracy), coverage: clamp01(coverage), target: target };
+    }
+    function selfPart(skill, target) {
+      const p = sp[skill] || {};
+      const done = p.items && typeof p.items === "object" ? Object.keys(p.items).length : 0;
+      return { value: target ? Math.min(1, done / target) : 0, done: done, target: target };
+    }
+
+    const lezen = mcqPart("lezen", cnt.lezen.questions);
+    const luisteren = mcqPart("luisteren", cnt.luisteren.items);
+    const spreken = selfPart("spreken", cnt.spreken.items);
+    const schrijven = selfPart("schrijven", cnt.schrijven.items);
+
+    const components = [
+      {
+        key: "words", weight: 0.2, value: wordVal, labelKey: "readiness_words",
+        detail: t("readiness_words_detail", { mastered: a2.mastered, total: a2.total })
+      },
+      {
+        key: "knm", weight: 0.25, value: knmVal, labelKey: "readiness_knm",
+        detail: t("readiness_knm_detail", { mastered: ks.mastered, seen: ks.seen, total: ks.total, pct: ks.pct })
+      },
+      {
+        key: "lezen", weight: 0.15, value: lezen.value, labelKey: "readiness_lezen",
+        detail: lezen.total ? t("readiness_mcq_detail", { correct: lezen.correct, total: lezen.total }) : t("readiness_not_practised")
+      },
+      {
+        key: "luisteren", weight: 0.15, value: luisteren.value, labelKey: "readiness_luisteren",
+        detail: luisteren.total ? t("readiness_mcq_detail", { correct: luisteren.correct, total: luisteren.total }) : t("readiness_not_practised")
+      },
+      {
+        key: "spreken", weight: 0.125, value: spreken.value, labelKey: "readiness_spreken",
+        detail: spreken.done ? t("readiness_spreken_detail", { done: spreken.done, total: spreken.target }) : t("readiness_not_practised")
+      },
+      {
+        key: "schrijven", weight: 0.125, value: schrijven.value, labelKey: "readiness_schrijven",
+        detail: schrijven.done ? t("readiness_schrijven_detail", { done: schrijven.done, total: schrijven.target }) : t("readiness_not_practised")
+      }
+    ];
+    const score = Math.round(components.reduce((sum, c) => sum + c.weight * c.value, 0) * 100);
+    const status = score >= 80 ? "high" : score >= 50 ? "mid" : "low";
+    return {
+      score: score,
+      status: status,
+      components: components,
+      words: { mastered: a2.mastered, total: a2.total, value: wordVal },
+      knm: { value: knmVal, coverage: knmCoverage, accuracy: knmAccuracy, mastered: ks.mastered, seen: ks.seen, total: ks.total, pct: ks.pct },
+      lezen: lezen,
+      luisteren: luisteren,
+      spreken: spreken,
+      schrijven: schrijven
+    };
+  }
+
   // ---------- page: exam prep (#/exam) ----------
   function linksHtml() {
     return '<div class="exam-links">' +
@@ -123,7 +212,10 @@
 
   function renderPage(opts) {
     const onStart = (opts && opts.onStartKnm) || function () {};
+    const onSkill = (opts && opts.onSkill) || function () {};
     const st = stats();
+    const cnt = skillCounts();
+    const rd = readiness();
 
     const hero = '<section class="exam-hero">' +
       '<span class="eyebrow">' + icon("exam") + " " + t("exam_eyebrow") + "</span>" +
@@ -137,13 +229,51 @@
       linksHtml() +
       "</section>";
 
+    const rdRows = rd.components.map((c) => {
+      const v = Math.round(c.value * 100);
+      const wp = Math.round(c.weight * 1000) / 10;
+      return '<div class="readiness-row" data-component="' + c.key + '">' +
+        '<div class="readiness-row-head">' +
+        '<span class="readiness-row-label">' + t(c.labelKey) + "</span>" +
+        '<span class="readiness-row-score"><b>' + v + '%</b> <span class="muted small">' + t("readiness_weight", { pct: wp }) + "</span></span>" +
+        "</div>" +
+        '<span class="bar"><span style="width:' + v + '%"></span></span>' +
+        '<span class="muted small readiness-row-detail">' + c.detail + "</span>" +
+        "</div>";
+    }).join("");
+    const ringColor = rd.status === "high" ? "var(--ok)" : "var(--accent)";
+    const readinessSection = '<section class="card readiness-card" id="readiness">' +
+      '<div class="readiness-main">' +
+      '<div class="ring readiness-ring" style="background: conic-gradient(' + ringColor + " " + (rd.score * 3.6) + 'deg, var(--line) 0deg)"><div class="ring-inner"><b>' + rd.score + "%</b><span>" + t("readiness_score") + "</span></div></div>" +
+      '<div class="readiness-copy">' +
+      '<div class="readiness-title-row"><h2>' + t("readiness_title") + '</h2><span class="chip ' + (rd.status === "high" ? "soft" : "ghost") + ' readiness-status">' + t("readiness_status_" + rd.status) + "</span></div>" +
+      '<p class="muted readiness-desc">' + t("readiness_desc_" + rd.status) + "</p>" +
+      '<p class="muted small readiness-sub">' + t("readiness_sub") + "</p>" +
+      "</div></div>" +
+      '<div class="readiness-components-title knm-explain-label">' + t("readiness_components") + "</div>" +
+      '<div class="readiness-components">' + rdRows + "</div>" +
+      '<p class="muted small readiness-disclaimer">' + t("readiness_disclaimer") + "</p>" +
+      "</section>";
+
+    function skillActions(skill, mode, meta) {
+      return '<p class="part-meta muted small">' + meta + "</p>" +
+        '<div class="exam-part-actions">' +
+        '<button type="button" class="btn primary sm" data-exam-skill="' + skill + '">' + icon("play") + " " + t("skill_" + skill + "_start") + "</button>" +
+        practiseBtn(mode) +
+        "</div>";
+    }
+
     const parts = '<section class="section">' +
       '<div class="section-head"><h2>' + t("exam_parts_title") + "</h2></div>" +
       '<div class="exam-parts">' +
-      partCard("lezen", "📖", "exam_lezen", "exam_lezen_desc", practiseBtn("quiz")) +
-      partCard("luisteren", "🎧", "exam_luisteren", "exam_luisteren_desc", practiseBtn("listening")) +
-      partCard("spreken", "🗣️", "exam_spreken", "exam_spreken_desc", practiseBtn("flashcards")) +
-      partCard("schrijven", "✍️", "exam_schrijven", "exam_schrijven_desc", practiseBtn("typing")) +
+      partCard("lezen", "📖", "exam_lezen", "exam_lezen_desc",
+        skillActions("lezen", "quiz", t("skill_lezen_meta", { texts: cnt.lezen.texts, questions: cnt.lezen.questions }))) +
+      partCard("luisteren", "🎧", "exam_luisteren", "exam_luisteren_desc",
+        skillActions("luisteren", "listening", t("skill_luisteren_meta", { n: cnt.luisteren.items }))) +
+      partCard("spreken", "🗣️", "exam_spreken", "exam_spreken_desc",
+        skillActions("spreken", "flashcards", t("skill_spreken_meta", { n: cnt.spreken.items }))) +
+      partCard("schrijven", "✍️", "exam_schrijven", "exam_schrijven_desc",
+        skillActions("schrijven", "typing", t("skill_schrijven_meta", { n: cnt.schrijven.items }))) +
       partCard("knm", "🏛️", "exam_knm", "exam_knm_desc",
         '<button type="button" class="btn primary sm" data-exam-start="quiz">' + icon("play") + " " + t("exam_start_quiz") + "</button>") +
       partCard("extras", "📋", "exam_extras", "exam_extras_desc", "") +
@@ -197,7 +327,7 @@
 
     const html = '<div class="page exam-page">' +
       '<div class="page-head"><h1>' + t("exam_title") + '</h1><p class="muted">' + t("exam_sub") + "</p></div>" +
-      hero + parts + knm + tips +
+      hero + readinessSection + parts + knm + tips +
       "</div>";
 
     function bind(root) {
@@ -210,6 +340,13 @@
           else if (id && id !== "quiz") cfg = { themeId: id };
           App.fx.click();
           onStart(cfg);
+        });
+      });
+      root.querySelectorAll("[data-exam-skill]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const skill = btn.getAttribute("data-exam-skill") || "";
+          App.fx.click();
+          onSkill(skill);
         });
       });
     }
@@ -671,6 +808,7 @@
     weakQuestions,
     stats,
     themeStats,
+    readiness,
     bank,
     themes,
     KNM_LENGTH,

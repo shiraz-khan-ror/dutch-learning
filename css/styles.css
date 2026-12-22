@@ -723,6 +723,76 @@ html[dir="rtl"] .exam-banner .btn .ico, html[dir="rtl"] .exam-part .btn .ico { t
 .knm-review-mean { font-size: 13px; color: var(--muted); unicode-bidi: plaintext; }
 .knm-review-mean .ur { font-size: 14px; line-height: 1.9; }
 
+/* ---------- exam readiness dashboard ---------- */
+.readiness-card { display: flex; flex-direction: column; gap: 14px; }
+.readiness-main { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+.readiness-ring { width: 124px; height: 124px; flex: none; }
+.readiness-ring .ring-inner { width: 96px; height: 96px; }
+.readiness-ring .ring-inner b { font-size: 24px; }
+.readiness-copy { flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.readiness-title-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.readiness-title-row h2 { font-size: 20px; font-weight: 800; letter-spacing: -0.01em; }
+.readiness-desc { line-height: 1.6; }
+.readiness-sub { line-height: 1.6; }
+.readiness-components-title { margin-top: 4px; }
+.readiness-components { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px 18px; }
+.readiness-row { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.readiness-row-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.readiness-row-label { font-size: 14px; font-weight: 700; }
+.readiness-row-score { font-size: 13px; display: inline-flex; align-items: baseline; gap: 5px; white-space: nowrap; }
+.readiness-row-score b { font-family: var(--font); color: var(--ink); }
+.readiness-row .bar { height: 8px; }
+.readiness-row-detail { line-height: 1.5; unicode-bidi: plaintext; }
+.readiness-disclaimer { line-height: 1.6; padding-top: 10px; border-top: 1px dashed var(--line); }
+.part-meta { line-height: 1.55; margin: 0; }
+.exam-part-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.exam-part-actions .btn { align-self: auto; }
+
+/* ---------- exam skill sessions ---------- */
+.passage-card { background: #fff; border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow); padding: 20px 22px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.passage-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.passage-heading { min-width: 0; }
+.passage-title { font-size: 17px; font-weight: 800; line-height: 1.4; overflow-wrap: anywhere; }
+.passage-title-tr { font-size: 14px; color: var(--ink-2); line-height: 1.7; margin-top: 2px; unicode-bidi: plaintext; }
+.passage-text { font-size: 15.5px; line-height: 1.75; color: var(--ink); white-space: pre-line; overflow-wrap: anywhere; background: #faf6ef; border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+.passage-translation { border-top: 1px dashed var(--line-2); padding-top: 10px; }
+.passage-translation summary { cursor: pointer; font-size: 13.5px; font-weight: 700; color: var(--accent-dark); }
+.passage-tr-en { font-size: 13.5px; color: var(--ink-2); line-height: 1.65; margin-top: 8px; white-space: pre-line; }
+.passage-tr-ur { margin-top: 8px; white-space: pre-line; unicode-bidi: plaintext; }
+.passage-tr-ur .ur { font-size: 14.5px; line-height: 2; display: block; }
+.passage-meta { text-align: end; }
+.skill-listen-box .listen-controls { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: center; }
+.skill-listen-box p { margin: 0; }
+.skill-transcript { white-space: pre-line; }
+.skill-question { padding-top: 22px; }
+.skill-title { font-size: 19px; font-weight: 800; line-height: 1.4; overflow-wrap: anywhere; }
+.skill-title-tr { font-size: 14px; color: var(--ink-2); line-height: 1.75; unicode-bidi: plaintext; margin-top: -8px; }
+.skill-task { font-size: 16px; font-weight: 600; line-height: 1.7; }
+.skill-model { display: flex; flex-direction: column; gap: 8px; }
+.skill-rate-hint { margin: 0; line-height: 1.6; }
+.skill-rate-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.skill-rate-good { background: #f0fdf4; border: 1.5px solid #86efac; color: #15803d; }
+.skill-rate-good:hover { background: #dcfce7; }
+.skill-rate-again { border: 1.5px solid var(--line); }
+.skill-reveal { align-self: flex-start; }
+.skill-label { font-size: 13.5px; font-weight: 700; color: var(--ink-2); }
+.skill-textarea { width: 100%; min-height: 130px; border: 1.5px solid var(--line); border-radius: 14px; padding: 12px 15px; font-size: 15.5px; line-height: 1.65; font-family: var(--font); background: #fbf7f0; outline: none; transition: .15s; resize: vertical; }
+.skill-textarea:focus { border-color: #fdba74; background: #fff; box-shadow: 0 0 0 4px #fff1e6; }
+.skill-write-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.skill-checklist { display: flex; flex-direction: column; gap: 8px; }
+.skill-checks { display: flex; flex-direction: column; gap: 6px; }
+.skill-check { display: flex; align-items: flex-start; gap: 10px; text-align: start; width: 100%; background: #fff; border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 12px; transition: border-color .15s, background .15s; }
+.skill-check:hover { border-color: #fdba74; background: #fffaf5; }
+.skill-check.done { border-color: #86efac; background: #f0fdf4; }
+.skill-check-box { width: 22px; height: 22px; border-radius: 7px; border: 1.5px solid var(--line-2); background: #fff; color: #15803d; display: grid; place-items: center; flex: none; margin-top: 2px; }
+.skill-check.done .skill-check-box { border-color: var(--ok); background: var(--ok); color: #fff; }
+.skill-check-box .ico { width: 14px; height: 14px; }
+.skill-check-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.skill-check-nl { font-size: 14px; font-weight: 600; line-height: 1.5; overflow-wrap: anywhere; }
+.skill-check-tr { font-size: 12.5px; color: var(--muted); line-height: 1.6; unicode-bidi: plaintext; }
+.skill-check-tr .ur { font-size: 13.5px; line-height: 1.9; }
+.skill-review-model { grid-column: 1 / -1; font-size: 13.5px; line-height: 1.6; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; overflow-wrap: anywhere; }
+
 /* ---------- Urdu interface (RTL) ---------- */
 html[lang="ur"] body { font-family: var(--font-ur); line-height: 2; }
 html[lang="ur"] h1, html[lang="ur"] h2, html[lang="ur"] h3, html[lang="ur"] h4 { letter-spacing: 0; line-height: 1.8; }
@@ -739,6 +809,9 @@ html[lang="ur"] .exam-fact { line-height: 1.9; }
 html[lang="ur"] .exam-link { font-family: var(--font); line-height: 1.6; }
 html[lang="ur"] .knm-explain-label, html[lang="ur"] .knm-review-label { text-transform: none; letter-spacing: 0; }
 html[lang="ur"] .knm-review-a b { font-family: var(--font); }
+html[lang="ur"] .readiness-desc, html[lang="ur"] .readiness-sub, html[lang="ur"] .readiness-disclaimer, html[lang="ur"] .part-meta, html[lang="ur"] .skill-rate-hint, html[lang="ur"] .skill-check-nl, html[lang="ur"] .passage-tr-en, html[lang="ur"] .skill-title-tr { line-height: 2; }
+html[lang="ur"] .skill-textarea { direction: ltr; font-family: var(--font); text-align: left; }
+html[lang="ur"] .readiness-status { line-height: 1.9; }
 
 /* Latin text and digits keep the Latin UI font even inside the Urdu interface. */
 html[lang="ur"] .nl,
@@ -810,6 +883,16 @@ html[lang="ur"] .ex-en, html[lang="ur"] .tr-en, html[lang="ur"] .uw-en, html[lan
   .exam-hero { padding: 20px 18px; border-radius: 22px; }
   .exam-banner { padding: 16px; }
   .exam-banner .btn, .knm-top .btn, .knm-mode .btn { width: 100%; }
+  .readiness-components { grid-template-columns: 1fr; }
+  .readiness-main { gap: 16px; }
+  .readiness-ring { width: 108px; height: 108px; }
+  .readiness-ring .ring-inner { width: 84px; height: 84px; }
+  .readiness-ring .ring-inner b { font-size: 21px; }
+  .exam-part-actions { flex-direction: column; align-items: stretch; }
+  .exam-part-actions .btn { width: 100%; justify-content: center; }
+  .passage-card { padding: 16px; border-radius: 18px; }
+  .skill-rate-row .btn { flex: 1 1 auto; justify-content: center; }
+  .skill-reveal { width: 100%; justify-content: center; }
   .grade-row { grid-template-columns: repeat(2, 1fr); }
   .fc-card, .q-card, .result-card { padding: 22px 18px; border-radius: 22px; }
   .fc-card { padding-top: 26px; }
