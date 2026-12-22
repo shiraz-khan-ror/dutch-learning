@@ -1167,14 +1167,14 @@ test("Schrijven session: writing area, word count, checklist toggles, model and 
 console.log("Exam readiness dashboard");
 
 test("readiness starts at 0 low with documented weights and targets", () => {
-  const { exam } = makeEnv();
+  const { exam, store } = makeEnv();
   const rd = exam.readiness();
   assert.strictEqual(rd.score, 0);
   assert.strictEqual(rd.status, "low");
   assert.deepStrictEqual(Array.from(rd.components, (c) => c.key), ["words", "knm", "lezen", "luisteren", "spreken", "schrijven"]);
   assert.deepStrictEqual(Array.from(rd.components, (c) => c.weight), [0.2, 0.25, 0.15, 0.15, 0.125, 0.125]);
   assert.ok(rd.components.every((c) => c.value === 0));
-  assert.strictEqual(rd.words.total, 144);
+  assert.strictEqual(rd.words.total, store.catalog().levelById.A2.wordIds.length);
   assert.strictEqual(rd.words.mastered, 0);
   assert.strictEqual(rd.knm.total, 96);
   assert.strictEqual(rd.lezen.target, 12);
@@ -1219,20 +1219,21 @@ test("readiness formulas: accuracy × coverage for MCQ parts, unique items for s
 test("readiness progresses with vocabulary, KNM and all four skills from low to mid to high", () => {
   const { exam, store } = makeEnv();
   const a2Ids = store.catalog().levelById.A2.wordIds;
-  assert.strictEqual(a2Ids.length, 144);
-  // 2 mastered A2 words = 2/144 of the 20% vocabulary weight.
+  const A2 = a2Ids.length;
+  assert.ok(A2 >= 96, "A2 has at least the original 96 words");
+  // 2 mastered A2 words = 2/A2 of the 20% vocabulary weight.
   a2Ids.slice(0, 2).forEach((id) => { store.gradeWord(id, "easy"); store.gradeWord(id, "easy"); });
   assert.strictEqual(store.levelStats("A2").mastered, 2);
-  assert.strictEqual(store.levelStats("A2").total, 144);
+  assert.strictEqual(store.levelStats("A2").total, A2);
   // All 96 KNM questions answered correctly.
   exam.bank().forEach((q) => store.recordKnm(q.id, true));
   // Full Lezen run (12/12, 6 texts).
   store.recordSkill("lezen", { correct: 12, total: 12, items: ["lz-1", "lz-2", "lz-3", "lz-4", "lz-5", "lz-6"] });
   let rd = exam.readiness();
-  // 0.2*(2/144) + 0.25 + 0.15 = 0.4027777... -> 40
+  // 0.2*(2/A2) + 0.25 + 0.15 = just over 0.40 -> 40
   assert.strictEqual(rd.score, 40);
   assert.strictEqual(rd.status, "low");
-  assert.ok(Math.abs(rd.words.value - 2 / 144) < 1e-9);
+  assert.ok(Math.abs(rd.words.value - 2 / A2) < 1e-9);
   assert.strictEqual(rd.knm.value, 1);
   assert.strictEqual(rd.lezen.value, 1);
   assert.strictEqual(rd.spreken.value, 0);
@@ -1262,17 +1263,17 @@ test("readiness progresses with vocabulary, KNM and all four skills from low to 
   assert.ok(html.includes("8 / 8 correct"));
   assert.ok(html.includes("10 / 10 prompts practised"));
   assert.ok(html.includes("6 / 6 tasks written"));
-  assert.ok(html.includes("2 / 144 A2 words mastered"));
+  assert.ok(html.includes("2 / " + A2 + " A2 words mastered"));
   assert.ok(!html.includes("Not practised yet"));
 
   // Master the remaining A2 words -> 100.
   a2Ids.slice(2).forEach((id) => { store.gradeWord(id, "easy"); store.gradeWord(id, "easy"); });
   rd = exam.readiness();
-  assert.strictEqual(rd.words.mastered, 144);
+  assert.strictEqual(rd.words.mastered, A2);
   assert.strictEqual(rd.score, 100);
   assert.strictEqual(rd.status, "high");
   const html2 = exam.renderPage({}).html;
-  assert.ok(html2.includes("144 / 144 A2 words mastered"));
+  assert.ok(html2.includes(A2 + " / " + A2 + " A2 words mastered"));
   assert.ok(html2.includes("Weight 20%"));
   assert.ok(html2.includes("Weight 25%"));
   assert.ok(html2.includes("Weight 15%"));

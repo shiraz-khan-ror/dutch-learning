@@ -1,9 +1,9 @@
-// A0 — Absolute beginner. 10 units, 122 words.
+// A0 — Absolute beginner. 12 units, 150 words.
 window.DUTCH_LEVELS = window.DUTCH_LEVELS || [];
 window.DUTCH_LEVELS.push({
   id: "A0",
   title: { en: "Absolute beginner", ur: "بالکل ابتدائی" },
-  blurb: { en: "First words: greetings, family, numbers, food, everyday things, question words, pronouns and little words.", ur: "پہلے الفاظ: ملاقات، خاندان، گنتی، کھانا، روزمرہ کی چیزیں، سوالیہ الفاظ، ضمائر اور چھوٹے الفاظ۔" },
+  blurb: { en: "First words: greetings, family, numbers, food, everyday things, question words, pronouns, little words, bigger numbers and months.", ur: "پہلے الفاظ: ملاقات، خاندان، گنتی، کھانا، روزمرہ کی چیزیں، سوالیہ الفاظ، ضمائر، چھوٹے الفاظ، بڑی گنتی اور مہینے۔" },
   units: [
     { id: "a0-greetings", emoji: "👋", title: { en: "Greetings & politeness", ur: "ملاقات اور آداب" }, words: [
       { nl: "hallo", en: "hello", ur: "ہیلو", pos: "phrase", xNl: "Hallo, ik ben Anna.", xEn: "Hello, I am Anna.", xUr: "ہیلو، میں اینا ہوں۔" },
@@ -146,6 +146,38 @@ window.DUTCH_LEVELS.push({
       { nl: "geen", en: "no / not a", ur: "کوئی نہیں", pos: "other", xNl: "Ik heb geen auto.", xEn: "I do not have a car.", xUr: "میرے پاس گاڑی نہیں ہے۔" },
       { nl: "heel", en: "very", ur: "بہت", pos: "adv", xNl: "Het eten is heel lekker.", xEn: "The food is very tasty.", xUr: "کھانا بہت مزیدار ہے۔" },
       { nl: "graag", en: "gladly / would like", ur: "خوشی سے", pos: "adv", xNl: "Ik wil graag een kopje thee.", xEn: "I would like a cup of tea.", xUr: "میں ایک کپ چائے لینا چاہوں گا۔" }
+    ]},
+    { id: "a0-numbers-2", emoji: "💯", title: { en: "Numbers 13–1000", ur: "گنتی 13 سے 1000 تک" }, words: [
+      { nl: "dertien", en: "thirteen", ur: "تیرہ", pos: "num", xNl: "Mijn dochter is dertien jaar.", xEn: "My daughter is thirteen years old.", xUr: "میری بیٹی تیرہ سال کی ہے۔" },
+      { nl: "veertien", en: "fourteen", ur: "چودہ", pos: "num", xNl: "De les begint over veertien dagen.", xEn: "The course starts in fourteen days.", xUr: "کورس چودہ دن بعد شروع ہوگا۔" },
+      { nl: "vijftien", en: "fifteen", ur: "پندرہ", pos: "num", xNl: "Ik wacht al vijftien minuten.", xEn: "I have been waiting for fifteen minutes.", xUr: "میں پندرہ منٹ سے انتظار کر رہا ہوں۔" },
+      { nl: "zestien", en: "sixteen", ur: "سولہ", pos: "num", xNl: "Mijn broer is zestien.", xEn: "My brother is sixteen.", xUr: "میرا بھائی سولہ سال کا ہے۔" },
+      { nl: "zeventien", en: "seventeen", ur: "سترہ", pos: "num", xNl: "Ik woon op nummer zeventien.", xEn: "I live at number seventeen.", xUr: "میں سترہ نمبر پر رہتا ہوں۔" },
+      { nl: "achttien", en: "eighteen", ur: "اٹھارہ", pos: "num", xNl: "Met achttien jaar mag je stemmen.", xEn: "At eighteen you are allowed to vote.", xUr: "اٹھارہ سال کی عمر میں ووٹ دے سکتے ہیں۔" },
+      { nl: "negentien", en: "nineteen", ur: "انیس", pos: "num", xNl: "Het kost negentien euro.", xEn: "It costs nineteen euros.", xUr: "اس کی قیمت انیس یورو ہے۔" },
+      { nl: "dertig", en: "thirty", ur: "تیس", pos: "num", xNl: "Een maand heeft dertig of eenendertig dagen.", xEn: "A month has thirty or thirty-one days.", xUr: "ایک مہینے میں تیس یا اکتیس دن ہوتے ہیں۔" },
+      { nl: "veertig", en: "forty", ur: "چالیس", pos: "num", xNl: "Mijn vader is veertig jaar.", xEn: "My father is forty years old.", xUr: "میرے والد چالیس سال کے ہیں۔" },
+      { nl: "vijftig", en: "fifty", ur: "پچاس", pos: "num", xNl: "Elk examen kost vijftig euro.", xEn: "Each exam costs fifty euros.", xUr: "ہر امتحان کی فیس پچاس یورو ہے۔" },
+      { nl: "zestig", en: "sixty", ur: "ساٹھ", pos: "num", xNl: "Een uur heeft zestig minuten.", xEn: "An hour has sixty minutes.", xUr: "ایک گھنٹے میں ساٹھ منٹ ہوتے ہیں۔" },
+      { nl: "zeventig", en: "seventy", ur: "ستر", pos: "num", xNl: "Mijn oma is zeventig.", xEn: "My grandmother is seventy.", xUr: "میری دادی ستر سال کی ہیں۔" },
+      { nl: "tachtig", en: "eighty", ur: "اسی", pos: "num", xNl: "De bus rijdt tachtig kilometer per uur.", xEn: "The bus drives at eighty kilometres per hour.", xUr: "بس اسی کلومیٹر فی گھنٹہ چلتی ہے۔" },
+      { nl: "negentig", en: "ninety", ur: "نوے", pos: "num", xNl: "Mijn opa wordt negentig.", xEn: "My grandfather is turning ninety.", xUr: "میرے دادا نوے سال کے ہونے والے ہیں۔" },
+      { nl: "honderd", en: "hundred", ur: "سو", pos: "num", xNl: "De fiets kost honderd euro.", xEn: "The bicycle costs a hundred euros.", xUr: "سائیکل کی قیمت سو یورو ہے۔" },
+      { nl: "duizend", en: "thousand", ur: "ہزار", pos: "num", xNl: "De huur is duizend euro per maand.", xEn: "The rent is a thousand euros a month.", xUr: "کرایہ ایک ہزار یورو ماہانہ ہے۔" }
+    ]},
+    { id: "a0-months", emoji: "📅", title: { en: "Months", ur: "مہینے" }, words: [
+      { nl: "januari", en: "January", ur: "جنوری", pos: "other", xNl: "In januari is het koud.", xEn: "It is cold in January.", xUr: "جنوری میں سردی ہوتی ہے۔" },
+      { nl: "februari", en: "February", ur: "فروری", pos: "other", xNl: "Februari is een korte maand.", xEn: "February is a short month.", xUr: "فروری ایک چھوٹا مہینہ ہے۔" },
+      { nl: "maart", en: "March", ur: "مارچ", pos: "other", xNl: "In maart begint de lente.", xEn: "Spring begins in March.", xUr: "مارچ میں بہار شروع ہوتی ہے۔" },
+      { nl: "april", en: "April", ur: "اپریل", pos: "other", xNl: "Koningsdag is op 27 april.", xEn: "King's Day is on 27 April.", xUr: "بادشاہ کا دن 27 اپریل کو ہوتا ہے۔" },
+      { nl: "mei", en: "May", ur: "مئی", pos: "other", xNl: "Mijn verjaardag is in mei.", xEn: "My birthday is in May.", xUr: "میری سالگرہ مئی میں ہے۔" },
+      { nl: "juni", en: "June", ur: "جون", pos: "other", xNl: "In juni zijn de dagen lang.", xEn: "In June the days are long.", xUr: "جون میں دن لمبے ہوتے ہیں۔" },
+      { nl: "juli", en: "July", ur: "جولائی", pos: "other", xNl: "De zomervakantie begint in juli.", xEn: "The summer holiday starts in July.", xUr: "گرمیوں کی چھٹیاں جولائی میں شروع ہوتی ہیں۔" },
+      { nl: "augustus", en: "August", ur: "اگست", pos: "other", xNl: "In augustus is het vaak warm.", xEn: "It is often warm in August.", xUr: "اگست میں اکثر گرمی ہوتی ہے۔" },
+      { nl: "september", en: "September", ur: "ستمبر", pos: "other", xNl: "De school begint weer in september.", xEn: "School starts again in September.", xUr: "ستمبر میں اسکول دوبارہ شروع ہوتا ہے۔" },
+      { nl: "oktober", en: "October", ur: "اکتوبر", pos: "other", xNl: "In oktober vallen de bladeren.", xEn: "In October the leaves fall.", xUr: "اکتوبر میں پتے گرتے ہیں۔" },
+      { nl: "november", en: "November", ur: "نومبر", pos: "other", xNl: "In november regent het veel.", xEn: "It rains a lot in November.", xUr: "نومبر میں بہت بارش ہوتی ہے۔" },
+      { nl: "december", en: "December", ur: "دسمبر", pos: "other", xNl: "In december is het vroeg donker.", xEn: "In December it gets dark early.", xUr: "دسمبر میں جلدی اندھیرا ہو جاتا ہے۔" }
     ]}
   ]
 });

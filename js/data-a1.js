@@ -1,9 +1,9 @@
-// A1 — Beginner. 13 units, 156 words.
+// A1 — Beginner. 14 units, 168 words.
 window.DUTCH_LEVELS = window.DUTCH_LEVELS || [];
 window.DUTCH_LEVELS.push({
   id: "A1",
   title: { en: "Beginner", ur: "ابتدائی" },
-  blurb: { en: "Describe people, key and daily verbs, the town, weather, body parts, clothes, eating out, prepositions and time words.", ur: "لوگوں کا تعارف، بنیادی اور روزمرہ کے افعال، شہر، موسم، جسم کے اعضا، کپڑے، باہر کھانا، حروفِ جار اور وقت کے الفاظ۔" },
+  blurb: { en: "Describe people, key and daily verbs, the town, weather, body parts, clothes, eating out, prepositions, time words and telling the time.", ur: "لوگوں کا تعارف، بنیادی اور روزمرہ کے افعال، شہر، موسم، جسم کے اعضا، کپڑے، باہر کھانا، حروفِ جار، وقت کے الفاظ اور وقت بتانا۔" },
   units: [
     { id: "a1-people", emoji: "🧑", title: { en: "Describing people", ur: "لوگوں کی صفات" }, words: [
       { nl: "man", en: "man", ur: "آدمی", pos: "noun", art: "de", pl: "mannen", xNl: "De man is lang.", xEn: "The man is tall.", xUr: "آدمی لمبا ہے۔" },
@@ -186,6 +186,20 @@ window.DUTCH_LEVELS.push({
       { nl: "daarna", en: "after that / afterwards", ur: "اس کے بعد", pos: "adv", xNl: "Ik werk tot vijf uur en daarna ga ik naar huis.", xEn: "I work until five and after that I go home.", xUr: "میں پانچ بجے تک کام کرتا ہوں اور اس کے بعد گھر جاتا ہوں۔" },
       { nl: "vanavond", en: "this evening / tonight", ur: "آج شام / آج رات", pos: "adv", xNl: "Wat eten we vanavond?", xEn: "What are we eating tonight?", xUr: "آج رات ہم کیا کھائیں گے؟" },
       { nl: "volgende week", en: "next week", ur: "اگلے ہفتے", pos: "phrase", xNl: "Volgende week heb ik vakantie.", xEn: "Next week I am on holiday.", xUr: "اگلے ہفتے میری چھٹی ہے۔" }
+    ]},
+    { id: "a1-clock-dates", emoji: "🕰️", title: { en: "Telling time & dates", ur: "وقت بتانا اور تاریخیں" }, words: [
+      { nl: "half", en: "half (half drie = 2:30)", ur: "ساڑھے / آدھا (half drie = ڈھائی)", pos: "other", xNl: "Het is half drie.", xEn: "It is half past two.", xUr: "ڈھائی بجے ہیں۔" },
+      { nl: "kwart over", en: "quarter past", ur: "سوا", pos: "phrase", xNl: "Het is kwart over vier.", xEn: "It is quarter past four.", xUr: "سوا چار بجے ہیں۔" },
+      { nl: "kwart voor", en: "quarter to", ur: "پونے", pos: "phrase", xNl: "Het is kwart voor negen.", xEn: "It is quarter to nine.", xUr: "پونے نو بجے ہیں۔" },
+      { nl: "kwartier", en: "quarter of an hour", ur: "پندرہ منٹ", pos: "noun", art: "het", pl: "kwartieren", xNl: "De bus komt over een kwartier.", xEn: "The bus comes in a quarter of an hour.", xUr: "بس پندرہ منٹ میں آئے گی۔" },
+      { nl: "datum", en: "date", ur: "تاریخ", pos: "noun", art: "de", pl: "data", xNl: "Wat is de datum vandaag?", xEn: "What is the date today?", xUr: "آج کیا تاریخ ہے؟" },
+      { nl: "verjaardag", en: "birthday", ur: "سالگرہ", pos: "noun", art: "de", pl: "verjaardagen", xNl: "Gefeliciteerd met je verjaardag!", xEn: "Happy birthday!", xUr: "سالگرہ مبارک ہو!" },
+      { nl: "weekend", en: "weekend", ur: "ویک اینڈ", pos: "noun", art: "het", pl: "weekenden", xNl: "In het weekend werk ik niet.", xEn: "I do not work at the weekend.", xUr: "میں ویک اینڈ پر کام نہیں کرتا۔" },
+      { nl: "eerste", en: "first (1st)", ur: "پہلا", pos: "num", xNl: "Ik woon op de eerste verdieping.", xEn: "I live on the first floor.", xUr: "میں پہلی منزل پر رہتا ہوں۔" },
+      { nl: "tweede", en: "second (2nd)", ur: "دوسرا", pos: "num", xNl: "Dit is mijn tweede jaar in Nederland.", xEn: "This is my second year in the Netherlands.", xUr: "یہ نیدرلینڈز میں میرا دوسرا سال ہے۔" },
+      { nl: "derde", en: "third (3rd)", ur: "تیسرا", pos: "num", xNl: "Neem de derde straat links.", xEn: "Take the third street on the left.", xUr: "بائیں طرف تیسری گلی لیں۔" },
+      { nl: "laatste", en: "last (final)", ur: "آخری", pos: "adj", xNl: "Dit is de laatste bus.", xEn: "This is the last bus.", xUr: "یہ آخری بس ہے۔" },
+      { nl: "vorige", en: "last / previous", ur: "پچھلا", pos: "adj", xNl: "Vorige week was ik ziek.", xEn: "Last week I was ill.", xUr: "پچھلے ہفتے میں بیمار تھا۔" }
     ]}
   ]
 });

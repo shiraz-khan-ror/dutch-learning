@@ -1,9 +1,9 @@
-// A2 — Elementary. 12 units, 144 words.
+// A2 — Elementary. 13 units, 156 words.
 window.DUTCH_LEVELS = window.DUTCH_LEVELS || [];
 window.DUTCH_LEVELS.push({
   id: "A2",
   title: { en: "Elementary", ur: "بنیادی" },
-  blurb: { en: "Work, travel, housing, feelings, study, media, errands, nature, shopping, the doctor, the municipality and public transport.", ur: "کام، سفر، رہائش، جذبات، تعلیم، میڈیا، روزمرہ کام، فطرت، خریداری، ڈاکٹر، میونسپلٹی اور پبلک ٹرانسپورٹ۔" },
+  blurb: { en: "Work, travel, housing, feelings, study, media, errands, nature, shopping, the doctor, the municipality, public transport and phone calls.", ur: "کام، سفر، رہائش، جذبات، تعلیم، میڈیا، روزمرہ کام، فطرت، خریداری، ڈاکٹر، میونسپلٹی، پبلک ٹرانسپورٹ اور فون۔" },
   units: [
     { id: "a2-work", emoji: "💼", title: { en: "Work & professions", ur: "کام اور پیشے" }, words: [
       { nl: "baan", en: "job", ur: "نوکری", pos: "noun", art: "de", pl: "banen", xNl: "Zij heeft een nieuwe baan.", xEn: "She has a new job.", xUr: "اس کی نئی نوکری ہے۔" },
@@ -172,6 +172,20 @@ window.DUTCH_LEVELS.push({
       { nl: "conducteur", en: "conductor / ticket inspector", ur: "کنڈکٹر", pos: "noun", art: "de", pl: "conducteurs", xNl: "De conducteur controleert de kaartjes.", xEn: "The conductor checks the tickets.", xUr: "کنڈکٹر ٹکٹ چیک کرتا ہے۔" },
       { nl: "tram", en: "tram", ur: "ٹرام", pos: "noun", art: "de", pl: "trams", xNl: "Ik neem de tram naar het centrum.", xEn: "I take the tram to the centre.", xUr: "میں شہر کے مرکز کے لیے ٹرام لیتا ہوں۔" },
       { nl: "enkele reis", en: "single ticket / one way", ur: "یک طرفہ ٹکٹ", pos: "phrase", xNl: "Een enkele reis naar Utrecht, alstublieft.", xEn: "A single ticket to Utrecht, please.", xUr: "یوٹریخت کا ایک یک طرفہ ٹکٹ، براہِ کرم۔" }
+    ]},
+    { id: "a2-phone", emoji: "📞", title: { en: "Phone & appointments", ur: "فون اور ملاقات کا وقت" }, words: [
+      { nl: "telefoonnummer", en: "phone number", ur: "فون نمبر", pos: "noun", art: "het", pl: "telefoonnummers", xNl: "Wat is uw telefoonnummer?", xEn: "What is your phone number?", xUr: "آپ کا فون نمبر کیا ہے؟" },
+      { nl: "terugbellen", en: "to call back", ur: "واپس فون کرنا", pos: "verb", xNl: "Kunt u mij morgen terugbellen?", xEn: "Can you call me back tomorrow?", xUr: "کیا آپ مجھے کل واپس فون کر سکتے ہیں؟" },
+      { nl: "afzeggen", en: "to cancel (an appointment)", ur: "منسوخ کرنا", pos: "verb", xNl: "Ik moet mijn afspraak afzeggen.", xEn: "I have to cancel my appointment.", xUr: "مجھے اپنی ملاقات منسوخ کرنی ہے۔" },
+      { nl: "verzetten", en: "to reschedule", ur: "وقت تبدیل کرنا", pos: "verb", xNl: "Kan ik de afspraak verzetten?", xEn: "Can I reschedule the appointment?", xUr: "کیا میں ملاقات کا وقت تبدیل کر سکتا ہوں؟" },
+      { nl: "bereikbaar", en: "reachable / available (by phone)", ur: "رابطے کے لیے دستیاب", pos: "adj", xNl: "Ik ben morgen niet bereikbaar.", xEn: "I am not reachable tomorrow.", xUr: "میں کل رابطے کے لیے دستیاب نہیں ہوں۔" },
+      { nl: "voicemail", en: "voicemail", ur: "وائس میل", pos: "noun", art: "de", pl: "voicemails", xNl: "Ik krijg zijn voicemail.", xEn: "I am getting his voicemail.", xUr: "مجھے اس کی وائس میل مل رہی ہے۔" },
+      { nl: "inspreken", en: "to leave (a voice message)", ur: "پیغام ریکارڈ کرنا", pos: "verb", xNl: "U kunt een bericht inspreken na de piep.", xEn: "You can leave a message after the beep.", xUr: "آپ بیپ کے بعد پیغام ریکارڈ کر سکتے ہیں۔" },
+      { nl: "doorverbinden", en: "to put through / transfer (a call)", ur: "کال منتقل کرنا", pos: "verb", xNl: "Ik ga u doorverbinden met de afdeling.", xEn: "I am going to put you through to the department.", xUr: "میں آپ کی کال شعبے کو منتقل کرتا ہوں۔" },
+      { nl: "e-mail", en: "email", ur: "ای میل", pos: "noun", art: "de", pl: "e-mails", xNl: "Ik stuur u een e-mail.", xEn: "I will send you an email.", xUr: "میں آپ کو ای میل بھیجوں گا۔" },
+      { nl: "een momentje", en: "one moment, please", ur: "ایک لمحہ", pos: "phrase", xNl: "Een momentje, alstublieft.", xEn: "One moment, please.", xUr: "ایک لمحہ، براہِ کرم۔" },
+      { nl: "met wie spreek ik", en: "who am I speaking to?", ur: "میں کس سے بات کر رہا ہوں؟", pos: "phrase", xNl: "Goedemiddag, met wie spreek ik?", xEn: "Good afternoon, who am I speaking to?", xUr: "سہ پہر بخیر، میں کس سے بات کر رہا ہوں؟" },
+      { nl: "in de wacht", en: "on hold", ur: "(فون پر) انتظار میں", pos: "phrase", xNl: "Ik sta al tien minuten in de wacht.", xEn: "I have been on hold for ten minutes.", xUr: "میں دس منٹ سے فون پر انتظار میں ہوں۔" }
     ]}
   ]
 });
