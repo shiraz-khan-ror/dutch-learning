@@ -97,6 +97,11 @@ a { color: inherit; text-decoration: none; }
 .nav-link:hover { background: #fff; color: var(--ink); }
 .nav-link.active { background: var(--ink); color: #fff; }
 .nav-link .ico { width: 17px; height: 17px; }
+@media (max-width: 1180px) {
+  .topnav { gap: 2px; margin-inline-start: 4px; }
+  .nav-link { padding: 9px 11px; }
+  .nav-link .ico { display: none; }
+}
 .topbar-actions { margin-inline-start: auto; display: flex; align-items: center; gap: 8px; }
 .lang-switch { display: inline-flex; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
 .lang-btn { border: 0; background: transparent; padding: 5px 11px; border-radius: 999px; font-weight: 700; font-size: 13px; color: var(--ink-2); line-height: 1.4; font-family: var(--font); }
@@ -916,7 +921,7 @@ html[lang="ur"] .ex-en, html[lang="ur"] .tr-en, html[lang="ur"] .uw-en, html[lan
     padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
     justify-content: space-around; gap: 2px;
   }
-  .bnav-link { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 10px; border-radius: 12px; font-size: 11px; font-weight: 600; color: var(--muted); flex: 1; max-width: 120px; line-height: 1.5; }
+  .bnav-link { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 4px; border-radius: 12px; font-size: 11px; font-weight: 600; color: var(--muted); flex: 1; min-width: 0; max-width: 120px; line-height: 1.5; }
   .bnav-link .ico { width: 21px; height: 21px; }
   .bnav-link.active { color: var(--accent-dark); background: var(--accent-soft); font-weight: 700; }
   html[lang="ur"] .bnav-link { font-size: 12px; line-height: 1.9; gap: 4px; }

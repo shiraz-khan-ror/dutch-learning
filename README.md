@@ -44,7 +44,7 @@ Every word includes:
 - **Words** — search all 668 words (Dutch, English, Urdu or example sentences, accent-insensitive), filter by level or unit, and load more results.
 - **Practice** — pick a mode and which words to practise (smart mix, due reviews, a level, or all words).
 - **Exam** — preparation for the Dutch citizenship / integration exam (*inburgeringsexamen* A2): what each exam part involves, links to A2 practice, and a free KNM quiz.
-- **Word hacks** (`#/hacks`) — "instant vocabulary": 12 English→Dutch suffix swaps (*woordvorming*), e.g. -tion → -tie (information → informatie), -ity → -iteit, -ic/-ical → -isch, -ism → -isme, -ous → -eus, -ly → -lijk, with 71 examples (audio + Urdu), watch-out notes for false friends and exceptions, the de/het gender hack (-tie, -teit, -heid, -ing → de; -isme, -je → het) and a 10-question pattern quiz (+5 XP per correct answer). Linked from Home and the Words page.
+- **Word hacks** (`#/hacks`) — "instant vocabulary": 12 English→Dutch suffix swaps (*woordvorming*), e.g. -tion → -tie (information → informatie), -ity → -iteit, -ic/-ical → -isch, -ism → -isme, -ous → -eus, -ly → -lijk, with 71 examples (audio + Urdu), watch-out notes for false friends and exceptions, the de/het gender hack (-tie, -teit, -heid, -ing → de; -isme, -je → het) and a 10-question pattern quiz (+5 XP per correct answer). Has its own **Hacks** tab in the menu and is also linked from Home and the Words page.
 - **Progress** — overall mastery, progress by level, recent sessions, and settings.
 
 ### Practice modes

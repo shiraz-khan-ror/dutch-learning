@@ -174,6 +174,7 @@
   const NAV = [
     { id: "home", href: "#/", icon: "home", key: "nav_home" },
     { id: "words", href: "#/words", icon: "words", key: "nav_words" },
+    { id: "hacks", href: "#/hacks", icon: "sparkles", key: "nav_hacks" },
     { id: "practice", href: "#/practice", icon: "target", key: "nav_practice" },
     { id: "exam", href: "#/exam", icon: "exam", key: "nav_exam" },
     { id: "progress", href: "#/progress", icon: "chart", key: "nav_progress" }
