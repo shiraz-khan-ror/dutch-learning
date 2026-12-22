@@ -118,6 +118,55 @@
     };
   }
 
+  // ---------- exam-topic vocabulary ----------
+  function vocabThemes() {
+    const v = typeof window !== "undefined" ? window.EXAM_VOCAB : null;
+    return v && Array.isArray(v.themes) ? v.themes : [];
+  }
+
+  function vocabTheme(id) {
+    return vocabThemes().find((th) => th.id === id) || null;
+  }
+
+  let headwordIndexCache = null;
+  function headwordIndex() {
+    if (headwordIndexCache) return headwordIndexCache;
+    const map = {};
+    App.store.catalog().words.forEach((w) => {
+      const key = String(w.nl || "").trim().toLowerCase();
+      if (key && !map[key]) map[key] = w.id;
+    });
+    headwordIndexCache = map;
+    return map;
+  }
+
+  function vocabWordIds(themeId) {
+    const th = vocabTheme(themeId);
+    if (!th || !Array.isArray(th.words)) return [];
+    const idx = headwordIndex();
+    const out = [];
+    const seen = {};
+    th.words.forEach((nl) => {
+      const id = idx[String(nl).trim().toLowerCase()];
+      if (id && !seen[id]) {
+        seen[id] = true;
+        out.push(id);
+      }
+    });
+    return out;
+  }
+
+  function vocabStats(themeId) {
+    const words = vocabWordIds(themeId);
+    const mastered = words.filter((id) => App.store.wordStatus(id) === "mastered").length;
+    return {
+      total: words.length,
+      mastered: mastered,
+      pct: words.length ? Math.round((mastered / words.length) * 100) : 0,
+      words: words
+    };
+  }
+
   // Motivational practice indicator (not an official score). Weights:
   // A2 vocabulary 20%, KNM 25%, Lezen 15%, Luisteren 15%, Spreken 12.5%, Schrijven 12.5%.
   function readiness() {
@@ -213,6 +262,7 @@
   function renderPage(opts) {
     const onStart = (opts && opts.onStartKnm) || function () {};
     const onSkill = (opts && opts.onSkill) || function () {};
+    const onTopic = (opts && opts.onTopic) || function () {};
     const st = stats();
     const cnt = skillCounts();
     const rd = readiness();
@@ -279,6 +329,27 @@
       partCard("extras", "📋", "exam_extras", "exam_extras_desc", "") +
       "</div></section>";
 
+    const vocabCards = vocabThemes().map((th) => {
+      const vs = vocabStats(th.id);
+      const name = App.isUr() ? App.ur(th.ur) : esc(th.en);
+      return '<article class="card vocab-topic" data-topic-card="' + esc(th.id) + '">' +
+        '<div class="vocab-topic-head">' +
+        '<span class="vocab-topic-emoji" aria-hidden="true">' + th.emoji + "</span>" +
+        '<div class="vocab-topic-copy"><h3>' + name + "</h3>" +
+        '<span class="muted small">' + t("words_count", { n: vs.total }) + " · " + t("mastered_of", { done: vs.mastered, total: vs.total }) + "</span></div>" +
+        "</div>" +
+        '<span class="bar vocab-topic-bar"><span style="width:' + vs.pct + '%"></span></span>' +
+        '<div class="vocab-topic-actions">' +
+        '<button type="button" class="btn primary sm" data-topic="' + esc(th.id) + '" data-topic-mode="quiz">' + icon("help") + " " + t("mode_quiz") + "</button>" +
+        '<button type="button" class="btn soft sm" data-topic="' + esc(th.id) + '" data-topic-mode="flashcards">' + icon("cards") + " " + t("mode_flashcards") + "</button>" +
+        "</div></article>";
+    }).join("");
+    const vocabSection = vocabCards
+      ? '<section class="section" id="vocab">' +
+        '<div class="section-head"><h2>' + t("exam_vocab_title") + '</h2><p class="muted">' + t("exam_vocab_sub") + "</p></div>" +
+        '<div class="vocab-themes">' + vocabCards + "</div></section>"
+      : "";
+
     const themeTiles = themes().map((th) => {
       const ts = themeStats(th.id);
       const p = ts.total ? Math.round((ts.done / ts.total) * 100) : 0;
@@ -327,7 +398,7 @@
 
     const html = '<div class="page exam-page">' +
       '<div class="page-head"><h1>' + t("exam_title") + '</h1><p class="muted">' + t("exam_sub") + "</p></div>" +
-      hero + readinessSection + parts + knm + tips +
+      hero + readinessSection + parts + vocabSection + knm + tips +
       "</div>";
 
     function bind(root) {
@@ -347,6 +418,13 @@
           const skill = btn.getAttribute("data-exam-skill") || "";
           App.fx.click();
           onSkill(skill);
+        });
+      });
+      root.querySelectorAll("[data-topic]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-topic") || "";
+          const mode = btn.getAttribute("data-topic-mode") || "quiz";
+          onTopic(id, mode);
         });
       });
     }
@@ -809,6 +887,10 @@
     stats,
     themeStats,
     readiness,
+    vocabThemes,
+    vocabTheme,
+    vocabWordIds,
+    vocabStats,
     bank,
     themes,
     KNM_LENGTH,

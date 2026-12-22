@@ -748,6 +748,18 @@ html[dir="rtl"] .exam-banner .btn .ico, html[dir="rtl"] .exam-part .btn .ico { t
 .exam-part-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .exam-part-actions .btn { align-self: auto; }
 
+/* ---------- exam topic vocabulary ---------- */
+.vocab-themes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.vocab-topic { display: flex; flex-direction: column; gap: 10px; padding: 18px 20px; min-width: 0; }
+.vocab-topic-head { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.vocab-topic-emoji { width: 42px; height: 42px; border-radius: 13px; background: var(--accent-soft); display: grid; place-items: center; font-size: 21px; flex: none; }
+.vocab-topic-copy { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.vocab-topic-copy h3 { font-size: 16px; font-weight: 800; line-height: 1.35; overflow-wrap: anywhere; }
+.vocab-topic-copy .small { line-height: 1.5; unicode-bidi: plaintext; }
+.vocab-topic-bar { height: 8px; }
+.vocab-topic-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.vocab-topic-actions .btn { flex: 1 1 auto; justify-content: center; }
+
 /* ---------- exam skill sessions ---------- */
 .passage-card { background: #fff; border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow); padding: 20px 22px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .passage-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
@@ -812,6 +824,8 @@ html[lang="ur"] .knm-review-a b { font-family: var(--font); }
 html[lang="ur"] .readiness-desc, html[lang="ur"] .readiness-sub, html[lang="ur"] .readiness-disclaimer, html[lang="ur"] .part-meta, html[lang="ur"] .skill-rate-hint, html[lang="ur"] .skill-check-nl, html[lang="ur"] .passage-tr-en, html[lang="ur"] .skill-title-tr { line-height: 2; }
 html[lang="ur"] .skill-textarea { direction: ltr; font-family: var(--font); text-align: left; }
 html[lang="ur"] .readiness-status { line-height: 1.9; }
+html[lang="ur"] .vocab-topic-copy h3 { line-height: 2; }
+html[lang="ur"] .vocab-topic-copy h3 .ur { font-size: 15.5px; line-height: 1.9; }
 
 /* Latin text and digits keep the Latin UI font even inside the Urdu interface. */
 html[lang="ur"] .nl,
@@ -879,7 +893,7 @@ html[lang="ur"] .ex-en, html[lang="ur"] .tr-en, html[lang="ur"] .uw-en, html[lan
   .stat-card { padding: 13px 14px; gap: 10px; }
   .stat-icon { width: 36px; height: 36px; border-radius: 11px; }
   .stat-copy b { font-size: 19px; }
-  .levels-grid, .modes-grid, .mode-options, .scope-grid, .options, .exam-parts, .knm-modes { grid-template-columns: 1fr; }
+  .levels-grid, .modes-grid, .mode-options, .scope-grid, .options, .exam-parts, .knm-modes, .vocab-themes { grid-template-columns: 1fr; }
   .exam-hero { padding: 20px 18px; border-radius: 22px; }
   .exam-banner { padding: 16px; }
   .exam-banner .btn, .knm-top .btn, .knm-mode .btn { width: 100%; }

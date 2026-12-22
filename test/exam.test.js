@@ -29,7 +29,7 @@ function makeEnv(saved, opts) {
   };
   sandbox.window.window = sandbox.window;
   vm.createContext(sandbox);
-  const files = ["data-a0.js", "data-a1.js", "data-a2.js", "data-b1.js", "i18n.js", "store.js", "questions.js", "exam-knm.js", "exam-skills-data.js", "exam-skills.js", "exam.js"];
+  const files = ["data-a0.js", "data-a1.js", "data-a2.js", "data-b1.js", "i18n.js", "store.js", "questions.js", "exam-knm.js", "exam-vocab.js", "exam-skills-data.js", "exam-skills.js", "exam.js"];
   for (const file of files) {
     vm.runInContext(fs.readFileSync(path.join(dir, file), "utf8"), sandbox, { filename: file });
   }
@@ -307,7 +307,7 @@ test("i18n dictionaries stay in sync and exam strings exist in EN and UR", () =>
     "skill_your_answer", "skill_write_placeholder", "skill_word_count", "skill_min_words",
     "skill_checklist_title", "skill_result_title", "skill_self_rated", "skill_good_label",
     "skill_again_label", "skill_review_again", "skill_review_none", "skill_self_great",
-    "skill_self_ok", "skill_self_low"
+    "skill_self_ok", "skill_self_low", "exam_vocab_title", "exam_vocab_sub", "vocab_scope"
   ];
   for (const k of keys) {
     assert.ok(typeof i18n.en[k] === "string" && i18n.en[k].length > 0, "EN " + k);
@@ -364,6 +364,15 @@ test("renderPage shows all exam parts, A2 practice links, KNM themes and officia
   assert.ok(html.includes("8 audio clips"));
   assert.ok(html.includes("10 speaking prompts"));
   assert.ok(html.includes("6 writing tasks"));
+
+  // Exam-topic vocabulary section.
+  assert.ok(html.includes('id="vocab"'));
+  assert.ok(html.includes("Exam vocabulary by topic"));
+  const topicCards = html.match(/data-topic-card="/g) || [];
+  assert.strictEqual(topicCards.length, 6, "6 exam vocabulary topics");
+  assert.strictEqual((html.match(/data-topic="/g) || []).length, 12, "quiz + flashcards per topic");
+  assert.ok(html.includes("Work &amp; income"), "topic name is escaped");
+  assert.ok(html.includes("20 words · 0 of 20 mastered"));
 });
 
 test("renderPage switches to Urdu", () => {
@@ -372,6 +381,8 @@ test("renderPage switches to Urdu", () => {
   const html = exam.renderPage({ onStartKnm() {} }).html;
   assert.ok(html.includes('dir="rtl"'));
   assert.ok(html.includes(exam.themes()[0].ur));
+  assert.ok(html.includes("امتحانی موضوعات کے الفاظ"));
+  assert.ok(html.includes(exam.vocabThemes()[0].ur));
   const enHtml = (() => {
     store.setUiLang("en");
     return exam.renderPage({}).html;
@@ -379,11 +390,16 @@ test("renderPage switches to Urdu", () => {
   assert.ok(enHtml.includes("Exam preparation"));
 });
 
-test("exam page bind starts KNM and exam skills with the clicked config", () => {
+test("exam page bind starts KNM, exam skills and topic vocab with the clicked config", () => {
   const { exam } = makeEnv();
   const called = [];
   const skillsCalled = [];
-  const page = exam.renderPage({ onStartKnm: (cfg) => called.push(cfg), onSkill: (s) => skillsCalled.push(s) });
+  const topicsCalled = [];
+  const page = exam.renderPage({
+    onStartKnm: (cfg) => called.push(cfg),
+    onSkill: (s) => skillsCalled.push(s),
+    onTopic: (id, mode) => topicsCalled.push({ id, mode })
+  });
   const attrs = [];
   const re = /<button[^>]*data-exam-start="([^"]*)"[^>]*>/g;
   let m;
@@ -393,6 +409,12 @@ test("exam page bind starts KNM and exam skills with the clicked config", () => 
   const sre = /<button[^>]*data-exam-skill="([^"]*)"[^>]*>/g;
   while ((m = sre.exec(page.html))) skillAttrs.push(m[1]);
   const skillEls = skillAttrs.map((attr) => ({ getAttribute: () => attr }));
+  const topicBtns = [];
+  const tre = /<button[^>]*data-topic="([^"]*)"[^>]*data-topic-mode="([^"]*)"[^>]*>/g;
+  while ((m = tre.exec(page.html))) topicBtns.push({ id: m[1], mode: m[2] });
+  const topicEls = topicBtns.map((b) => ({
+    getAttribute: (name) => (name === "data-topic" ? b.id : name === "data-topic-mode" ? b.mode : null)
+  }));
   const selectors = [];
   const root = {
     querySelectorAll: (sel) => {
@@ -409,11 +431,17 @@ test("exam page bind starts KNM and exam skills with the clicked config", () => 
           addEventListener: (ev, fn) => { el._click = fn; }
         }));
       }
+      if (sel === "[data-topic]") {
+        return topicEls.map((el) => ({
+          getAttribute: el.getAttribute,
+          addEventListener: (ev, fn) => { el._click = fn; }
+        }));
+      }
       throw new Error("unexpected selector " + sel);
     }
   };
   page.bind(root);
-  assert.deepStrictEqual(selectors, ["[data-exam-start]", "[data-exam-skill]"]);
+  assert.deepStrictEqual(selectors, ["[data-exam-start]", "[data-exam-skill]", "[data-topic]"]);
   els.forEach((el) => el._click());
   assert.strictEqual(called.length, 12);
   assert.deepStrictEqual(JSON.parse(JSON.stringify(called[0])), {}, "first quiz button starts mixed quiz");
@@ -423,6 +451,15 @@ test("exam page bind starts KNM and exam skills with the clicked config", () => 
   assert.ok(called.some((c) => c.themeId === "onderwijs"));
   skillEls.forEach((el) => el._click());
   assert.deepStrictEqual(skillsCalled, ["lezen", "luisteren", "spreken", "schrijven"]);
+  assert.strictEqual(topicEls.length, 12);
+  topicEls.forEach((el) => el._click());
+  assert.strictEqual(topicsCalled.length, 12);
+  const expectedTopics = [];
+  for (const th of exam.vocabThemes()) {
+    expectedTopics.push({ id: th.id, mode: "quiz" });
+    expectedTopics.push({ id: th.id, mode: "flashcards" });
+  }
+  assert.deepStrictEqual(JSON.parse(JSON.stringify(topicsCalled)), expectedTopics);
 });
 
 console.log("KNM quiz engine");

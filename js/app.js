@@ -893,6 +893,19 @@
     try { overlay.scrollTop = 0; } catch (e) { /* ignore */ }
   }
 
+  function startTopicSession(themeId, mode) {
+    if (!App.exam || typeof App.exam.vocabWordIds !== "function") return;
+    const theme = App.exam.vocabTheme(themeId);
+    const words = App.exam.vocabWordIds(themeId);
+    if (!theme || !words.length) return;
+    const name = App.isUr() ? theme.ur : theme.en;
+    startSession({
+      mode: mode === "flashcards" ? "flashcards" : "quiz",
+      scope: { type: "words", words: words },
+      scopeLabel: t("vocab_scope", { topic: name })
+    });
+  }
+
   function closeSession() {
     const overlay = document.getElementById("session-overlay");
     if (overlay) {
@@ -925,7 +938,7 @@
     if (route.name === "level") page = renderLevel(route);
     else if (route.name === "words") page = renderWords(route);
     else if (route.name === "practice") page = renderPractice(route);
-    else if (route.name === "exam") page = App.exam.renderPage({ onStartKnm: startKnmSession, onSkill: startExamSkill });
+    else if (route.name === "exam") page = App.exam.renderPage({ onStartKnm: startKnmSession, onSkill: startExamSkill, onTopic: startTopicSession });
     else if (route.name === "progress") page = renderProgress(route);
     else page = renderHome(route);
 

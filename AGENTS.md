@@ -26,8 +26,9 @@ Project memory for AI assistants working on this app. Read this first, then `REA
   - Top nav and bottom nav have 5 items: Home, Words, Practice, Exam, Progress.
 - **Exam prep page (`#/exam`)** for Dutch citizenship / `inburgeringsexamen` A2:
   - Hero (intro, fact chips A2 / 5 parts / €50 per part, unofficial disclaimer + real links to inburgeren.nl and ind.nl), 6 part cards (Lezen → quiz, Luisteren → listening, Spreken → flashcards, Schrijven → typing, all `#/practice?mode=...&scope=level:A2`; KNM → starts KNM quiz; ONA & PVT info), KNM section (`#knm`: stats + 10-question start button + 8 theme tiles) and tips.
-  - **KNM bank** `js/exam-knm.js` (`window.EXAM_KNM`): 8 themes (werk, omgang, wonen, zorg, historie, instanties, staat, onderwijs) × 4 questions = 32 trilingual questions; each has `{ id, theme, q, en, ur, options: [{ nl, en, ur, correct }] × 4, explain: { nl, en, ur } }`; exactly one correct option per question.
-  - **KNM quiz engine** `js/exam.js` (`App.exam`): separate from `session.js`, renders inside `#session-overlay` using `.session[data-mode="knm"]` + session CSS classes. 10 random questions (`buildQuestions(themeId, rng)`), or 4 for a chosen theme. Dutch question + UI-language translation, options show Dutch + UI-language meaning, feedback shows correct answer + trilingual explanation (`example-box`). Correct = +10 XP, `App.store.recordKnm(id, ok)`; keyboard `1`–`4` select, `Enter` next, `Space` audio, `Esc` exit (confirm via `session_leave` only if ≥1 answered). Results: accuracy ring, XP, wrong-question review with correct Dutch answer + translation, "Practise again" and "Back to exam prep" (exits overlay, exam page re-renders with updated stats). Logs session `{ mode: "knm", scope: "KNM" or "KNM · <theme>", correct, total, xp }`; progress page shows it via `MODE_ICONS.knm = "exam"` and `session_knm`.
+  - Later additions (see `js/exam.js`, `js/exam-skills.js`, tests in `test/exam.test.js`): KNM bank grew to **96 questions (12 per theme)**; KNM modes = mixed 10, per theme, **40-question timed mock** (`MOCK_TIME` 45 min, pass target `MOCK_TARGET` 26, 5 per theme via `buildMock`) and **weak-question review** (`weakQuestions`, last answer wrong; `recordKnm` stores `lastOk`); **exam-style skill sessions** `App.examSkills` with data in `js/exam-skills-data.js` (`window.EXAM_SKILLS`: Lezen 6 texts/12 MCQs, Luisteren 8 TTS clips, Spreken 10 self-rated prompts, Schrijven 6 self-rated writing tasks with word count + checklist), progress via `store.recordSkill`/`skillProgress`; **readiness dashboard** `App.exam.readiness()` (weights: A2 words 20%, KNM 25%, Lezen 15%, Luisteren 15%, Spreken 12.5%, Schrijven 12.5%; motivational, not official); **exam topic vocabulary** `js/exam-vocab.js` (`window.EXAM_VOCAB`: 6 topics × 20 existing headwords — werk, wonen, zorg, instanties, onderwijs, samenleving) rendered as `[data-topic-card]` tiles with quiz/flashcards buttons (`data-topic` + `data-topic-mode`), started by app's `startTopicSession` with scope `{ type: "words", words }` and label `vocab_scope`. Headwords must exist in the vocab data (tests check this).
+  - **KNM bank** `js/exam-knm.js` (`window.EXAM_KNM`): 8 themes (werk, omgang, wonen, zorg, historie, instanties, staat, onderwijs) × 12 questions = 96 trilingual questions; each has `{ id, theme, q, en, ur, options: [{ nl, en, ur, correct }] × 4, explain: { nl, en, ur } }`; exactly one correct option per question.
+  - **KNM quiz engine** `js/exam.js` (`App.exam`): separate from `session.js`, renders inside `#session-overlay` using `.session[data-mode="knm"]` + session CSS classes. 10 random questions (`buildQuestions(themeId, rng)`), or all 12 for a chosen theme. Dutch question + UI-language translation, options show Dutch + UI-language meaning, feedback shows correct answer + trilingual explanation (`example-box`). Correct = +10 XP, `App.store.recordKnm(id, ok)`; keyboard `1`–`4` select, `Enter` next, `Space` audio, `Esc` exit (confirm via `session_leave` only if ≥1 answered). Results: accuracy ring, XP, wrong-question review with correct Dutch answer + translation, "Practise again" and "Back to exam prep" (exits overlay, exam page re-renders with updated stats). Logs session `{ mode: "knm", scope: "KNM" or "KNM · <theme>", correct, total, xp }`; progress page shows it via `MODE_ICONS.knm = "exam"` and `session_knm`.
   - Home has an `.exam-banner` between the levels grid and the quick tiles (`home_exam_*` keys, links to `#/exam`).
 - **Word data**: 376 words, 31 units, 4 levels — A0: 7 units / 86 words, A1: 8 / 96, A2: 8 / 96, B1: 8 / 98.
   - Each word: Dutch (`nl`), English (`en`), Urdu (`ur`), part of speech (`pos`), optional article `art` (`de`/`het`) and plural `pl`, trilingual example (`xNl`, `xEn`, `xUr`). `full` = `art + " " + nl` for nouns with an article, otherwise `nl`.
@@ -46,7 +47,7 @@ Project memory for AI assistants working on this app. Read this first, then `REA
 
 ## Interface language (EN / UR)
 
-- `js/i18n.js`: `App.i18n` dictionaries `en` and `ur` — **226 keys each, kept in sync** (including `hero_cta_due_one` for due = 1). `App.t(key, vars)`, `App.esc`, `App.ur`, `App.isUr`.
+- `js/i18n.js`: `App.i18n` dictionaries `en` and `ur` — **319 keys each, kept in sync** (including `hero_cta_due_one` for due = 1). `App.t(key, vars)`, `App.esc`, `App.ur`, `App.isUr`.
 - Urdu mode sets `<html lang="ur" dir="rtl">`, `body.ui-ur` and Noto Nastaliq Urdu; Dutch text stays LTR in a Latin font. Meanings are always shown in both English and Urdu.
 - Dynamic keys: `pos_*` (phrase, other, noun, num, adj, adv, verb), `mode_*` / `mode_*_desc` / `session_*` (flashcards, quiz, listening, typing, match, smart, knm), `grade_*`, `prompt_*` are all present. Exam/KNM keys are prefixed `exam_*`, `home_exam_*`, `knm_*` (+ `nav_exam`).
 - If adding i18n keys, add them to **both** `en` and `ur`. `test/exam.test.js` enforces EN/UR key parity and placeholder parity (`{n}`, `{seen}`, `{total}`, `{pct}`, `{theme}`, `{done}`).
@@ -70,7 +71,7 @@ Project memory for AI assistants working on this app. Read this first, then `REA
 ## Key files
 
 ```
-index.html                  # loads fonts, css, then classic scripts in order: data-a0..b1 → i18n → speech → store → questions → session → exam-knm → exam → app
+index.html                  # loads fonts, css, then classic scripts in order: data-a0..b1 → i18n → speech → store → questions → session → exam-knm → exam-vocab → exam-skills-data → exam-skills → exam → app
 css/styles.css              # all styles incl. exam page/KNM quiz, RTL/Urdu and responsive; .session-progress .bar needs display:block
 js/data-a0.js … data-b1.js  # vocabulary
 js/i18n.js                  # EN/UR strings + helpers
@@ -78,12 +79,15 @@ js/speech.js                # App.speech (nl-NL TTS) + App.fx
 js/store.js                 # catalog, localStorage, SRS, XP, selection, KNM progress
 js/questions.js             # norm/checkTyping/blankExample/exampleContains/distractors/questionTypes/makeQuestion
 js/session.js               # session engine, keyboard shortcuts, results
-js/exam-knm.js              # window.EXAM_KNM: 8 themes, 32 trilingual KNM questions
+js/exam-knm.js              # window.EXAM_KNM: 8 themes, 96 trilingual KNM questions
+js/exam-vocab.js            # window.EXAM_VOCAB: 6 exam topics × 20 headwords
+js/exam-skills-data.js      # window.EXAM_SKILLS: Lezen/Luisteren/Spreken/Schrijven content
+js/exam-skills.js           # App.examSkills: exam-style skill session engine
 js/exam.js                  # App.exam: #/exam page renderer + KNM quiz engine
 js/app.js                   # shell, icons (App.icons initialized at top — keep `App.icons = App.icons || {}`), routing, pages, settings, overlay
 test/validate-data.js       # node test/validate-data.js  → "Data OK" + 12 expected soft warnings
 test/logic.test.js          # node test/logic.test.js     → 18 passing tests
-test/exam.test.js           # node test/exam.test.js      → 11 passing tests
+test/exam.test.js           # node test/exam.test.js      → 24 passing tests
 README.md                   # user-facing docs
 ```
 
@@ -112,9 +116,9 @@ README.md                   # user-facing docs
 - Exit with 0 answers closes immediately; with ≥1 answer asks `window.confirm` with message from `t("session_leave")`.
 - Smart scope hides the scope picker (shows a smart banner); quiz/other modes show 7 scope options; "due" with 0 due shows a notice and falls back to fresh words.
 - Reset progress keeps language + settings and shows the toast "Progress reset" / "پیش رفت مٹا دی گئی".
-- `index.html` script order matters (data → i18n → speech → store → questions → session → exam-knm → exam → app).
+- `index.html` script order matters (data → i18n → speech → store → questions → session → exam-knm → exam-vocab → exam-skills-data → exam-skills → exam → app).
 - Exam page links for Lezen/Luisteren/Spreken/Schrijven go to `#/practice?mode=quiz|listening|flashcards|typing&scope=level:A2` and preselect that mode + A2.
-- KNM quiz: `data-exam-start=""` starts a mixed 10-question quiz; `data-exam-start="<themeId>"` starts that theme (4 questions); 10 `data-exam-start` buttons total (2 + 8 themes). `App.exam.start(config, mount, { onExit })`; results "Back to exam prep" calls `exit()` → `onExit` (app's `closeSession()` hides overlay + re-renders exam page with fresh stats). Theme sessions log scope `"KNM · <English/Urdu theme name>"`; mixed logs `"KNM"`.
+- KNM quiz: `data-exam-start=""` starts a mixed 10-question quiz; `data-exam-start="<themeId>"` starts that theme (12 questions); 12 `data-exam-start` buttons total (2 quiz + mock + review + 8 themes). `App.exam.start(config, mount, { onExit })`; results "Back to exam prep" calls `exit()` → `onExit` (app's `closeSession()` hides overlay + re-renders exam page with fresh stats). Theme sessions log scope `"KNM · <English/Urdu theme name>"`; mixed logs `"KNM"`.
 - Exam page/KNM quiz verified in headless Chrome: desktop 1280×900 + mobile 390×844 no horizontal overflow, bottom nav 5 items fits (EN + UR), Urdu RTL (question stays LTR, Urdu translation/options RTL), full 10-question run (one wrong → 90%, +90 XP, 1 review item, stats "10 of 32 questions practised · 90% correct", theme bars update), theme tile "werk" → 0 / 4, `file://` loading + localStorage works, `#/exam` reload keeps page, Esc confirms only after ≥1 answer.
 
 ## Possible next steps (only if asked)
