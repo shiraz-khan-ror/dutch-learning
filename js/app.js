@@ -99,7 +99,7 @@
   function modeLabel(mode) {
     return t("session_" + mode);
   }
-  const MODE_ICONS = { flashcards: "cards", quiz: "help", listening: "headphones", typing: "keyboard", match: "shuffle", smart: "sparkles", knm: "exam", lezen: "book", luisteren: "headphones", spreken: "mic", schrijven: "keyboard", hacks: "sparkles" };
+  const MODE_ICONS = { flashcards: "cards", quiz: "help", listening: "headphones", typing: "keyboard", match: "shuffle", smart: "sparkles", knm: "exam", lezen: "book", luisteren: "headphones", spreken: "mic", schrijven: "keyboard", hacks: "sparkles", pairs: "headphones", builder: "shuffle" };
   const MODES = ["flashcards", "quiz", "listening", "typing", "match", "smart"];
 
   // ---------- app state ----------
@@ -133,6 +133,7 @@
     else if (seg[0] === "practice") name = "practice";
     else if (seg[0] === "exam") name = "exam";
     else if (seg[0] === "hacks") name = "hacks";
+    else if (seg[0] === "guide") name = "guide";
     else if (seg[0] === "progress") name = "progress";
     return { name, levelId, params, hash: location.hash || "#/" };
   }
@@ -175,6 +176,7 @@
     { id: "home", href: "#/", icon: "home", key: "nav_home" },
     { id: "words", href: "#/words", icon: "words", key: "nav_words" },
     { id: "hacks", href: "#/hacks", icon: "sparkles", key: "nav_hacks" },
+    { id: "guide", href: "#/guide", icon: "book", key: "nav_guide" },
     { id: "practice", href: "#/practice", icon: "target", key: "nav_practice" },
     { id: "exam", href: "#/exam", icon: "exam", key: "nav_exam" },
     { id: "progress", href: "#/progress", icon: "chart", key: "nav_progress" }
@@ -950,6 +952,7 @@
     else if (route.name === "exam") page = App.exam.renderPage({ onStartKnm: startKnmSession, onSkill: startExamSkill, onTopic: startTopicSession });
     else if (route.name === "progress") page = renderProgress(route);
     else if (route.name === "hacks" && App.wordHacks) page = App.wordHacks.renderPage();
+    else if (route.name === "guide" && App.guide) page = App.guide.renderPage();
     else page = renderHome(route);
 
     appEl.innerHTML = '<div class="shell">' + topbarHtml(route) + '<main class="view" id="view">' + page.html + "</main>" + bottomNavHtml(route) + "</div>";
