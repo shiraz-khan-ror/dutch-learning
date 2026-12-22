@@ -23,11 +23,11 @@ Everything is static, so it also works on GitHub Pages, Netlify, any static host
 
 | Level | Units | Words |
 | ----- | ----- | ----- |
-| A0 — Absolute beginner | 7 | 86 |
-| A1 — Beginner | 8 | 96 |
+| A0 — Absolute beginner | 8 | 98 |
+| A1 — Beginner | 11 | 132 |
 | A2 — Elementary | 8 | 96 |
 | B1 — Intermediate | 8 | 98 |
-| **Total** | **31** | **376** |
+| **Total** | **35** | **424** |
 
 Every word includes:
 
@@ -41,7 +41,7 @@ Every word includes:
 
 - **Home** — progress summary, daily goal and streak, level cards with a recommended next level, an exam-prep banner, quick-start tiles for every practice mode, and a "Word of the day".
 - **Level** — units in the level, with Study / Quiz / Match shortcuts and an expandable word list per unit.
-- **Words** — search all 376 words (Dutch, English, Urdu or example sentences, accent-insensitive), filter by level or unit, and load more results.
+- **Words** — search all 424 words (Dutch, English, Urdu or example sentences, accent-insensitive), filter by level or unit, and load more results.
 - **Practice** — pick a mode and which words to practise (smart mix, due reviews, a level, or all words).
 - **Exam** — preparation for the Dutch citizenship / integration exam (*inburgeringsexamen* A2): what each exam part involves, links to A2 practice, and a free KNM quiz.
 - **Progress** — overall mastery, progress by level, recent sessions, and settings.
@@ -149,7 +149,7 @@ dutch-learning/
 ├── index.html          # entry point (loads fonts, CSS and classic scripts)
 ├── css/styles.css      # full UI, sessions, RTL/Urdu and responsive styles
 ├── js/
-│   ├── data-a0.js … data-b1.js   # vocabulary (376 words)
+│   ├── data-a0.js … data-b1.js   # vocabulary (424 words)
 │   ├── i18n.js         # English/Urdu strings, escaping and number formatting
 │   ├── speech.js       # Dutch text-to-speech + small Web Audio sound effects
 │   ├── store.js        # catalog, localStorage progress, SRS, XP, word selection

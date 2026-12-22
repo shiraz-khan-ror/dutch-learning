@@ -1,9 +1,9 @@
-// A1 — Beginner. 8 units, 96 words.
+// A1 — Beginner. 11 units, 132 words.
 window.DUTCH_LEVELS = window.DUTCH_LEVELS || [];
 window.DUTCH_LEVELS.push({
   id: "A1",
   title: { en: "Beginner", ur: "ابتدائی" },
-  blurb: { en: "Describe people, daily verbs, the town, weather, body parts, clothes and eating out.", ur: "لوگوں کا تعارف، روزمرہ کے افعال، شہر، موسم، جسم کے اعضا، کپڑے اور باہر کھانا۔" },
+  blurb: { en: "Describe people, key and daily verbs, the town, weather, body parts, clothes and eating out.", ur: "لوگوں کا تعارف، بنیادی اور روزمرہ کے افعال، شہر، موسم، جسم کے اعضا، کپڑے اور باہر کھانا۔" },
   units: [
     { id: "a1-people", emoji: "🧑", title: { en: "Describing people", ur: "لوگوں کی صفات" }, words: [
       { nl: "man", en: "man", ur: "آدمی", pos: "noun", art: "de", pl: "mannen", xNl: "De man is lang.", xEn: "The man is tall.", xUr: "آدمی لمبا ہے۔" },
@@ -116,6 +116,48 @@ window.DUTCH_LEVELS.push({
       { nl: "lekker", en: "tasty / nice", ur: "مزیدار", pos: "adj", xNl: "De soep is lekker.", xEn: "The soup is tasty.", xUr: "سوپ مزیدار ہے۔" },
       { nl: "rekening", en: "bill", ur: "بل", pos: "noun", art: "de", pl: "rekeningen", xNl: "Mag ik de rekening?", xEn: "May I have the bill?", xUr: "کیا مجھے بل مل سکتا ہے؟" },
       { nl: "bestellen", en: "to order", ur: "آرڈر کرنا", pos: "verb", xNl: "Wij willen graag bestellen.", xEn: "We would like to order.", xUr: "ہم آرڈر کرنا چاہیں گے۔" }
+    ]},
+    { id: "a1-key-verbs", emoji: "🔑", title: { en: "Key verbs", ur: "بنیادی افعال" }, words: [
+      { nl: "hebben", en: "to have", ur: "پاس ہونا / رکھنا", pos: "verb", xNl: "Wij hebben twee kinderen.", xEn: "We have two children.", xUr: "ہمارے دو بچے ہیں۔" },
+      { nl: "zijn", en: "to be", ur: "ہونا", pos: "verb", xNl: "Wij zijn blij.", xEn: "We are happy.", xUr: "ہم خوش ہیں۔" },
+      { nl: "worden", en: "to become", ur: "بننا", pos: "verb", xNl: "Ik wil arts worden.", xEn: "I want to become a doctor.", xUr: "میں ڈاکٹر بننا چاہتا ہوں۔" },
+      { nl: "kunnen", en: "can / to be able to", ur: "سکنا", pos: "verb", xNl: "Wij kunnen morgen komen.", xEn: "We can come tomorrow.", xUr: "ہم کل آ سکتے ہیں۔" },
+      { nl: "moeten", en: "must / to have to", ur: "لازمی ہونا / پڑنا", pos: "verb", xNl: "Wij moeten nu gaan.", xEn: "We have to go now.", xUr: "ہمیں اب جانا ہے۔" },
+      { nl: "willen", en: "to want", ur: "چاہنا", pos: "verb", xNl: "Wij willen graag koffie.", xEn: "We would like coffee.", xUr: "ہم کافی پینا چاہیں گے۔" },
+      { nl: "mogen", en: "may / to be allowed to", ur: "اجازت ہونا", pos: "verb", xNl: "Wij mogen hier niet parkeren.", xEn: "We are not allowed to park here.", xUr: "ہمیں یہاں گاڑی کھڑی کرنے کی اجازت نہیں۔" },
+      { nl: "doen", en: "to do", ur: "کرنا", pos: "verb", xNl: "Wat ga je vandaag doen?", xEn: "What are you going to do today?", xUr: "تم آج کیا کرو گے؟" },
+      { nl: "maken", en: "to make", ur: "بنانا", pos: "verb", xNl: "Ik ga een afspraak maken.", xEn: "I am going to make an appointment.", xUr: "میں ملاقات کا وقت لینے والا ہوں۔" },
+      { nl: "krijgen", en: "to get / receive", ur: "ملنا / حاصل کرنا", pos: "verb", xNl: "Wanneer kan ik mijn paspoort krijgen?", xEn: "When can I get my passport?", xUr: "مجھے میرا پاسپورٹ کب مل سکتا ہے؟" },
+      { nl: "geven", en: "to give", ur: "دینا", pos: "verb", xNl: "Kun je mij het zout geven?", xEn: "Can you give me the salt?", xUr: "کیا تم مجھے نمک دے سکتے ہو؟" },
+      { nl: "nemen", en: "to take", ur: "لینا", pos: "verb", xNl: "Ik ga de trein nemen.", xEn: "I am going to take the train.", xUr: "میں ٹرین لوں گا۔" }
+    ]},
+    { id: "a1-routine-verbs", emoji: "⏰", title: { en: "Daily routine verbs", ur: "روزمرہ معمول کے افعال" }, words: [
+      { nl: "opstaan", en: "to get up", ur: "اٹھنا", pos: "verb", xNl: "Ik moet om zeven uur opstaan.", xEn: "I have to get up at seven o'clock.", xUr: "مجھے سات بجے اٹھنا ہے۔" },
+      { nl: "douchen", en: "to shower", ur: "نہانا", pos: "verb", xNl: "Ik ga eerst douchen.", xEn: "I am going to shower first.", xUr: "میں پہلے نہاؤں گا۔" },
+      { nl: "koken", en: "to cook", ur: "کھانا پکانا", pos: "verb", xNl: "Wij gaan vanavond koken.", xEn: "We are going to cook tonight.", xUr: "ہم آج رات کھانا پکائیں گے۔" },
+      { nl: "wassen", en: "to wash", ur: "دھونا", pos: "verb", xNl: "Je moet je handen wassen.", xEn: "You have to wash your hands.", xUr: "تمہیں اپنے ہاتھ دھونے چاہئیں۔" },
+      { nl: "schoonmaken", en: "to clean", ur: "صاف کرنا", pos: "verb", xNl: "Wij moeten de keuken schoonmaken.", xEn: "We have to clean the kitchen.", xUr: "ہمیں باورچی خانہ صاف کرنا ہے۔" },
+      { nl: "boodschappen doen", en: "to do the grocery shopping", ur: "سودا سلف خریدنا", pos: "verb", xNl: "Ik ga morgen boodschappen doen.", xEn: "I am going to do the grocery shopping tomorrow.", xUr: "میں کل سودا سلف خریدنے جاؤں گا۔" },
+      { nl: "fietsen", en: "to cycle", ur: "سائیکل چلانا", pos: "verb", xNl: "Wij fietsen naar school.", xEn: "We cycle to school.", xUr: "ہم سائیکل پر اسکول جاتے ہیں۔" },
+      { nl: "lopen", en: "to walk", ur: "پیدل چلنا", pos: "verb", xNl: "Wij lopen naar het park.", xEn: "We walk to the park.", xUr: "ہم پیدل پارک جاتے ہیں۔" },
+      { nl: "rijden", en: "to drive / ride", ur: "گاڑی چلانا", pos: "verb", xNl: "Kun jij auto rijden?", xEn: "Can you drive a car?", xUr: "کیا تم گاڑی چلا سکتے ہو؟" },
+      { nl: "beginnen", en: "to begin / start", ur: "شروع کرنا", pos: "verb", xNl: "Wanneer gaan we beginnen?", xEn: "When are we going to start?", xUr: "ہم کب شروع کریں گے؟" },
+      { nl: "stoppen", en: "to stop", ur: "رکنا", pos: "verb", xNl: "Hier stoppen alle bussen.", xEn: "All buses stop here.", xUr: "یہاں سب بسیں رکتی ہیں۔" },
+      { nl: "ophalen", en: "to pick up / collect", ur: "لینے جانا", pos: "verb", xNl: "Ik moet de kinderen van school ophalen.", xEn: "I have to pick the children up from school.", xUr: "مجھے بچوں کو اسکول سے لینا ہے۔" }
+    ]},
+    { id: "a1-useful-verbs", emoji: "💬", title: { en: "Useful verbs", ur: "کارآمد افعال" }, words: [
+      { nl: "weten", en: "to know (a fact)", ur: "معلوم ہونا", pos: "verb", xNl: "Ik wil het antwoord weten.", xEn: "I want to know the answer.", xUr: "میں جواب جاننا چاہتا ہوں۔" },
+      { nl: "kennen", en: "to know (a person or place)", ur: "واقف ہونا / پہچاننا", pos: "verb", xNl: "Wij kennen onze buren goed.", xEn: "We know our neighbours well.", xUr: "ہم اپنے پڑوسیوں کو اچھی طرح جانتے ہیں۔" },
+      { nl: "denken", en: "to think", ur: "سوچنا", pos: "verb", xNl: "Wij denken dat het gaat regenen.", xEn: "We think it is going to rain.", xUr: "ہمارا خیال ہے کہ بارش ہوگی۔" },
+      { nl: "begrijpen", en: "to understand", ur: "سمجھنا", pos: "verb", xNl: "Ik kan het niet begrijpen.", xEn: "I cannot understand it.", xUr: "میں یہ نہیں سمجھ سکتا۔" },
+      { nl: "vragen", en: "to ask", ur: "پوچھنا", pos: "verb", xNl: "Mag ik iets vragen?", xEn: "May I ask something?", xUr: "کیا میں کچھ پوچھ سکتا ہوں؟" },
+      { nl: "zeggen", en: "to say", ur: "کہنا", pos: "verb", xNl: "Wat wil je zeggen?", xEn: "What do you want to say?", xUr: "تم کیا کہنا چاہتے ہو؟" },
+      { nl: "helpen", en: "to help", ur: "مدد کرنا", pos: "verb", xNl: "Kunt u mij helpen?", xEn: "Can you help me?", xUr: "کیا آپ میری مدد کر سکتے ہیں؟" },
+      { nl: "zoeken", en: "to look for / search", ur: "ڈھونڈنا", pos: "verb", xNl: "Ik ga een nieuwe baan zoeken.", xEn: "I am going to look for a new job.", xUr: "میں نئی نوکری ڈھونڈوں گا۔" },
+      { nl: "vinden", en: "to find", ur: "مل جانا / پانا", pos: "verb", xNl: "Ik kan mijn sleutels niet vinden.", xEn: "I cannot find my keys.", xUr: "مجھے اپنی چابیاں نہیں مل رہیں۔" },
+      { nl: "leren", en: "to learn", ur: "سیکھنا", pos: "verb", xNl: "Ik wil Nederlands leren.", xEn: "I want to learn Dutch.", xUr: "میں ڈچ سیکھنا چاہتا ہوں۔" },
+      { nl: "invullen", en: "to fill in (a form)", ur: "(فارم) بھرنا", pos: "verb", xNl: "U moet dit formulier invullen.", xEn: "You have to fill in this form.", xUr: "آپ کو یہ فارم بھرنا ہے۔" },
+      { nl: "gebruiken", en: "to use", ur: "استعمال کرنا", pos: "verb", xNl: "Mag ik uw pen gebruiken?", xEn: "May I use your pen?", xUr: "کیا میں آپ کا قلم استعمال کر سکتا ہوں؟" }
     ]}
   ]
 });

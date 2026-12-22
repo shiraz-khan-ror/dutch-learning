@@ -1,9 +1,9 @@
-// A0 — Absolute beginner. 7 units, 86 words.
+// A0 — Absolute beginner. 8 units, 98 words.
 window.DUTCH_LEVELS = window.DUTCH_LEVELS || [];
 window.DUTCH_LEVELS.push({
   id: "A0",
   title: { en: "Absolute beginner", ur: "بالکل ابتدائی" },
-  blurb: { en: "First words: greetings, family, numbers, food and everyday things.", ur: "پہلے الفاظ: ملاقات، خاندان، گنتی، کھانا اور روزمرہ کی چیزیں۔" },
+  blurb: { en: "First words: greetings, family, numbers, food, everyday things and question words.", ur: "پہلے الفاظ: ملاقات، خاندان، گنتی، کھانا، روزمرہ کی چیزیں اور سوالیہ الفاظ۔" },
   units: [
     { id: "a0-greetings", emoji: "👋", title: { en: "Greetings & politeness", ur: "ملاقات اور آداب" }, words: [
       { nl: "hallo", en: "hello", ur: "ہیلو", pos: "phrase", xNl: "Hallo, ik ben Anna.", xEn: "Hello, I am Anna.", xUr: "ہیلو، میں اینا ہوں۔" },
@@ -104,6 +104,20 @@ window.DUTCH_LEVELS.push({
       { nl: "maand", en: "month", ur: "مہینہ", pos: "noun", art: "de", pl: "maanden", xNl: "Een jaar heeft twaalf maanden.", xEn: "A year has twelve months.", xUr: "سال میں بارہ مہینے ہوتے ہیں۔" },
       { nl: "jaar", en: "year", ur: "سال", pos: "noun", art: "het", pl: "jaren", xNl: "Ik woon hier al een jaar.", xEn: "I have lived here for a year.", xUr: "میں یہاں ایک سال سے رہ رہا ہوں۔" },
       { nl: "vandaag", en: "today", ur: "آج", pos: "adv", xNl: "Vandaag is het mooi weer.", xEn: "The weather is nice today.", xUr: "آج موسم اچھا ہے۔" }
+    ]},
+    { id: "a0-questions", emoji: "❓", title: { en: "Question words", ur: "سوالیہ الفاظ" }, words: [
+      { nl: "wie", en: "who", ur: "کون", pos: "other", xNl: "Wie is dat?", xEn: "Who is that?", xUr: "وہ کون ہے؟" },
+      { nl: "wat", en: "what", ur: "کیا", pos: "other", xNl: "Wat doe je vandaag?", xEn: "What are you doing today?", xUr: "تم آج کیا کر رہے ہو؟" },
+      { nl: "waar", en: "where", ur: "کہاں", pos: "other", xNl: "Waar woon je?", xEn: "Where do you live?", xUr: "تم کہاں رہتے ہو؟" },
+      { nl: "wanneer", en: "when", ur: "کب", pos: "other", xNl: "Wanneer begint de les?", xEn: "When does the lesson start?", xUr: "سبق کب شروع ہوتا ہے؟" },
+      { nl: "waarom", en: "why", ur: "کیوں", pos: "other", xNl: "Waarom ben je laat?", xEn: "Why are you late?", xUr: "تم دیر سے کیوں آئے؟" },
+      { nl: "hoe", en: "how", ur: "کیسے", pos: "other", xNl: "Hoe gaat het met je?", xEn: "How are you?", xUr: "تم کیسے ہو؟" },
+      { nl: "hoeveel", en: "how much / how many", ur: "کتنا / کتنے", pos: "other", xNl: "Hoeveel kost dit?", xEn: "How much does this cost?", xUr: "یہ کتنے کا ہے؟" },
+      { nl: "welke", en: "which", ur: "کون سا / کون سی", pos: "other", xNl: "Welke bus moet ik nemen?", xEn: "Which bus should I take?", xUr: "مجھے کون سی بس لینی چاہیے؟" },
+      { nl: "hoe laat", en: "what time", ur: "کتنے بجے", pos: "phrase", xNl: "Hoe laat is het?", xEn: "What time is it?", xUr: "کتنے بجے ہیں؟" },
+      { nl: "hoe oud", en: "how old", ur: "کتنی عمر", pos: "phrase", xNl: "Hoe oud ben je?", xEn: "How old are you?", xUr: "تمہاری عمر کتنی ہے؟" },
+      { nl: "hoelang", en: "how long", ur: "کتنی دیر", pos: "other", xNl: "Hoelang duurt de reis?", xEn: "How long does the journey take?", xUr: "سفر کتنی دیر کا ہے؟" },
+      { nl: "hoe heet je", en: "what is your name?", ur: "تمہارا نام کیا ہے؟", pos: "phrase", xNl: "Hallo, hoe heet je?", xEn: "Hello, what is your name?", xUr: "ہیلو، تمہارا نام کیا ہے؟" }
     ]}
   ]
 });
