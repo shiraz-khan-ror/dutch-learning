@@ -32,13 +32,15 @@
 
   function blankExample(word) {
     if (!exampleContains(word)) return null;
-    const re = new RegExp(escapeRe(word.nl), "iu");
+    // Blank the first whole-word match, so "en" never matches inside "een".
+    const re = new RegExp("(^|[^\\p{L}])(" + escapeRe(word.nl) + ")(?=$|[^\\p{L}])", "iu");
     const m = re.exec(word.xNl);
     if (!m) return null;
+    const start = m.index + m[1].length;
     return {
-      before: word.xNl.slice(0, m.index),
-      answer: m[0],
-      after: word.xNl.slice(m.index + m[0].length)
+      before: word.xNl.slice(0, start),
+      answer: m[2],
+      after: word.xNl.slice(start + m[2].length)
     };
   }
 

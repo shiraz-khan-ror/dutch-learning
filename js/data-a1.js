@@ -1,9 +1,9 @@
-// A1 — Beginner. 11 units, 132 words.
+// A1 — Beginner. 13 units, 156 words.
 window.DUTCH_LEVELS = window.DUTCH_LEVELS || [];
 window.DUTCH_LEVELS.push({
   id: "A1",
   title: { en: "Beginner", ur: "ابتدائی" },
-  blurb: { en: "Describe people, key and daily verbs, the town, weather, body parts, clothes and eating out.", ur: "لوگوں کا تعارف، بنیادی اور روزمرہ کے افعال، شہر، موسم، جسم کے اعضا، کپڑے اور باہر کھانا۔" },
+  blurb: { en: "Describe people, key and daily verbs, the town, weather, body parts, clothes, eating out, prepositions and time words.", ur: "لوگوں کا تعارف، بنیادی اور روزمرہ کے افعال، شہر، موسم، جسم کے اعضا، کپڑے، باہر کھانا، حروفِ جار اور وقت کے الفاظ۔" },
   units: [
     { id: "a1-people", emoji: "🧑", title: { en: "Describing people", ur: "لوگوں کی صفات" }, words: [
       { nl: "man", en: "man", ur: "آدمی", pos: "noun", art: "de", pl: "mannen", xNl: "De man is lang.", xEn: "The man is tall.", xUr: "آدمی لمبا ہے۔" },
@@ -158,6 +158,34 @@ window.DUTCH_LEVELS.push({
       { nl: "leren", en: "to learn", ur: "سیکھنا", pos: "verb", xNl: "Ik wil Nederlands leren.", xEn: "I want to learn Dutch.", xUr: "میں ڈچ سیکھنا چاہتا ہوں۔" },
       { nl: "invullen", en: "to fill in (a form)", ur: "(فارم) بھرنا", pos: "verb", xNl: "U moet dit formulier invullen.", xEn: "You have to fill in this form.", xUr: "آپ کو یہ فارم بھرنا ہے۔" },
       { nl: "gebruiken", en: "to use", ur: "استعمال کرنا", pos: "verb", xNl: "Mag ik uw pen gebruiken?", xEn: "May I use your pen?", xUr: "کیا میں آپ کا قلم استعمال کر سکتا ہوں؟" }
+    ]},
+    { id: "a1-prepositions", emoji: "📍", title: { en: "Prepositions", ur: "حروفِ جار" }, words: [
+      { nl: "in", en: "in", ur: "میں / اندر", pos: "other", xNl: "De melk staat in de koelkast.", xEn: "The milk is in the fridge.", xUr: "دودھ فریج میں ہے۔" },
+      { nl: "op", en: "on", ur: "پر", pos: "other", xNl: "Het boek ligt op de tafel.", xEn: "The book is on the table.", xUr: "کتاب میز پر ہے۔" },
+      { nl: "onder", en: "under", ur: "نیچے", pos: "other", xNl: "De kat slaapt onder het bed.", xEn: "The cat sleeps under the bed.", xUr: "بلی بستر کے نیچے سوتی ہے۔" },
+      { nl: "naast", en: "next to", ur: "ساتھ / برابر میں", pos: "other", xNl: "De bakker is naast de bank.", xEn: "The bakery is next to the bank.", xUr: "بیکری بینک کے ساتھ ہے۔" },
+      { nl: "achter", en: "behind", ur: "پیچھے", pos: "other", xNl: "De fiets staat achter het huis.", xEn: "The bicycle is behind the house.", xUr: "سائیکل گھر کے پیچھے ہے۔" },
+      { nl: "voor", en: "in front of / for", ur: "سامنے / کے لیے", pos: "other", xNl: "De bus stopt voor het station.", xEn: "The bus stops in front of the station.", xUr: "بس اسٹیشن کے سامنے رکتی ہے۔" },
+      { nl: "tussen", en: "between", ur: "درمیان", pos: "other", xNl: "De apotheek is tussen de bakker en de supermarkt.", xEn: "The pharmacy is between the bakery and the supermarket.", xUr: "فارمیسی بیکری اور سپرمارکیٹ کے درمیان ہے۔" },
+      { nl: "bij", en: "at / near / with (someone)", ur: "کے پاس", pos: "other", xNl: "Ik ben bij de dokter.", xEn: "I am at the doctor's.", xUr: "میں ڈاکٹر کے پاس ہوں۔" },
+      { nl: "naar", en: "to (a place)", ur: "کی طرف / کو", pos: "other", xNl: "Ik ga naar de gemeente.", xEn: "I am going to the municipality.", xUr: "میں میونسپلٹی جا رہا ہوں۔" },
+      { nl: "van", en: "from / of", ur: "سے / کا", pos: "other", xNl: "Dit cadeau is van mijn moeder.", xEn: "This present is from my mother.", xUr: "یہ تحفہ میری ماں کی طرف سے ہے۔" },
+      { nl: "met", en: "with", ur: "کے ساتھ", pos: "other", xNl: "Ik woon samen met mijn familie.", xEn: "I live together with my family.", xUr: "میں اپنے خاندان کے ساتھ رہتا ہوں۔" },
+      { nl: "zonder", en: "without", ur: "کے بغیر", pos: "other", xNl: "Ik drink koffie zonder suiker.", xEn: "I drink coffee without sugar.", xUr: "میں چینی کے بغیر کافی پیتا ہوں۔" }
+    ]},
+    { id: "a1-time-words", emoji: "🕒", title: { en: "Time & frequency words", ur: "وقت اور تکرار کے الفاظ" }, words: [
+      { nl: "nu", en: "now", ur: "ابھی", pos: "adv", xNl: "Ik heb nu geen tijd.", xEn: "I do not have time now.", xUr: "میرے پاس ابھی وقت نہیں۔" },
+      { nl: "straks", en: "later / soon", ur: "تھوڑی دیر بعد", pos: "adv", xNl: "Ik bel je straks.", xEn: "I will call you later.", xUr: "میں تمہیں تھوڑی دیر بعد فون کروں گا۔" },
+      { nl: "al", en: "already", ur: "پہلے ہی", pos: "adv", xNl: "Ik ben al klaar.", xEn: "I am already finished.", xUr: "میں پہلے ہی فارغ ہو چکا ہوں۔" },
+      { nl: "nog", en: "still / yet", ur: "ابھی تک", pos: "adv", xNl: "Ik woon nog in Rotterdam.", xEn: "I still live in Rotterdam.", xUr: "میں ابھی تک روٹرڈیم میں رہتا ہوں۔" },
+      { nl: "opnieuw", en: "again", ur: "دوبارہ", pos: "adv", xNl: "Kunt u dat opnieuw zeggen?", xEn: "Can you say that again?", xUr: "کیا آپ یہ دوبارہ کہہ سکتے ہیں؟" },
+      { nl: "vaak", en: "often", ur: "اکثر", pos: "adv", xNl: "Wij gaan vaak naar het park.", xEn: "We often go to the park.", xUr: "ہم اکثر پارک جاتے ہیں۔" },
+      { nl: "soms", en: "sometimes", ur: "کبھی کبھی", pos: "adv", xNl: "Soms neem ik de bus.", xEn: "Sometimes I take the bus.", xUr: "کبھی کبھی میں بس لیتا ہوں۔" },
+      { nl: "meestal", en: "usually", ur: "عام طور پر", pos: "adv", xNl: "Ik fiets meestal naar mijn werk.", xEn: "I usually cycle to work.", xUr: "میں عام طور پر سائیکل پر کام پر جاتا ہوں۔" },
+      { nl: "eerst", en: "first", ur: "پہلے", pos: "adv", xNl: "Eerst eten we, dan gaan we wandelen.", xEn: "First we eat, then we go for a walk.", xUr: "پہلے ہم کھاتے ہیں، پھر سیر کو جاتے ہیں۔" },
+      { nl: "daarna", en: "after that / afterwards", ur: "اس کے بعد", pos: "adv", xNl: "Ik werk tot vijf uur en daarna ga ik naar huis.", xEn: "I work until five and after that I go home.", xUr: "میں پانچ بجے تک کام کرتا ہوں اور اس کے بعد گھر جاتا ہوں۔" },
+      { nl: "vanavond", en: "this evening / tonight", ur: "آج شام / آج رات", pos: "adv", xNl: "Wat eten we vanavond?", xEn: "What are we eating tonight?", xUr: "آج رات ہم کیا کھائیں گے؟" },
+      { nl: "volgende week", en: "next week", ur: "اگلے ہفتے", pos: "phrase", xNl: "Volgende week heb ik vakantie.", xEn: "Next week I am on holiday.", xUr: "اگلے ہفتے میری چھٹی ہے۔" }
     ]}
   ]
 });

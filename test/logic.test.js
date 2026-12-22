@@ -51,13 +51,13 @@ function seeded(seed) {
 
 console.log("catalog");
 
-test("catalog has 424 words, 35 units and 4 levels", () => {
+test("catalog has 472 words, 39 units and 4 levels", () => {
   const { store } = makeEnv();
   const cat = store.catalog();
-  assert.strictEqual(cat.words.length, 424);
-  assert.strictEqual(cat.units.length, 35);
+  assert.strictEqual(cat.words.length, 472);
+  assert.strictEqual(cat.units.length, 39);
   assert.strictEqual(cat.levels.length, 4);
-  const counts = { A0: 98, A1: 132, A2: 96, B1: 98 };
+  const counts = { A0: 122, A1: 156, A2: 96, B1: 98 };
   for (const id of Object.keys(counts)) {
     assert.strictEqual(store.levelWordIds(id).length, counts[id], "level " + id);
     assert.strictEqual(store.levelStats(id).total, counts[id], "levelStats " + id);
@@ -80,7 +80,7 @@ console.log("spaced repetition");
 test("fresh state: nothing mastered, A0 recommended", () => {
   const { store } = makeEnv();
   const st = store.overallStats(1000);
-  assert.strictEqual(st.total, 424);
+  assert.strictEqual(st.total, 472);
   assert.strictEqual(st.mastered, 0);
   assert.strictEqual(st.learning, 0);
   assert.strictEqual(st.due, 0);
@@ -133,10 +133,10 @@ test("stats reflect learning, due and mastered words", () => {
   store.gradeWord("a0-greetings-1", "again", now); // box 0, due in 5 min
   for (let i = 0; i < 4; i++) store.gradeWord("a0-greetings-2", i === 0 ? "good" : "easy", now + i);
   const lvl = store.levelStats("A0", now);
-  assert.strictEqual(lvl.total, 98);
+  assert.strictEqual(lvl.total, 122);
   assert.strictEqual(lvl.learning, 2);
   assert.strictEqual(lvl.mastered, 1);
-  assert.strictEqual(lvl.fresh, 95);
+  assert.strictEqual(lvl.fresh, 119);
   const later = store.levelStats("A0", now + 6 * 60000);
   assert.strictEqual(later.due, 1, "again word becomes due after 5 minutes");
   assert.strictEqual(store.dueWordIds(now).length, 0);
@@ -232,8 +232,8 @@ test("pickWords honours scope and limits, due words first", () => {
   assert.ok(lvl.every((id) => store.catalog().byId[id].levelId === "B1"));
 
   const all = store.pickWords({ type: "all" }, 500);
-  assert.strictEqual(all.length, 424);
-  assert.strictEqual(new Set(all).size, 424);
+  assert.strictEqual(all.length, 472);
+  assert.strictEqual(new Set(all).size, 472);
 
   assert.strictEqual(store.pickWords({ type: "due" }, 10).length, 0, "nothing due on a fresh profile");
 
@@ -266,14 +266,14 @@ test("recommendedLevel moves on as a level nears 90% mastery", () => {
   const { store } = env;
   const ids = store.levelWordIds("A0");
   const now = 1000;
-  // Master 89 of 98 A0 words (90.8%).
-  for (let i = 0; i < 89; i++) {
+  // Master 110 of 122 A0 words (90.2%).
+  for (let i = 0; i < 110; i++) {
     store.gradeWord(ids[i], "good", now);
     store.gradeWord(ids[i], "easy", now + 1);
     store.gradeWord(ids[i], "easy", now + 2);
     store.gradeWord(ids[i], "good", now + 3);
   }
-  assert.strictEqual(store.levelStats("A0").mastered, 89);
+  assert.strictEqual(store.levelStats("A0").mastered, 110);
   assert.strictEqual(store.recommendedLevel(), "A1");
 });
 
@@ -308,6 +308,7 @@ test("blankExample only matches whole words and reconstructs the sentence", () =
       assert.strictEqual(blank.before + blank.answer + blank.after, w.xNl);
       assert.strictEqual(questions.norm(blank.answer), questions.norm(w.nl));
       assert.strictEqual(w.xNl.toLowerCase().includes(w.nl.toLowerCase()), true);
+      assert.ok(!/\p{L}$/u.test(blank.before) && !/^\p{L}/u.test(blank.after), "blank is a whole word for " + w.id + ": " + w.xNl);
       checked++;
     } else {
       // Either the headword does not appear, or only as part of another word.
@@ -330,6 +331,13 @@ test("blankExample only matches whole words and reconstructs the sentence", () =
     before: "Ik sta voor de ",
     answer: "deur",
     after: "."
+  });
+  // A short headword must not match inside a longer word ("en" inside "een").
+  const short = { nl: "en", xNl: "Ik heb een broer en een zus." };
+  assert.deepStrictEqual(JSON.parse(JSON.stringify(questions.blankExample(short))), {
+    before: "Ik heb een broer ",
+    answer: "en",
+    after: " een zus."
   });
 });
 

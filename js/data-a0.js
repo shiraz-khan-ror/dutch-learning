@@ -1,9 +1,9 @@
-// A0 — Absolute beginner. 8 units, 98 words.
+// A0 — Absolute beginner. 10 units, 122 words.
 window.DUTCH_LEVELS = window.DUTCH_LEVELS || [];
 window.DUTCH_LEVELS.push({
   id: "A0",
   title: { en: "Absolute beginner", ur: "بالکل ابتدائی" },
-  blurb: { en: "First words: greetings, family, numbers, food, everyday things and question words.", ur: "پہلے الفاظ: ملاقات، خاندان، گنتی، کھانا، روزمرہ کی چیزیں اور سوالیہ الفاظ۔" },
+  blurb: { en: "First words: greetings, family, numbers, food, everyday things, question words, pronouns and little words.", ur: "پہلے الفاظ: ملاقات، خاندان، گنتی، کھانا، روزمرہ کی چیزیں، سوالیہ الفاظ، ضمائر اور چھوٹے الفاظ۔" },
   units: [
     { id: "a0-greetings", emoji: "👋", title: { en: "Greetings & politeness", ur: "ملاقات اور آداب" }, words: [
       { nl: "hallo", en: "hello", ur: "ہیلو", pos: "phrase", xNl: "Hallo, ik ben Anna.", xEn: "Hello, I am Anna.", xUr: "ہیلو، میں اینا ہوں۔" },
@@ -118,6 +118,34 @@ window.DUTCH_LEVELS.push({
       { nl: "hoe oud", en: "how old", ur: "کتنی عمر", pos: "phrase", xNl: "Hoe oud ben je?", xEn: "How old are you?", xUr: "تمہاری عمر کتنی ہے؟" },
       { nl: "hoelang", en: "how long", ur: "کتنی دیر", pos: "other", xNl: "Hoelang duurt de reis?", xEn: "How long does the journey take?", xUr: "سفر کتنی دیر کا ہے؟" },
       { nl: "hoe heet je", en: "what is your name?", ur: "تمہارا نام کیا ہے؟", pos: "phrase", xNl: "Hallo, hoe heet je?", xEn: "Hello, what is your name?", xUr: "ہیلو، تمہارا نام کیا ہے؟" }
+    ]},
+    { id: "a0-pronouns", emoji: "🙋", title: { en: "Pronouns & possessives", ur: "ضمائر اور ملکیتی الفاظ" }, words: [
+      { nl: "ik", en: "I", ur: "میں", pos: "other", xNl: "Ik kom uit Pakistan.", xEn: "I come from Pakistan.", xUr: "میں پاکستان سے ہوں۔" },
+      { nl: "jij", en: "you (informal)", ur: "تم", pos: "other", xNl: "Kom jij ook?", xEn: "Are you coming too?", xUr: "کیا تم بھی آ رہے ہو؟" },
+      { nl: "u", en: "you (polite)", ur: "آپ", pos: "other", xNl: "Hoe gaat het met u?", xEn: "How are you?", xUr: "آپ کیسے ہیں؟" },
+      { nl: "hij", en: "he", ur: "وہ (مرد)", pos: "other", xNl: "Hij is mijn broer.", xEn: "He is my brother.", xUr: "وہ میرا بھائی ہے۔" },
+      { nl: "zij", en: "she / they", ur: "وہ (عورت) / وہ سب", pos: "other", xNl: "Zij woont in Utrecht.", xEn: "She lives in Utrecht.", xUr: "وہ یوٹریخت میں رہتی ہے۔" },
+      { nl: "wij", en: "we", ur: "ہم", pos: "other", xNl: "Wij gaan naar de markt.", xEn: "We are going to the market.", xUr: "ہم بازار جا رہے ہیں۔" },
+      { nl: "jullie", en: "you (plural)", ur: "تم سب", pos: "other", xNl: "Waar wonen jullie?", xEn: "Where do you all live?", xUr: "تم سب کہاں رہتے ہو؟" },
+      { nl: "mijn", en: "my", ur: "میرا / میری", pos: "other", xNl: "Dit is mijn huis.", xEn: "This is my house.", xUr: "یہ میرا گھر ہے۔" },
+      { nl: "jouw", en: "your (informal)", ur: "تمہارا / تمہاری", pos: "other", xNl: "Is dit jouw tas?", xEn: "Is this your bag?", xUr: "کیا یہ تمہارا تھیلا ہے؟" },
+      { nl: "haar", en: "her", ur: "اس (عورت) کا", pos: "other", xNl: "Haar naam is Fatima.", xEn: "Her name is Fatima.", xUr: "اس کا نام فاطمہ ہے۔" },
+      { nl: "onze", en: "our", ur: "ہمارا / ہماری", pos: "other", xNl: "Onze kinderen gaan naar school.", xEn: "Our children go to school.", xUr: "ہمارے بچے اسکول جاتے ہیں۔" },
+      { nl: "hun", en: "their", ur: "ان کا / ان کی", pos: "other", xNl: "Hun huis is groot.", xEn: "Their house is big.", xUr: "ان کا گھر بڑا ہے۔" }
+    ]},
+    { id: "a0-little-words", emoji: "🧩", title: { en: "Little words", ur: "چھوٹے مگر اہم الفاظ" }, words: [
+      { nl: "en", en: "and", ur: "اور", pos: "other", xNl: "Ik heb een broer en een zus.", xEn: "I have a brother and a sister.", xUr: "میرا ایک بھائی اور ایک بہن ہے۔" },
+      { nl: "of", en: "or", ur: "یا", pos: "other", xNl: "Wil je thee of koffie?", xEn: "Do you want tea or coffee?", xUr: "تم چائے لو گے یا کافی؟" },
+      { nl: "maar", en: "but", ur: "لیکن", pos: "other", xNl: "Het is koud, maar zonnig.", xEn: "It is cold, but sunny.", xUr: "سردی ہے، لیکن دھوپ ہے۔" },
+      { nl: "want", en: "because / for", ur: "کیونکہ", pos: "other", xNl: "Ik blijf thuis, want ik ben ziek.", xEn: "I am staying home, because I am ill.", xUr: "میں گھر پر رہوں گا، کیونکہ میں بیمار ہوں۔" },
+      { nl: "omdat", en: "because", ur: "اس لیے کہ", pos: "other", xNl: "Ik ben laat omdat de trein vertraging had.", xEn: "I am late because the train was delayed.", xUr: "میں دیر سے آیا اس لیے کہ ٹرین لیٹ تھی۔" },
+      { nl: "als", en: "if / when", ur: "اگر / جب", pos: "other", xNl: "Als het regent, neem ik de bus.", xEn: "If it rains, I take the bus.", xUr: "اگر بارش ہو تو میں بس لیتا ہوں۔" },
+      { nl: "dan", en: "then", ur: "تو / پھر", pos: "adv", xNl: "Als je klaar bent, dan gaan we.", xEn: "When you are ready, then we will go.", xUr: "جب تم تیار ہو جاؤ، تو ہم چلیں گے۔" },
+      { nl: "ook", en: "also / too", ur: "بھی", pos: "adv", xNl: "Ik spreek ook Engels.", xEn: "I also speak English.", xUr: "میں انگریزی بھی بولتا ہوں۔" },
+      { nl: "niet", en: "not", ur: "نہیں", pos: "adv", xNl: "Ik begrijp het niet.", xEn: "I do not understand it.", xUr: "مجھے سمجھ نہیں آیا۔" },
+      { nl: "geen", en: "no / not a", ur: "کوئی نہیں", pos: "other", xNl: "Ik heb geen auto.", xEn: "I do not have a car.", xUr: "میرے پاس گاڑی نہیں ہے۔" },
+      { nl: "heel", en: "very", ur: "بہت", pos: "adv", xNl: "Het eten is heel lekker.", xEn: "The food is very tasty.", xUr: "کھانا بہت مزیدار ہے۔" },
+      { nl: "graag", en: "gladly / would like", ur: "خوشی سے", pos: "adv", xNl: "Ik wil graag een kopje thee.", xEn: "I would like a cup of tea.", xUr: "میں ایک کپ چائے لینا چاہوں گا۔" }
     ]}
   ]
 });
