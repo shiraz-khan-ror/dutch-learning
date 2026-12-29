@@ -9,6 +9,7 @@ Project memory for AI assistants working on this app. Read this first, then `REA
 - Location: `/Users/shiraz/projects/dutch-learning`
 - Git repo published on GitHub: `shiraz-khan-ror/dutch-learning` (`main`), GitHub Pages auto-deploys on push to https://shiraz-khan-ror.github.io/dutch-learning/.
 - No build step, no `package.json`, no dependencies.
+- **Installable PWA** (2026-12-29): `manifest.webmanifest` (relative `start_url`/`scope` `./` so it works under `/dutch-learning/`), icons in `icons/` (door logo: `icon.svg` → PNGs rendered with `rsvg-convert`: `icon-192.png`, `icon-512.png`, `maskable-512.png`, `apple-touch-icon.png` 180), service worker `sw.js` (network-first, cache fallback; fonts cache-first; `VERSION` `dd-vN` — bump when the `PRECACHE` list changes; **add every new js/css/icon file to `PRECACHE`**, `test/pwa.test.js` fails otherwise), `js/pwa.js` (`App.pwa`: registers `sw.js` only on http(s) so `file://` keeps working; `installState()` = installed | prompt | ios | manual; `promptInstall()`; fires `dd:pwa` → progress page re-renders). Settings has an "Install the app" row (`install_*` keys). The brand mark is the same door as an inline SVG.
 - Unrelated to `/Users/shiraz/projects/webapp` (the Appical Rails repo) and `/Users/shiraz/projects/translator`. Do not mix changes across these projects.
 - User preference: build/change things in **small pieces** (small edits and short responses, not giant rewrites).
 
@@ -73,7 +74,7 @@ Project memory for AI assistants working on this app. Read this first, then `REA
 ## Key files
 
 ```
-index.html                  # loads fonts, css, then classic scripts in order: data-a0..b1 → i18n → speech → store → questions → session → exam-knm → exam-vocab → exam-skills-data → exam-skills → exam → word-hacks-data → word-hacks → guide-data → guide → app
+index.html                  # loads fonts, css, then classic scripts in order: data-a0..b1 → i18n → speech → store → questions → session → exam-knm → exam-vocab → exam-skills-data → exam-skills → exam → word-hacks-data → word-hacks → guide-data → guide → pwa → app
 css/styles.css              # all styles incl. exam page/KNM quiz, RTL/Urdu and responsive; .session-progress .bar needs display:block
 js/data-a0.js … data-b1.js  # vocabulary
 js/i18n.js                  # EN/UR strings + helpers
@@ -90,12 +91,15 @@ js/word-hacks-data.js       # window.WORD_HACKS: 12 English→Dutch suffix patte
 js/word-hacks.js            # App.wordHacks: #/hacks page + pattern quiz
 js/guide-data.js            # window.GUIDE: sounds, minimal pairs, sentence rules, builder items
 js/guide.js                 # App.guide: #/guide page, minimal-pairs quiz, sentence builder
+js/pwa.js                   # App.pwa: service worker registration + install prompt state
 js/app.js                   # shell, icons (App.icons initialized at top — keep `App.icons = App.icons || {}`), routing, pages, settings, overlay
 test/validate-data.js       # node test/validate-data.js  → "Data OK" + 12 expected soft warnings
 test/logic.test.js          # node test/logic.test.js     → 18 passing tests
 test/exam.test.js           # node test/exam.test.js      → 25 passing tests
 test/hacks.test.js          # node test/hacks.test.js     → 7 passing tests
 test/guide.test.js          # node test/guide.test.js     → 12 passing tests
+test/pwa.test.js            # node test/pwa.test.js       → 5 passing tests (manifest, icon sizes, sw.js PRECACHE ⊇ every file index.html loads, pwa.js)
+sw.js / manifest.webmanifest / icons/  # PWA files (see above)
 README.md                   # user-facing docs
 ```
 
@@ -124,7 +128,7 @@ README.md                   # user-facing docs
 - Exit with 0 answers closes immediately; with ≥1 answer asks `window.confirm` with message from `t("session_leave")`.
 - Smart scope hides the scope picker (shows a smart banner); quiz/other modes show 7 scope options; "due" with 0 due shows a notice and falls back to fresh words.
 - Reset progress keeps language + settings and shows the toast "Progress reset" / "پیش رفت مٹا دی گئی".
-- `index.html` script order matters (data → i18n → speech → store → questions → session → exam-knm → exam-vocab → exam-skills-data → exam-skills → exam → word-hacks-data → word-hacks → guide-data → guide → app).
+- `index.html` script order matters (data → i18n → speech → store → questions → session → exam-knm → exam-vocab → exam-skills-data → exam-skills → exam → word-hacks-data → word-hacks → guide-data → guide → pwa → app).
 - Exam page links for Lezen/Luisteren/Spreken/Schrijven go to `#/practice?mode=quiz|listening|flashcards|typing&scope=level:A2` and preselect that mode + A2.
 - KNM quiz: `data-exam-start=""` starts a mixed 10-question quiz; `data-exam-start="<themeId>"` starts that theme (12 questions); 12 `data-exam-start` buttons total (2 quiz + mock + review + 8 themes). `App.exam.start(config, mount, { onExit })`; results "Back to exam prep" calls `exit()` → `onExit` (app's `closeSession()` hides overlay + re-renders exam page with fresh stats). Theme sessions log scope `"KNM · <English/Urdu theme name>"`; mixed logs `"KNM"`.
 - Exam page/KNM quiz verified in headless Chrome: desktop 1280×900 + mobile 390×844 no horizontal overflow, bottom nav fits (EN + UR; now 6 items), Urdu RTL (question stays LTR, Urdu translation/options RTL), full 10-question run (one wrong → 90%, +90 XP, 1 review item, stats "10 of 32 questions practised · 90% correct", theme bars update), theme tile "werk" → 0 / 4, `file://` loading + localStorage works, `#/exam` reload keeps page, Esc confirms only after ≥1 answer.

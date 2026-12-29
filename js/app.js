@@ -189,7 +189,7 @@
       '<a class="nav-link' + (active === n.id ? " active" : "") + '" href="' + n.href + '"' + (active === n.id ? ' aria-current="page"' : "") + ">" + icons[n.icon] + "<span>" + t(n.key) + "</span></a>"
     ).join("");
     return '<header class="topbar"><div class="topbar-inner">' +
-      '<a class="brand" href="#/" aria-label="' + t("appName") + '"><span class="brand-mark" aria-hidden="true">D</span>' +
+      '<a class="brand" href="#/" aria-label="' + t("appName") + '"><span class="brand-mark" aria-hidden="true"><svg viewBox="104 104 304 344" width="22" height="25"><path d="M140 420V236a116 116 0 0 1 232 0v184z" fill="#fff"/><path d="M172 420V240a84 84 0 0 1 168 0v180z" fill="#fcd34d"/><path d="M172 232L252 256V444L172 420z" fill="#fff"/><rect x="112" y="416" width="288" height="16" rx="8" fill="#fff"/></svg></span>' +
       '<span class="brand-text"><span class="brand-name">' + t("appName") + '</span><span class="brand-tag">' + t("tagline") + "</span></span></a>" +
       '<nav class="topnav" aria-label="' + t("nav_home") + '">' + links + "</nav>" +
       '<div class="topbar-actions">' +
@@ -789,6 +789,7 @@
       '<div class="setting-row"><div class="setting-copy"><b>' + t("setting_autoplay") + '</b></div><div class="setting-control"><span class="muted small">' + (s.autoPlay ? t("on") : t("off")) + '</span><button type="button" class="switch' + (s.autoPlay ? " on" : "") + '" role="switch" aria-checked="' + !!s.autoPlay + '" data-toggle-setting="autoPlay" aria-label="' + t("setting_autoplay") + '"><span></span></button></div></div>' +
       '<div class="setting-row"><div class="setting-copy"><b>' + t("setting_sound") + '</b></div><div class="setting-control"><span class="muted small">' + (s.sound !== false ? t("on") : t("off")) + '</span><button type="button" class="switch' + (s.sound !== false ? " on" : "") + '" role="switch" aria-checked="' + (s.sound !== false) + '" data-toggle-setting="sound" aria-label="' + t("setting_sound") + '"><span></span></button></div></div>' +
       '<div class="setting-row"><div class="setting-copy"><b>' + t("setting_voice") + '</b><span class="muted small" id="voice-status">' + esc(voiceStatusHtml()) + '</span></div><button type="button" class="btn ghost sm" data-action="test-voice">' + icons.speaker + " " + t("play_audio") + "</button></div>" +
+      installRowHtml() +
       "</section>";
 
     const danger = '<section class="card danger-card"><div><h2>' + icons.trash + " " + t("reset_title") + '</h2><p class="muted">' + t("reset_desc") + '</p></div><button type="button" class="btn danger" data-action="reset">' + icons.trash + " " + t("reset_button") + "</button></section>";
@@ -798,6 +799,15 @@
       overall + byLevel + recent + settings + danger + "</div>";
 
     return { html, bind: bindProgress };
+  }
+
+  function installRowHtml() {
+    const state = App.pwa ? App.pwa.installState() : "manual";
+    const hint = { installed: "install_done", prompt: "install_desc", ios: "install_ios", manual: "install_manual" }[state];
+    return '<div class="setting-row install-row" data-install-state="' + state + '"><div class="setting-copy"><b>' + t("setting_install") + '</b><span class="muted small">' + t(hint) + "</span></div>" +
+      (state === "prompt" ? '<button type="button" class="btn primary sm" data-action="install">' + icons.arrowRight + " " + t("install_btn") + "</button>" : "") +
+      (state === "installed" ? '<span class="chip soft">' + icons.check + " " + t("install_badge") + "</span>" : "") +
+      "</div>";
   }
 
   function bindProgress(root) {
@@ -825,6 +835,11 @@
     });
     const voiceBtn = $("[data-action='test-voice']", root);
     if (voiceBtn) voiceBtn.addEventListener("click", () => App.speech.dutch("Hallo! Welkom bij Darwaza Dutch."));
+    const installBtn = $("[data-action='install']", root);
+    if (installBtn) installBtn.addEventListener("click", () => {
+      App.fx.click();
+      App.pwa.promptInstall().then(() => render({ keepScroll: true }));
+    });
     const resetBtn = $("[data-action='reset']", root);
     if (resetBtn) resetBtn.addEventListener("click", () => {
       if (!window.confirm(t("reset_confirm"))) return;
@@ -1008,6 +1023,9 @@
       appEl.addEventListener("click", onAppClick);
     }
     window.addEventListener("hashchange", () => render());
+    window.addEventListener("dd:pwa", () => {
+      if (ui.route && ui.route.name === "progress") render({ keepScroll: true });
+    });
     render();
   }
 

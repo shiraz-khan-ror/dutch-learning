@@ -149,6 +149,9 @@ Run `node test/exam.test.js` afterwards to check the bank.
 ```
 dutch-learning/
 ├── index.html          # entry point (loads fonts, CSS and classic scripts)
+├── manifest.webmanifest  # PWA manifest (name, icons, standalone display)
+├── sw.js               # service worker: offline support
+├── icons/              # app icons (door logo, SVG + PNG sizes)
 ├── css/styles.css      # full UI, sessions, RTL/Urdu and responsive styles
 ├── js/
 │   ├── data-a0.js … data-b1.js   # vocabulary (668 words)
@@ -163,14 +166,25 @@ dutch-learning/
 │   ├── word-hacks.js   # Word hacks page + pattern quiz
 │   ├── guide-data.js   # pronunciation + sentence-building content (window.GUIDE)
 │   ├── guide.js        # Guide page, minimal-pairs quiz, sentence builder
+│   ├── pwa.js          # service worker registration + install button
 │   └── app.js          # app shell, routing, pages, settings, session overlay
 └── test/
     ├── validate-data.js  # offline vocabulary validator
     ├── logic.test.js     # offline store/question logic tests
     ├── exam.test.js      # offline exam page, KNM bank, store + quiz engine tests
     ├── hacks.test.js     # Word hacks data, quiz builder, page and quiz flow
-    └── guide.test.js     # Guide data, page, minimal-pairs quiz and sentence builder
+    ├── guide.test.js     # Guide data, page, minimal-pairs quiz and sentence builder
+    └── pwa.test.js       # manifest, icons, service worker file list, install logic
 ```
+
+## Install it as an app
+
+Darwaza Dutch is an installable web app (PWA). Open the live site, then:
+
+- **Android / Chrome / Edge:** Progress → Settings → **Install the app**, or the browser menu → *Install app*.
+- **iPhone / iPad (Safari):** tap **Share** → **Add to Home Screen**.
+
+The installed app opens full-screen and works **offline** (the service worker `sw.js` keeps a copy of every file). Offline mode needs the site to be served over http(s); opening `index.html` from disk still works, just without offline caching.
 
 ## Tests
 
@@ -182,6 +196,7 @@ node test/logic.test.js
 node test/exam.test.js
 node test/hacks.test.js
 node test/guide.test.js
+node test/pwa.test.js
 ```
 
 - `validate-data.js` checks every level, unit and word for required fields, valid articles, unique Dutch headwords, and example sentences containing the headword.
