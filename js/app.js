@@ -1,4 +1,4 @@
-// Taalmaatje app shell, pages, routing and settings.
+// Darwaza Dutch app shell, pages, routing and settings.
 (function () {
   const App = (window.App = window.App || {});
   const esc = App.esc;
@@ -168,7 +168,7 @@
     root.lang = lang;
     root.dir = lang === "ur" ? "rtl" : "ltr";
     document.body.classList.toggle("ui-ur", lang === "ur");
-    document.title = lang === "ur" ? "Taalmaatje — ڈچ سیکھیں" : "Taalmaatje — Learn Dutch";
+    document.title = lang === "ur" ? "Darwaza Dutch — ڈچ سیکھیں" : "Darwaza Dutch — Learn Dutch";
   }
 
   // ---------- shell ----------
@@ -189,7 +189,7 @@
       '<a class="nav-link' + (active === n.id ? " active" : "") + '" href="' + n.href + '"' + (active === n.id ? ' aria-current="page"' : "") + ">" + icons[n.icon] + "<span>" + t(n.key) + "</span></a>"
     ).join("");
     return '<header class="topbar"><div class="topbar-inner">' +
-      '<a class="brand" href="#/" aria-label="' + t("appName") + '"><span class="brand-mark" aria-hidden="true">T</span>' +
+      '<a class="brand" href="#/" aria-label="' + t("appName") + '"><span class="brand-mark" aria-hidden="true">D</span>' +
       '<span class="brand-text"><span class="brand-name">' + t("appName") + '</span><span class="brand-tag">' + t("tagline") + "</span></span></a>" +
       '<nav class="topnav" aria-label="' + t("nav_home") + '">' + links + "</nav>" +
       '<div class="topbar-actions">' +
@@ -824,7 +824,7 @@
       });
     });
     const voiceBtn = $("[data-action='test-voice']", root);
-    if (voiceBtn) voiceBtn.addEventListener("click", () => App.speech.dutch("Hallo! Welkom bij Taalmaatje."));
+    if (voiceBtn) voiceBtn.addEventListener("click", () => App.speech.dutch("Hallo! Welkom bij Darwaza Dutch."));
     const resetBtn = $("[data-action='reset']", root);
     if (resetBtn) resetBtn.addEventListener("click", () => {
       if (!window.confirm(t("reset_confirm"))) return;

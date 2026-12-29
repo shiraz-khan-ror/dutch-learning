@@ -1,10 +1,10 @@
-# AGENTS.md — Taalmaatje (Dutch-learning app)
+# AGENTS.md — Darwaza Dutch (Dutch-learning app)
 
 Project memory for AI assistants working on this app. Read this first, then `README.md` for the user-facing guide.
 
 ## What this is
 
-**Taalmaatje** is a standalone Dutch-learning web app for learning Dutch from **English and Urdu**, CEFR **A0–B1**, with an exam-prep section for Dutch citizenship (*inburgeringsexamen* A2 / KNM). It is fully built and verified (as of 2026-12-22); there is no pending work unless the user asks for changes or additions.
+**Darwaza Dutch** (renamed from *Taalmaatje* on 2026-12-29 because that name is widely used; *darwaza* = دروازہ, door) is a standalone Dutch-learning web app for learning Dutch from **English and Urdu**, CEFR **A0–B1**, with an exam-prep section for Dutch citizenship (*inburgeringsexamen* A2 / KNM). It is fully built and verified (as of 2026-12-22); there is no pending work unless the user asks for changes or additions.
 
 - Location: `/Users/shiraz/projects/dutch-learning`
 - Git repo published on GitHub: `shiraz-khan-ror/dutch-learning` (`main`), GitHub Pages auto-deploys on push to https://shiraz-khan-ror.github.io/dutch-learning/.
@@ -62,7 +62,7 @@ Project memory for AI assistants working on this app. Read this first, then `REA
 
 ## Progress / SRS (`js/store.js`)
 
-- Persisted in `localStorage` under `taalmaatje.v1`; `store.resetProgress()` preserves `uiLang` and `settings`; reset from UI shows a toast.
+- Persisted in `localStorage` under `taalmaatje.v1` (old name kept on purpose so existing progress survives the rename — do not change it); `store.resetProgress()` preserves `uiLang` and `settings`; reset from UI shows a toast.
 - KNM progress lives in top-level `state.knm` (`{ [questionId]: { seen, correct, last } }`), loaded defensively in `load()` and cleared by reset. `store.knmProgress()` returns the map; `store.recordKnm(id, ok)` increments `seen`/`correct`, updates `last`, saves and returns the record. `App.exam.stats()` = `{ seen, total, attempts, correct, pct }` (unique questions practised / total 32 / accuracy over attempts); `App.exam.themeStats(id)` = `{ done, total }` per theme.
 - SRS boxes `0–6`, intervals in minutes `[5, 1d, 3d, 7d, 14d, 30d, 60d]`; mastered = box ≥ 4. `gradeWord(id, grade, now?)`: `good` +1 box, `easy` +2 capped at 6, `hard` stays, `again` (wrong) resets to box 0. In quizzes/typing a wrong answer grades `again`.
 - XP: MCQ correct +10, typing correct +12, match pair +3 first try / +1 after a mistake, flashcards again 0 / hard 3 / good 5 / easy 6. Daily goal 50 XP, streak, recent sessions log.

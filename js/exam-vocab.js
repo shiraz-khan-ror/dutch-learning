@@ -1,4 +1,4 @@
-// Exam-topic vocabulary sets: maps existing Taalmaatje words (by their Dutch
+// Exam-topic vocabulary sets: maps existing Darwaza Dutch words (by their Dutch
 // headword) to seven topics that come up in the inburgeringsexamen and KNM.
 // App.exam resolves each headword to a catalog word id.
 (function () {

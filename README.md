@@ -1,8 +1,8 @@
-# Taalmaatje
+# Darwaza Dutch
 
 Learn Dutch from **English** and **Urdu**, step by step — CEFR **A0 to B1**.
 
-Taalmaatje is a standalone, zero-build web app: plain HTML, CSS and JavaScript with no install step and no backend. Progress is saved in your browser's `localStorage`.
+Darwaza Dutch is a standalone, zero-build web app: plain HTML, CSS and JavaScript with no install step and no backend. Progress is saved in your browser's `localStorage`.
 
 ## Run it
 
@@ -70,7 +70,7 @@ The **Exam** page (`#/exam`) helps you prepare for Dutch citizenship through nat
 - A **KNM quiz**: 32 questions covering the 8 KNM themes (work & income, manners/values & norms, housing, health, history & geography, authorities & services, government & rule of law, education & upbringing). Each session gives 10 random questions (or all 4 questions of a chosen theme). Questions are in simple Dutch with an English or Urdu translation, and the answer feedback explains the rule in Dutch, English and Urdu.
 - KNM progress is tracked per question (seen / correct) and shown on the exam page, with a per-theme breakdown. KNM sessions earn 10 XP per correct answer and appear in Progress → Recent sessions.
 
-Taalmaatje is an unofficial study aid and is not connected to DUO or the IND. Rules, costs and exam formats can change — always check [inburgeren.nl](https://www.inburgeren.nl) and [ind.nl](https://www.ind.nl).
+Darwaza Dutch is an unofficial study aid and is not connected to DUO or the IND. Rules, costs and exam formats can change — always check [inburgeren.nl](https://www.inburgeren.nl) and [ind.nl](https://www.ind.nl).
 
 Dutch words and example sentences use the browser's built-in **Web Speech API** (`nl-NL`). No audio files or network calls are needed.
 
@@ -82,7 +82,7 @@ Dutch words and example sentences use the browser's built-in **Web Speech API** 
 
 - Each word moves through SRS boxes `0–6` with review intervals of 5 minutes, 1 day, 3 days, 7 days, 14 days, 30 days and 60 days. A word counts as **mastered** from box 4 (14 days).
 - Answering correctly moves a word up a box; a wrong answer puts it back in box 0 for a quick review.
-- Progress, XP (daily goal 50 XP), streaks, recent sessions, KNM exam progress and settings are stored in `localStorage` under the key `taalmaatje.v1`.
+- Progress, XP (daily goal 50 XP), streaks, recent sessions, KNM exam progress and settings are stored in `localStorage` under the key `taalmaatje.v1` (kept from the app's original name, Taalmaatje, so saved progress is not lost).
 - Reset progress any time from Progress → Settings. The reset keeps your UI language and preferences.
 
 ### Interface language
