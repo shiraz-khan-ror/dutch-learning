@@ -25,12 +25,12 @@ function makeEnv(saved) {
   };
   sandbox.window.window = sandbox.window;
   vm.createContext(sandbox);
-  for (const file of ["data-a0.js", "data-a1.js", "data-a2.js", "data-b1.js", "i18n.js", "store.js", "study-plan.js", "exam-day.js", "phrases.js"]) {
+  for (const file of ["data-a0.js", "data-a1.js", "data-a2.js", "data-b1.js", "i18n.js", "store.js", "study-plan.js", "exam-day.js", "phrases.js", "writing-kit.js"]) {
     vm.runInContext(fs.readFileSync(path.join(dir, file), "utf8"), sandbox, { filename: file });
   }
   const App = sandbox.window.App;
   App.icons = { check: "", calendar: "", exam: "" };
-  return { App, store: App.store, plan: App.studyPlan, day: App.examDay, phrases: App.phrases, storage };
+  return { App, store: App.store, plan: App.studyPlan, day: App.examDay, phrases: App.phrases, kit: App.writingKit, storage };
 }
 
 const same = (a, b, msg) => assert.strictEqual(JSON.stringify(a), JSON.stringify(b), msg);
@@ -270,6 +270,46 @@ test("survival phrases: 3 groups, unique Dutch, EN + UR, audio + slow audio, Dut
   html = phrases.sectionHtml();
   assert.ok(html.includes("کام آنے والے جملے") && html.includes("مجھے سمجھ نہیں آیا۔"));
   assert.ok(html.includes('lang="nl" dir="ltr">Ik begrijp het niet.'));
+});
+
+console.log("Writing toolkit");
+test("writing kit form checks: names, dates, addresses, postcodes, phone numbers, email", () => {
+  const { kit } = makeEnv();
+  const ok = (kind, v) => assert.strictEqual(kit.checkField(kind, v), "", kind + " should accept " + v);
+  const bad = (kind, v, key) => assert.strictEqual(kit.checkField(kind, v), key, kind + " should reject " + v);
+  ok("name", "Amina"); ok("name", "De Vries"); ok("name", "Çelik"); ok("name", "O'Neill");
+  bad("name", "amina", "wk_err_name"); bad("name", "Amina3", "wk_err_name"); bad("name", "  ", "wk_err_empty");
+  ok("date", "03-05-1990"); ok("date", "29-02-2000");
+  bad("date", "3-5-1990", "wk_err_date"); bad("date", "31-02-1990", "wk_err_date"); bad("date", "1990-05-03", "wk_err_date"); bad("date", "01-01-2999", "wk_err_date");
+  ok("address", "Lindestraat 12"); ok("address", "Van Goghstraat 5a"); ok("address", "Kerkweg 10-2");
+  bad("address", "12 Lindestraat", "wk_err_address"); bad("address", "Lindestraat", "wk_err_address");
+  ok("postcode", "3511 AB");
+  bad("postcode", "3511ab", "wk_err_postcode_style"); bad("postcode", "3511AB", "wk_err_postcode_style");
+  bad("postcode", "0511 AB", "wk_err_postcode"); bad("postcode", "351 AB", "wk_err_postcode");
+  ok("phone", "06 12345678"); ok("phone", "0612345678"); ok("phone", "+31 6 12345678"); ok("phone", "030-1234567");
+  bad("phone", "12345", "wk_err_phone"); bad("phone", "06 1234", "wk_err_phone");
+  ok("email", "amina.khan@voorbeeld.nl"); bad("email", "amina@", "wk_err_email"); bad("email", "amina khan@x.nl", "wk_err_email");
+});
+
+test("writing kit: form score, starters with audio, EN + UR html", () => {
+  const { kit, store } = makeEnv();
+  const good = { voornaam: "Amina", achternaam: "Khan", geboortedatum: "03-05-1990", adres: "Lindestraat 12", postcode: "3511 AB", woonplaats: "Utrecht", telefoon: "06 12345678", email: "a.khan@voorbeeld.nl" };
+  same(kit.checkForm(good), { ok: 8, total: 8, errors: {} });
+  const res = kit.checkForm(Object.assign({}, good, { postcode: "3511ab", email: "" }));
+  assert.strictEqual(res.ok, 6);
+  same(res.errors, { postcode: "wk_err_postcode_style", email: "wk_err_empty" });
+  const all = kit.STARTERS.reduce((a, g) => a.concat(g.items), []);
+  assert.strictEqual(new Set(all.map((p) => p.nl)).size, all.length, "unique starters");
+  all.forEach((p) => assert.ok(p.en && /[\u0600-\u06ff]/.test(p.ur), p.nl));
+  let html = kit.sectionHtml();
+  assert.ok(html.includes('id="writing"') && html.includes("Writing toolkit (Schrijven)"));
+  assert.strictEqual((html.match(/data-audio="/g) || []).length, all.length);
+  assert.strictEqual((html.match(/data-wk-input="/g) || []).length, kit.FIELDS.length);
+  assert.ok(html.includes("Geachte heer De Boer,") && html.includes("Groetjes,"));
+  assert.ok(html.includes('placeholder="3511 AB"'));
+  store.setUiLang("ur");
+  html = kit.sectionHtml();
+  assert.ok(html.includes("لکھنے کا ٹول کٹ") && html.includes("تاریخِ پیدائش") && html.includes('lang="nl" dir="ltr">Geboortedatum'));
 });
 
 console.log("\n" + passed + " tests passed" + (process.exitCode ? " (with failures)" : ""));

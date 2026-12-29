@@ -49,6 +49,7 @@ Every word includes:
 - **Exam plan** (Home) — enter your exam date for a countdown and a daily task list (words, mistakes, a KNM quiz, the skill of the day and a weekly mock exam in the last three weeks) that ticks itself off as you practise.
 - **Record yourself** (Spreken) — record your spoken answer, play it back and compare it with the model answer. In Chrome, Edge and Safari the app also shows which Dutch words the computer heard. Recordings stay on your device.
 - **Real-life reading** (Lezen) — besides the exam-style texts, six everyday texts: a letter from the Belastingdienst, an energy bill, a bus timetable, a school letter, a flu-jab invitation and a notice about the water being off. Each reading session uses six texts and shows ones you haven't read first.
+- **Writing toolkit** (Exam page) — how to start and end a short message (formal and informal), sentence starters with audio, a Dutch form to practise (date, postcode and phone formats are checked) and tips for the writing exam.
 - **Survival phrases** (Exam page) — 19 sentences for when you don't understand, need help, or want to give your opinion in the Spreken exam, each with normal and slow audio.
 - **Exam-day guide** (Exam page) — what to bring, how the exam day goes, tips for during the exam and what happens after, with a tick-off checklist for the week before.
 - **Mistake notebook** (`#/mistakes`) — every word and KNM question you got wrong, with one-tap practice. Words leave the list after two right answers.
@@ -170,6 +171,7 @@ dutch-learning/
 │   ├── recorder.js     # microphone recording for speaking practice
 │   ├── exam-day.js     # exam-day guide + checklist
 │   ├── phrases.js      # survival phrases with audio
+│   ├── writing-kit.js  # writing toolkit + form practice
 │   ├── exam.js         # exam prep page + KNM quiz engine
 │   ├── word-hacks-data.js  # suffix-swap patterns (window.WORD_HACKS)
 │   ├── word-hacks.js   # Word hacks page + pattern quiz

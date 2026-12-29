@@ -1169,3 +1169,31 @@ html[lang="ur"] .ex-en, html[lang="ur"] .tr-en, html[lang="ur"] .uw-en, html[lan
 .rec-audio { width: 100%; max-width: 420px; height: 40px; }
 .rec-heard { font-size: 14px; }
 .rec-error { color: #b91c1c; margin: 0; }
+
+/* writing toolkit (Schrijven) */
+.wk-card { display: flex; flex-direction: column; gap: 22px; }
+.wk-block h3 { font-size: 1.05rem; margin: 0 0 4px; }
+.wk-block > p { margin: 0 0 10px; }
+.wk-step { border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; margin-bottom: 8px; background: #fbf8f2; }
+.wk-step-head { font-weight: 700; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+.wk-step-no { width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: #fff; display: inline-grid; place-items: center; font-size: 12px; flex: none; }
+.wk-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.wk-col { display: flex; flex-direction: column; gap: 3px; min-width: 0; font-size: 14px; }
+.wk-col .chip { align-self: flex-start; margin-bottom: 2px; }
+.wk-starters { border: 1px solid var(--line); border-radius: 14px; padding: 8px 12px; margin-bottom: 8px; }
+.wk-starters summary { cursor: pointer; font-weight: 700; padding: 2px 0; }
+.wk-starters[open] summary { margin-bottom: 8px; }
+.wk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; }
+.wk-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.wk-field label { font-weight: 700; font-size: 14px; }
+.wk-input { font: inherit; font-family: var(--font); font-size: 15px; padding: 9px 11px; border: 1.5px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); min-width: 0; outline: none; }
+.wk-input:focus { border-color: #fdba74; box-shadow: 0 0 0 3px #fff1e6; }
+.wk-field.ok .wk-input { border-color: var(--ok); }
+.wk-field.bad .wk-input { border-color: #ef4444; }
+.wk-field.ok .wk-msg { color: var(--ok); }
+.wk-field.bad .wk-msg { color: #b91c1c; }
+.wk-msg:empty { display: none; }
+.wk-form-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.wk-result { font-weight: 600; }
+@media (max-width: 560px) { .wk-cols, .wk-grid { grid-template-columns: 1fr; } }
+.wk-col > div, .wk-field label .nl { line-height: 1.5; }
