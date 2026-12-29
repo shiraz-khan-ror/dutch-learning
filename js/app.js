@@ -99,7 +99,7 @@
   function modeLabel(mode) {
     return t("session_" + mode);
   }
-  const MODE_ICONS = { flashcards: "cards", quiz: "help", listening: "headphones", typing: "keyboard", match: "shuffle", smart: "sparkles", knm: "exam", lezen: "book", luisteren: "headphones", spreken: "mic", schrijven: "keyboard", hacks: "sparkles", pairs: "headphones", builder: "shuffle" };
+  const MODE_ICONS = { flashcards: "cards", quiz: "help", listening: "headphones", typing: "keyboard", match: "shuffle", smart: "sparkles", knm: "exam", lezen: "book", luisteren: "headphones", spreken: "mic", schrijven: "keyboard", hacks: "sparkles", pairs: "headphones", builder: "shuffle", grammar: "book" };
   const MODES = ["flashcards", "quiz", "listening", "typing", "match", "smart"];
 
   // ---------- app state ----------

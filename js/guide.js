@@ -159,11 +159,11 @@
   }
 
   function renderPage() {
-    const jumps = [["g-sounds", "guide_jump_sounds"], ["g-pairs-card", "guide_jump_pairs"], ["g-sentences", "guide_jump_sentences"], ["g-build-card", "guide_jump_builder"]];
+    const jumps = [["g-sounds", "guide_jump_sounds"], ["g-pairs-card", "guide_jump_pairs"], ["g-sentences", "guide_jump_sentences"], ["g-build-card", "guide_jump_builder"], ["g-grammar", "guide_jump_grammar"]];
     const html = '<div class="page guide-page">' +
       '<div class="page-head"><h1>' + t("guide_title") + '</h1><p class="muted">' + t("guide_sub") + "</p>" +
       '<div class="hacks-facts g-jumps">' + jumps.map((j) => '<a class="chip ghost" href="#/guide" data-guide-jump="' + j[0] + '">' + t(j[1]) + "</a>").join("") + "</div></div>" +
-      soundsSection() + sentencesSection() +
+      soundsSection() + sentencesSection() + (App.grammar ? App.grammar.sectionHtml() : "") +
       "</div>";
 
     function bind(root) {
@@ -181,6 +181,7 @@
       if (pm) { P = null; pairsMount = pm; bindPairs(); }
       const bm = root.querySelector("#g-build");
       if (bm) { B = null; buildMount = bm; bindBuild(); }
+      if (App.grammar) App.grammar.bind(root);
     }
 
     return { html, bind };

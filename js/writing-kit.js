@@ -118,7 +118,7 @@
   }
 
   function tipsHtml() {
-    return '<div class="wk-block"><h3>💡 ' + t("wk_tips_title") + '</h3><ol class="exam-tip-list">' + TIPS.map((n) => "<li>" + t("wk_tip_" + n) + "</li>").join("") + "</ol></div>";
+    return '<div class="wk-block"><h3>💡 ' + t("wk_tips_title") + '</h3><ol class="exam-tip-list">' + TIPS.map((n) => "<li>" + (App.isUr && App.isUr() ? App.isoLatin(t("wk_tip_" + n)) : t("wk_tip_" + n)) + "</li>").join("") + "</ol></div>";
   }
 
   function sectionHtml() {

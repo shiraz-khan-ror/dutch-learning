@@ -1197,3 +1197,19 @@ html[lang="ur"] .ex-en, html[lang="ur"] .tr-en, html[lang="ur"] .uw-en, html[lan
 .wk-result { font-weight: 600; }
 @media (max-width: 560px) { .wk-cols, .wk-grid { grid-template-columns: 1fr; } }
 .wk-col > div, .wk-field label .nl { line-height: 1.5; }
+
+/* grammar mini-lessons (guide section 3) */
+.gr-lessons { display: grid; gap: 14px; }
+.gr-lesson h3 { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; font-size: 1.1rem; margin: 0 0 6px; }
+.gr-no { width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: #fff; display: inline-grid; place-items: center; font-size: 13px; flex: none; align-self: center; }
+.gr-sub { font-size: .9rem; font-weight: 600; }
+.gr-intro { margin: 0 0 10px; line-height: 1.6; }
+.gr-table-wrap { overflow-x: auto; margin-bottom: 10px; }
+.gr-table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+.gr-table td { border: 1px solid var(--line); padding: 7px 10px; vertical-align: middle; }
+.gr-table td:first-child { font-weight: 700; background: #fbf8f2; white-space: nowrap; }
+.gr-rules { margin: 0 0 10px; padding-inline-start: 20px; display: flex; flex-direction: column; gap: 6px; line-height: 1.55; }
+.gr-examples { display: grid; gap: 6px; }
+.gr-q { font-size: 1.15rem; font-weight: 700; }
+.gr-explain { margin: 6px 0 10px; }
+@media (min-width: 900px) { .gr-lessons { grid-template-columns: 1fr 1fr; } }

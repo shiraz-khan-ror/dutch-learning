@@ -260,6 +260,20 @@
       guide_jump_pairs: "Listening quiz",
       guide_jump_sentences: "Sentences",
       guide_jump_builder: "Sentence builder",
+      guide_jump_grammar: "Grammar",
+      gram_title: "Grammar in small steps",
+      gram_intro: "The grammar you need for A2: verbs now and in the past, separable verbs and plurals. Read a lesson, listen to the examples, then do the drill.",
+      gram_gender_title: "de or het?",
+      gram_gender_text: "About two in three nouns take de. Always het: words ending in -je (het meisje) and verbs used as nouns (het eten). All plurals take de. Learn each noun together with its article.",
+      gram_gender_link: "More de/het rules and a quiz",
+      gram_drill_title: "Grammar drill",
+      gram_drill_sub: "{n} mixed questions from all lessons, each with a short explanation.",
+      gram_drill_start: "Start the drill",
+      gram_drill_n: "Question {n} of {total}",
+      gram_drill_finish: "See result",
+      gram_drill_done_title: "Drill complete!",
+      gram_drill_done: "{correct} of {total} right · +{xp} XP",
+      session_grammar: "Grammar drill",
       guide_sounds_title: "Pronunciation (Uitspraak)",
       guide_sounds_intro: "Good news: Dutch is phonetic. Once you know how the vowel pairs and a few consonants sound, you can read almost any word out loud correctly. Tap the speaker to hear each word.",
       guide_vowels_title: "Vowel pairs: the biggest hurdle",
@@ -684,6 +698,20 @@
       guide_jump_pairs: "سننے کا کوئز",
       guide_jump_sentences: "جملے",
       guide_jump_builder: "جملہ بنائیں",
+      guide_jump_grammar: "گرامر",
+      gram_title: "چھوٹے قدموں میں گرامر",
+      gram_intro: "A2 کے لیے ضروری گرامر: حال اور ماضی کے افعال، الگ ہونے والے افعال اور جمع۔ سبق پڑھیں، مثالیں سنیں، پھر مشق کریں۔",
+      gram_gender_title: "de یا het؟",
+      gram_gender_text: "تقریباً تین میں سے دو اسموں کے ساتھ de آتا ہے۔ ہمیشہ het: ‎-je‎ پر ختم ہونے والے الفاظ (het meisje) اور اسم کے طور پر استعمال ہونے والے افعال (het eten)۔ ہر جمع کے ساتھ de۔ ہر اسم اس کے article کے ساتھ یاد کریں۔",
+      gram_gender_link: "de/het کے مزید اصول اور کوئز",
+      gram_drill_title: "گرامر کی مشق",
+      gram_drill_sub: "تمام اسباق سے {n} ملے جلے سوالات، ہر ایک مختصر وضاحت کے ساتھ۔",
+      gram_drill_start: "مشق شروع کریں",
+      gram_drill_n: "سوال {n} از {total}",
+      gram_drill_finish: "نتیجہ دیکھیں",
+      gram_drill_done_title: "مشق مکمل!",
+      gram_drill_done: "{total} میں سے {correct} درست · +{xp} XP",
+      session_grammar: "گرامر کی مشق",
       guide_sounds_title: "تلفظ (Uitspraak)",
       guide_sounds_intro: "اچھی خبر: ڈچ جیسے لکھی جاتی ہے ویسے ہی پڑھی جاتی ہے۔ حروفِ علت کے جوڑوں اور چند حروف کی آوازیں سیکھ لیں تو آپ تقریباً ہر لفظ درست پڑھ سکتے ہیں۔ ہر لفظ سننے کے لیے اسپیکر دبائیں۔",
       guide_vowels_title: "حروفِ علت کے جوڑے: سب سے بڑی مشکل",
@@ -874,6 +902,15 @@
 
   App.isUr = function () {
     return (App.store && App.store.uiLang ? App.store.uiLang() : "en") === "ur";
+  };
+
+  // Wrap runs of Latin text (Dutch words, spaces, ' ? ! . / + = - and digits between them) in LRI…PDI
+  // so Dutch phrases inside Urdu sentences keep their order. Call before escaping.
+  App.isoLatin = function (s) {
+    return String(s == null ? "" : s).replace(/[A-Za-zÀ-ÿ'][A-Za-zÀ-ÿ0-9' ?!./+=\-]*[A-Za-zÀ-ÿ0-9?!'.]|[A-Za-zÀ-ÿ]/g, (m) => {
+      const run = m.replace(/[ .]+$/, "");
+      return "\u2066" + run + "\u2069" + m.slice(run.length);
+    });
   };
 
   // A translation in the current interface language.

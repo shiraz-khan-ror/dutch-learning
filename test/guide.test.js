@@ -23,7 +23,7 @@ function makeEnv(opts) {
   };
   sandbox.window.window = sandbox.window;
   vm.createContext(sandbox);
-  const files = ["data-a0.js", "data-a1.js", "data-a2.js", "data-b1.js", "i18n.js", "store.js", "guide-data.js", "guide.js"];
+  const files = ["data-a0.js", "data-a1.js", "data-a2.js", "data-b1.js", "i18n.js", "store.js", "guide-data.js", "grammar-data.js", "grammar.js", "guide.js"];
   for (const file of files) {
     vm.runInContext(fs.readFileSync(path.join(dir, file), "utf8"), sandbox, { filename: file });
   }
@@ -31,11 +31,11 @@ function makeEnv(opts) {
   const fx = { calls: [] };
   ["click", "correct", "wrong", "win"].forEach((k) => { fx[k] = () => fx.calls.push(k); });
   App.fx = fx;
-  App.icons = { play: "", check: "", x: "", speaker: "", headphones: "" };
+  App.icons = { play: "", check: "", x: "", speaker: "", headphones: "", sparkles: "" };
   const spoken = [];
   const voice = !(opts && opts.noVoice);
   App.speech = { hasDutch: () => voice, dutch: (text, slow) => spoken.push({ text, slow: !!slow }) };
-  return { App, guide: App.guide, store: App.store, fx, spoken };
+  return { App, guide: App.guide, grammar: App.grammar, store: App.store, fx, spoken };
 }
 
 function seeded(seed) {
@@ -242,7 +242,8 @@ test("renderPage (EN): both sections, sound cards, length rule, sentence trains,
   assert.ok(html.includes('data-g-demo="std"') && html.includes("data-g-demo-toggle") && html.includes('data-car="vandaag"'));
   assert.ok(html.includes('id="g-pairs"') && html.includes('data-gp="start"'));
   assert.ok(html.includes('id="g-build"') && html.includes('data-gb="start"'));
-  assert.strictEqual((html.match(/data-guide-jump="/g) || []).length, 4);
+  assert.strictEqual((html.match(/data-guide-jump="/g) || []).length, 5);
+  assert.ok(html.includes('id="g-grammar"') && html.includes('id="g-gram"') && html.includes('data-gd="start"'));
   assert.strictEqual(typeof page.bind, "function");
 });
 
@@ -353,5 +354,81 @@ test("sentence builder: add/remove/clear, check only when full, scoring, alt ord
   guide.builder.start(seeded(3));
   assert.ok(mount.innerHTML.includes("Round 1 of 8"), "practise again restarts");
 });
+
+
+console.log("Grammar");
+test("grammar drill bank: every item valid, one right answer, unique options, explanations EN + UR", () => {
+  const { grammar } = makeEnv();
+  const all = grammar.buildDrill(seeded(1), 999);
+  assert.strictEqual(all.length, 24);
+  const ids = new Set();
+  const lessons = new Set();
+  all.forEach((q) => {
+    assert.ok(!ids.has(q.id), "duplicate " + q.id);
+    ids.add(q.id);
+    lessons.add(q.lesson);
+    assert.strictEqual(q.options.length, 4, q.id);
+    assert.strictEqual(q.options.filter((o) => o.correct).length, 1, q.id);
+    assert.strictEqual(new Set(q.options.map((o) => o.text)).size, 4, "unique options " + q.id);
+    assert.ok(q.explain.en && /[\u0600-\u06ff]/.test(q.explain.ur), "explain " + q.id);
+    assert.ok(q.q.includes("___") || q.q.startsWith("Kies"), "prompt " + q.id);
+  });
+  same(Array.from(lessons).sort(), ["perfect", "plural", "present", "separable"]);
+  same(grammar.buildDrill(seeded(7)).map((q) => q.id), grammar.buildDrill(seeded(7)).map((q) => q.id), "deterministic with a seed");
+  assert.strictEqual(grammar.buildDrill(seeded(7)).length, 10);
+});
+
+test("grammar section html (EN + UR): 4 lessons + de/het card, tables, audio, link to Hacks", () => {
+  const { grammar, store } = makeEnv();
+  let html = grammar.sectionHtml();
+  assert.strictEqual((html.match(/class="card gr-lesson/g) || []).length, 5);
+  ["gr-present", "gr-perfect", "gr-separable", "gr-plural"].forEach((id) => assert.ok(html.includes('id="' + id + '"'), id));
+  assert.ok(html.includes("De tegenwoordige tijd") && html.includes("Present tense"));
+  assert.ok(html.includes("kofschip"));
+  assert.ok(html.includes('data-audio="Ik bel je morgen op."'));
+  assert.ok(html.includes('href="#/hacks"'));
+  assert.ok(html.includes("Grammar drill"));
+  store.setUiLang("ur");
+  html = grammar.sectionHtml();
+  assert.ok(html.includes("چھوٹے قدموں میں گرامر") && html.includes("زمانۂ حال"));
+  assert.ok(html.includes('lang="nl" dir="ltr">Scheidbare werkwoorden'));
+  assert.ok(html.includes("میں کام کرتا/کرتی ہوں"), "table gloss in Urdu");
+});
+
+test("grammar drill: start, answer right and wrong, explanation, XP, finish logs a session", () => {
+  const { grammar, store, fx } = makeEnv();
+  const m = fakeMount();
+  grammar.drill.mount(m);
+  assert.ok(m.innerHTML.includes('data-gd="start"'));
+  const D = grammar.drill.start(seeded(5));
+  assert.strictEqual(D.items.length, 10);
+  assert.ok(m.innerHTML.includes("Question 1 of 10"));
+  const q0 = D.items[0];
+  grammar.drill.answer(q0.options.findIndex((o) => o.correct));
+  assert.strictEqual(D.correct, 1);
+  assert.strictEqual(store.totalXp(), 5);
+  assert.ok(m.innerHTML.includes("feedback ok") && m.innerHTML.includes(App_esc(q0.explain.en)));
+  grammar.drill.answer(0);
+  assert.strictEqual(D.correct, 1, "can't answer twice");
+  grammar.drill.next();
+  const q1 = D.items[1];
+  grammar.drill.answer(q1.options.findIndex((o) => !o.correct));
+  assert.ok(m.innerHTML.includes("feedback bad") && m.innerHTML.includes(App_esc(q1.options.find((o) => o.correct).text)));
+  grammar.drill.next();
+  for (let i = 2; i < 10; i++) {
+    grammar.drill.answer(D.items[i].options.findIndex((o) => o.correct));
+    grammar.drill.next();
+  }
+  assert.strictEqual(D.done, true);
+  assert.strictEqual(D.correct, 9);
+  assert.ok(m.innerHTML.includes("9 of 10 right · +45 XP"));
+  const last = store.sessions()[0];
+  same({ mode: last.mode, correct: last.correct, total: last.total, xp: last.xp }, { mode: "grammar", correct: 9, total: 10, xp: 45 });
+  void fx;
+});
+
+function App_esc(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
 
 console.log("\n" + passed + " tests passed" + (process.exitCode ? " (with failures)" : ""));

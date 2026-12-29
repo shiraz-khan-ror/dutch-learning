@@ -46,6 +46,7 @@ Every word includes:
 - **Exam** — preparation for the Dutch citizenship / integration exam (*inburgeringsexamen* A2): what each exam part involves, links to A2 practice, and a free KNM quiz.
 - **Word hacks** (`#/hacks`) — "instant vocabulary": 12 English→Dutch suffix swaps (*woordvorming*), e.g. -tion → -tie (information → informatie), -ity → -iteit, -ic/-ical → -isch, -ism → -isme, -ous → -eus, -ly → -lijk, with 71 examples (audio + Urdu), watch-out notes for false friends and exceptions, the de/het gender hack (-tie, -teit, -heid, -ing → de; -isme, -je → het) and a 10-question pattern quiz (+5 XP per correct answer). Has its own **Hacks** tab in the menu and is also linked from Home and the Words page.
 - **Guide** (`#/guide`) — *Uitspraak* and *zinsbouw*. Pronunciation: the six vowel pairs (ui, eu, ij/ei, oe, ou/au, ie), the short/long spelling rule (man/maan, bom/bomen), tricky consonants (g/ch, sch, v, w, j), all with audio and Urdu sound comparisons, plus a minimal-pairs listening quiz (man or maan?). Sentences: the "sentence train" with the four rules from A0 to B1 (verb second, Time–Manner–Place, the two-verb sandwich, sub-clauses with omdat/dat/als), an animated inversion demo and a tap-to-build sentence builder.
+- **Grammar in small steps** (Guide page, section 3) — short lessons on the present tense, the perfectum (hebben/zijn, 't kofschip), separable verbs and plurals, with tables, audio examples and a 10-question drill.
 - **Exam plan** (Home) — enter your exam date for a countdown and a daily task list (words, mistakes, a KNM quiz, the skill of the day and a weekly mock exam in the last three weeks) that ticks itself off as you practise.
 - **Record yourself** (Spreken) — record your spoken answer, play it back and compare it with the model answer. In Chrome, Edge and Safari the app also shows which Dutch words the computer heard. Recordings stay on your device.
 - **Real-life reading** (Lezen) — besides the exam-style texts, six everyday texts: a letter from the Belastingdienst, an energy bill, a bus timetable, a school letter, a flu-jab invitation and a notice about the water being off. Each reading session uses six texts and shows ones you haven't read first.
@@ -176,6 +177,8 @@ dutch-learning/
 │   ├── word-hacks-data.js  # suffix-swap patterns (window.WORD_HACKS)
 │   ├── word-hacks.js   # Word hacks page + pattern quiz
 │   ├── guide-data.js   # pronunciation + sentence-building content (window.GUIDE)
+│   ├── grammar-data.js # grammar lessons + drill bank
+│   ├── grammar.js      # grammar section + drill
 │   ├── guide.js        # Guide page, minimal-pairs quiz, sentence builder
 │   ├── study-plan.js   # exam countdown + daily plan
 │   ├── pwa.js          # service worker registration + install button
