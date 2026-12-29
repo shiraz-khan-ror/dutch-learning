@@ -1227,6 +1227,63 @@ test("Lezen picks 6 texts per session: unread first, then a shuffled mix; real-l
   assert.ok(root.innerHTML.includes("Een brief van de Belastingdienst"));
 });
 
+test("Spreken recorder: record, stop, play back with transcript, re-record, mic denied, unsupported, cleanup", () => {
+  const { examSkills, __win } = makeEnv();
+  const App = __win.App;
+  const now = (v) => ({ then(ok) { ok(v); } });
+  const fail = () => ({ then(ok, bad) { bad(new Error("denied")); } });
+  let n = 0;
+  const revoked = [];
+  let cancels = 0;
+  let deny = false;
+  App.recorder = {
+    supported: () => true,
+    canTranscribe: () => true,
+    start: () => (deny ? fail() : now()),
+    stop: () => now({ url: "blob:" + (++n), transcript: n === 1 ? "ik woon in Utrecht" : "" }),
+    cancel: () => { cancels++; },
+    revoke: (u) => revoked.push(u)
+  };
+  const root = makeFakeRoot();
+  let exited = 0;
+  const S = examSkills.start({ skill: "spreken" }, root, { onExit: () => { exited++; } });
+  assert.ok(root.innerHTML.includes('data-action="rec"') && root.innerHTML.includes("Record your answer"));
+  root.clicks.rec();
+  assert.strictEqual(S.recording, S.items[0].id);
+  assert.ok(root.innerHTML.includes("rec-box live") && root.innerHTML.includes("Stop"));
+  root.clicks.rec();
+  assert.strictEqual(S.recording, null);
+  assert.ok(root.innerHTML.includes('<audio class="rec-audio" controls preload="metadata" src="blob:1">'));
+  assert.ok(root.innerHTML.includes("The computer heard:") && root.innerHTML.includes("ik woon in Utrecht"));
+  assert.ok(root.innerHTML.includes("Record again"));
+  root.clicks.rec();
+  root.clicks.rec();
+  assert.deepStrictEqual(revoked, ["blob:1"], "old recording released");
+  assert.ok(root.innerHTML.includes('src="blob:2"') && root.innerHTML.includes("didn't catch any words"));
+  root.clicks.reveal();
+  assert.ok(root.innerHTML.includes('src="blob:2"'), "recording stays next to the model answer");
+  root.clicks["rate-good"]();
+  assert.strictEqual(S.index, 1);
+  assert.ok(!root.innerHTML.includes("<audio"), "next prompt starts without a recording");
+  deny = true;
+  root.clicks.rec();
+  assert.ok(root.innerHTML.includes("microphone is blocked"));
+  deny = false;
+  root.clicks.rec();
+  assert.strictEqual(S.recording, S.items[1].id);
+  root.clicks.exit();
+  assert.ok(cancels >= 1, "live recording cancelled on exit");
+  assert.ok(revoked.includes("blob:2"), "recordings released on exit");
+
+  App.recorder.supported = () => false;
+  const root2 = makeFakeRoot();
+  examSkills.start({ skill: "spreken" }, root2, {});
+  assert.ok(root2.innerHTML.includes("Recording isn't available in this browser") && !root2.innerHTML.includes('data-action="rec"'));
+  const root3 = makeFakeRoot();
+  examSkills.start({ skill: "schrijven" }, root3, {});
+  assert.ok(!root3.innerHTML.includes("rec-"), "no recorder for writing");
+});
+
 test("readiness formulas: accuracy × coverage for MCQ parts, unique items for self-rated parts", () => {
   const { exam, store } = makeEnv();
   // Lezen: 12/24 accuracy with every question covered -> 0.5.

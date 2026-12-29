@@ -107,6 +107,7 @@
     const cfg = config || {};
     const set = cfg.skill === "lezen-real" || cfg.set === "real" ? "real" : "";
     const skill = SKILLS.indexOf(cfg.skill) >= 0 ? cfg.skill : "lezen";
+    dropRecordings();
     root = mount;
     cbs = callbacks || {};
     if (App.speech && App.speech.stop) App.speech.stop();
@@ -126,6 +127,9 @@
       ratings: [],
       drafts: {},
       checks: {},
+      recordings: {},
+      recording: null,
+      recError: false,
       done: false
     };
     bindKeys();
@@ -133,9 +137,19 @@
     return S;
   }
 
+  function dropRecordings() {
+    const R = App.recorder;
+    if (!S || !R) return;
+    if (S.recording) R.cancel();
+    Object.keys(S.recordings || {}).forEach((id) => R.revoke(S.recordings[id].url));
+    S.recordings = {};
+    S.recording = null;
+  }
+
   function cleanup() {
     unbindKeys();
     if (App.speech && App.speech.stop) App.speech.stop();
+    dropRecordings();
     S = null;
     root = null;
     cbs = null;
@@ -372,6 +386,57 @@
     </div>`;
   }
 
+  // Spreken: record yourself, play it back, compare with the model answer.
+  function recorderHtml(item) {
+    const R = App.recorder;
+    if (S.skill !== "spreken" || !R) return "";
+    if (!R.supported()) return `<p class="muted small rec-unsupported">${t("rec_unsupported")}</p>`;
+    const rec = S.recordings[item.id];
+    const live = S.recording === item.id;
+    let html = `<div class="rec-box${live ? " live" : ""}">
+      <div class="rec-row">
+        <button type="button" class="btn ${live ? "rec-stop" : "ghost"} rec-btn" data-action="rec">${live ? '<span class="rec-dot" aria-hidden="true"></span> ' + t("rec_stop") : icon("mic") + " " + t(rec ? "rec_again" : "rec_start")}</button>
+        <span class="muted small rec-hint">${live ? t("rec_live") : t("rec_hint")}</span>
+      </div>`;
+    if (S.recError) html += `<p class="small rec-error">${t("rec_denied")}</p>`;
+    if (rec && !live) {
+      html += `<audio class="rec-audio" controls preload="metadata" src="${esc(rec.url)}"></audio>`;
+      if (rec.transcript) html += `<div class="rec-heard"><span class="muted small">${t("rec_heard")}</span> <span class="nl" lang="nl" dir="ltr">${esc(rec.transcript)}</span></div>`;
+      else if (R.canTranscribe()) html += `<p class="muted small rec-heard-none">${t("rec_heard_none")}</p>`;
+    }
+    return html + "</div>";
+  }
+
+  function toggleRec(item) {
+    const R = App.recorder;
+    if (!R || !S) return;
+    const uid = S.uid;
+    const alive = () => S && S.uid === uid;
+    if (S.recording === item.id) {
+      S.recording = null;
+      R.stop().then((res) => {
+        if (!alive() || !res) { if (res) R.revoke(res.url); return; }
+        const old = S.recordings[item.id];
+        if (old) R.revoke(old.url);
+        S.recordings[item.id] = res;
+        render();
+      });
+      render();
+      return;
+    }
+    S.recError = false;
+    if (App.speech && App.speech.stop) App.speech.stop();
+    R.start().then(() => {
+      if (!alive() || S.items[S.index] !== item) { R.cancel(); return; }
+      S.recording = item.id;
+      render();
+    }, () => {
+      if (!alive()) return;
+      S.recError = true;
+      render();
+    });
+  }
+
   function checklistHtml(item) {
     const isUr = App.isUr();
     const checks = item.checklist || [];
@@ -396,10 +461,14 @@
       finish();
       return;
     }
+    if (S.recording && S.recording !== item.id && App.recorder) {
+      App.recorder.cancel();
+      S.recording = null;
+    }
     const isWrite = S.skill === "schrijven";
     const isUr = App.isUr();
     const chips = `<span class="chip soft">${t("exam_" + S.skill)}</span><span class="chip ghost">${t(isWrite ? "skill_task_n" : "skill_prompt_n", { n: S.index + 1, total: S.items.length })}</span>`;
-    let body = "";
+    let body = recorderHtml(item);
     if (!S.revealed) {
       if (isWrite) {
         const draft = S.drafts[item.id] || "";
@@ -457,6 +526,8 @@
     });
     const revealBtn = root.querySelector("[data-action='reveal']");
     if (revealBtn) revealBtn.addEventListener("click", reveal);
+    const recBtn = root.querySelector("[data-action='rec']");
+    if (recBtn) recBtn.addEventListener("click", () => toggleRec(item));
     const goodBtn = root.querySelector("[data-action='rate-good']");
     if (goodBtn) goodBtn.addEventListener("click", () => rate("good"));
     const againBtn = root.querySelector("[data-action='rate-again']");

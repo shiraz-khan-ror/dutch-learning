@@ -1156,3 +1156,16 @@ html[lang="ur"] .ex-en, html[lang="ur"] .tr-en, html[lang="ur"] .uw-en, html[lan
 .phrase-text { display: flex; flex-direction: column; min-width: 0; }
 .phrase-nl { font-weight: 600; line-height: 1.4; }
 @media (min-width: 900px) { .phrase-list { grid-template-columns: 1fr 1fr; } }
+
+/* speaking recorder (Spreken) */
+.rec-box { display: flex; flex-direction: column; gap: 8px; margin: 12px 0; padding: 12px; border: 1px dashed var(--line); border-radius: 14px; background: #fbf8f2; }
+.rec-box.live { border-color: #ef4444; background: #fef2f2; }
+.rec-row { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.rec-btn { flex: none; }
+.rec-btn.rec-stop { background: #ef4444; border-color: #ef4444; color: #fff; }
+.rec-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #fff; animation: rec-pulse 1s ease-in-out infinite; }
+@keyframes rec-pulse { 50% { opacity: .3; } }
+.rec-hint { flex: 1 1 180px; min-width: 0; }
+.rec-audio { width: 100%; max-width: 420px; height: 40px; }
+.rec-heard { font-size: 14px; }
+.rec-error { color: #b91c1c; margin: 0; }
