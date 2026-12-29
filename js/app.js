@@ -1081,6 +1081,14 @@
     if (route.name === "progress") {
       if (route.params.focus === "settings") scrollToSettings();
     }
+    if (route.name === "exam" && route.params.focus === "examday") {
+      const go = () => {
+        const ed = document.getElementById("examday");
+        if (ed && ed.scrollIntoView) ed.scrollIntoView({ block: "start" });
+      };
+      go();
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => requestAnimationFrame(go));
+    }
   }
 
   function bindShell(root) {

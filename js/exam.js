@@ -276,6 +276,7 @@
       '<span class="exam-fact">' + t("exam_fact_cost") + "</span>" +
       "</div>" +
       '<p class="exam-disclaimer">' + t("exam_disclaimer") + "</p>" +
+      (App.examDay ? '<button type="button" class="btn ghost sm exam-day-jump" data-examday-jump>🗓️ ' + t("examday_link") + " " + icon("arrowRight") + "</button>" : "") +
       linksHtml() +
       "</section>";
 
@@ -396,9 +397,11 @@
       linksHtml() +
       "</div></section>";
 
+    const examDay = App.examDay ? App.examDay.sectionHtml(App.store) : "";
+
     const html = '<div class="page exam-page">' +
       '<div class="page-head"><h1>' + t("exam_title") + '</h1><p class="muted">' + t("exam_sub") + "</p></div>" +
-      hero + readinessSection + parts + vocabSection + knm + tips +
+      hero + readinessSection + parts + vocabSection + knm + examDay + tips +
       "</div>";
 
     function bind(root) {
@@ -427,6 +430,7 @@
           onTopic(id, mode);
         });
       });
+      if (App.examDay) App.examDay.bind(root, App.store);
     }
 
     return { html, bind };

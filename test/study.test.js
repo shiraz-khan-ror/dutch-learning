@@ -25,12 +25,12 @@ function makeEnv(saved) {
   };
   sandbox.window.window = sandbox.window;
   vm.createContext(sandbox);
-  for (const file of ["data-a0.js", "data-a1.js", "data-a2.js", "data-b1.js", "i18n.js", "store.js", "study-plan.js"]) {
+  for (const file of ["data-a0.js", "data-a1.js", "data-a2.js", "data-b1.js", "i18n.js", "store.js", "study-plan.js", "exam-day.js"]) {
     vm.runInContext(fs.readFileSync(path.join(dir, file), "utf8"), sandbox, { filename: file });
   }
   const App = sandbox.window.App;
   App.icons = { check: "", calendar: "", exam: "" };
-  return { App, store: App.store, plan: App.studyPlan, storage };
+  return { App, store: App.store, plan: App.studyPlan, day: App.examDay, storage };
 }
 
 const same = (a, b, msg) => assert.strictEqual(JSON.stringify(a), JSON.stringify(b), msg);
@@ -215,6 +215,41 @@ test("card html (EN + UR): setup form without a date, countdown and tasks with a
   store.setExamDate("2027-03-01");
   html = plan.render(store, now).html;
   assert.ok(html.includes("آپ کا امتحانی منصوبہ") && html.includes("50 دن باقی ہیں"));
+});
+
+console.log("Exam-day guide");
+test("exam-day guide: 4 groups, unique checklist ids, EN + UR text everywhere", () => {
+  const { day } = makeEnv();
+  same(day.GROUPS.map((g) => g.id), ["before", "day", "during", "after"]);
+  const ids = day.checkItems().map((i) => i.id);
+  assert.strictEqual(ids.length, 6);
+  assert.strictEqual(new Set(ids).size, ids.length);
+  day.GROUPS.forEach((g) => g.items.forEach((i) => {
+    assert.ok(i.en && i.ur, "en + ur for " + (i.id || i.en));
+    assert.ok(/[\u0600-\u06ff]/.test(i.ur), "Urdu script: " + i.en);
+  }));
+});
+
+test("exam-day checklist: ticks persist, count updates, reset clears; html EN + UR", () => {
+  const { day, store, storage } = makeEnv();
+  let html = day.sectionHtml(store);
+  assert.ok(html.includes('id="examday"') && html.includes("Exam-day guide") && html.includes("0 of 6 ready"));
+  assert.strictEqual((html.match(/data-examday-check=/g) || []).length, 6);
+  assert.ok(html.includes("During the exam") && html.includes("Mijn Inburgering"));
+  store.toggleChecklist("ed-id");
+  store.toggleChecklist("ed-route");
+  same(day.readyCount(store), { done: 2, total: 6 });
+  assert.ok(day.sectionHtml(store).includes('data-examday-check="ed-id" aria-pressed="true"'));
+  const again = makeEnv(JSON.parse(storage.get("taalmaatje.v1")));
+  same(again.day.readyCount(again.store), { done: 2, total: 6 }, "persisted");
+  store.toggleChecklist("ed-id");
+  same(day.readyCount(store), { done: 1, total: 6 });
+  store.resetProgress();
+  same(day.readyCount(store), { done: 0, total: 6 }, "reset clears");
+  store.toggleChecklist("ed-date");
+  store.setUiLang("ur");
+  html = day.sectionHtml(store);
+  assert.ok(html.includes("امتحان کے دن کی رہنمائی") && html.includes("6 میں سے 1 تیار"));
 });
 
 console.log("\n" + passed + " tests passed" + (process.exitCode ? " (with failures)" : ""));
