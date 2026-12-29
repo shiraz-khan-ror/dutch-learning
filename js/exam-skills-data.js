@@ -523,6 +523,534 @@ window.EXAM_SKILLS = {
           }
         }
       ]
+    },
+    {
+      "id": "lz-7",
+      "kind": "real",
+      "title": {
+        "nl": "Een brief van de Belastingdienst",
+        "en": "A letter from the Tax Administration",
+        "ur": "ٹیکس محکمے (Belastingdienst) کا خط"
+      },
+      "text": {
+        "nl": "Geachte heer Ahmed,\n\nU krijgt zorgtoeslag. Wij willen weten of uw inkomen in 2026 klopt. Stuur ons vóór 1 maart een kopie van uw loonstroken van januari en februari.\n\nU kunt de kopieën uploaden via Mijn toeslagen. U logt in met uw DigiD. Stuurt u niets? Dan moet u de zorgtoeslag misschien terugbetalen.\n\nMet vriendelijke groet,\nBelastingdienst/Toeslagen",
+        "en": "Dear Mr Ahmed,\n\nYou receive healthcare allowance. We want to know whether your income in 2026 is correct. Send us a copy of your payslips for January and February before 1 March.\n\nYou can upload the copies via Mijn toeslagen. You log in with your DigiD. If you send nothing, you may have to pay the healthcare allowance back.\n\nKind regards,\nTax Administration/Allowances",
+        "ur": "محترم جناب احمد،\n\nآپ کو صحت الاؤنس (zorgtoeslag) ملتا ہے۔ ہم جاننا چاہتے ہیں کہ 2026 میں آپ کی آمدنی درست ہے یا نہیں۔ یکم مارچ سے پہلے جنوری اور فروری کی تنخواہ کی پرچیوں (loonstroken) کی کاپی ہمیں بھیجیں۔\n\nآپ کاپیاں Mijn toeslagen کے ذریعے اپ لوڈ کر سکتے ہیں۔ آپ اپنے DigiD سے لاگ ان کرتے ہیں۔ اگر آپ کچھ نہیں بھیجتے تو شاید آپ کو صحت الاؤنس واپس کرنا پڑے۔\n\nنیک تمناؤں کے ساتھ،\nBelastingdienst/Toeslagen"
+      },
+      "questions": [
+        {
+          "id": "lz-7-q1",
+          "q": {
+            "nl": "Wat moet meneer Ahmed sturen?",
+            "en": "What must Mr Ahmed send?",
+            "ur": "جناب احمد کو کیا بھیجنا ہے؟"
+          },
+          "options": [
+            {
+              "nl": "Een kopie van zijn loonstroken",
+              "en": "A copy of his payslips",
+              "ur": "اپنی تنخواہ کی پرچیوں کی کاپی",
+              "correct": true
+            },
+            {
+              "nl": "Zijn paspoort",
+              "en": "His passport",
+              "ur": "اپنا پاسپورٹ"
+            },
+            {
+              "nl": "Een brief van zijn huisarts",
+              "en": "A letter from his GP",
+              "ur": "اپنے ڈاکٹر کا خط"
+            },
+            {
+              "nl": "Zijn huurcontract",
+              "en": "His rental contract",
+              "ur": "اپنا کرایہ نامہ"
+            }
+          ],
+          "explain": {
+            "nl": "In de brief staat: 'Stuur ons vóór 1 maart een kopie van uw loonstroken.'",
+            "en": "The letter says: 'Send us a copy of your payslips before 1 March.'",
+            "ur": "خط میں لکھا ہے: 'یکم مارچ سے پہلے اپنی تنخواہ کی پرچیوں کی کاپی ہمیں بھیجیں۔'"
+          }
+        },
+        {
+          "id": "lz-7-q2",
+          "q": {
+            "nl": "Wat gebeurt er misschien als hij niets stuurt?",
+            "en": "What may happen if he sends nothing?",
+            "ur": "اگر وہ کچھ نہ بھیجیں تو کیا ہو سکتا ہے؟"
+          },
+          "options": [
+            {
+              "nl": "Hij moet de zorgtoeslag terugbetalen.",
+              "en": "He has to pay the healthcare allowance back.",
+              "ur": "انہیں صحت الاؤنس واپس کرنا پڑے گا۔",
+              "correct": true
+            },
+            {
+              "nl": "Hij krijgt meer zorgtoeslag.",
+              "en": "He gets more healthcare allowance.",
+              "ur": "انہیں زیادہ صحت الاؤنس ملے گا۔"
+            },
+            {
+              "nl": "Hij moet naar het stadskantoor.",
+              "en": "He has to go to the town hall.",
+              "ur": "انہیں ٹاؤن ہال جانا پڑے گا۔"
+            },
+            {
+              "nl": "Hij krijgt een nieuwe DigiD.",
+              "en": "He gets a new DigiD.",
+              "ur": "انہیں نیا DigiD ملے گا۔"
+            }
+          ],
+          "explain": {
+            "nl": "De laatste zin zegt: 'Stuurt u niets? Dan moet u de zorgtoeslag misschien terugbetalen.'",
+            "en": "The last sentence says: 'If you send nothing, you may have to pay the healthcare allowance back.'",
+            "ur": "آخری جملہ کہتا ہے: 'اگر آپ کچھ نہیں بھیجتے تو شاید آپ کو صحت الاؤنس واپس کرنا پڑے۔'"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lz-8",
+      "kind": "real",
+      "title": {
+        "nl": "De energierekening",
+        "en": "The energy bill",
+        "ur": "بجلی اور گیس کا بل"
+      },
+      "text": {
+        "nl": "Energie Noord – Jaarrekening\n\nKlant: familie Yilmaz, Lindelaan 8, Zwolle\nPeriode: 1 januari 2026 – 31 december 2026\n\nU hebt dit jaar meer stroom en gas gebruikt dan u hebt betaald.\nNog te betalen: € 146,20\n\nWij schrijven dit bedrag op 15 februari automatisch af van uw rekening. U hoeft niets te doen.\nVanaf maart wordt uw maandbedrag € 132 (nu € 120).\n\nVragen? Bel 050 123 45 67 (maandag tot en met vrijdag, 8.00–18.00 uur).",
+        "en": "Energie Noord – Annual bill\n\nCustomer: Yilmaz family, Lindelaan 8, Zwolle\nPeriod: 1 January 2026 – 31 December 2026\n\nThis year you used more electricity and gas than you paid for.\nStill to pay: €146.20\n\nWe will take this amount from your account automatically on 15 February. You don't need to do anything.\nFrom March your monthly amount will be €132 (now €120).\n\nQuestions? Call 050 123 45 67 (Monday to Friday, 8:00–18:00).",
+        "ur": "Energie Noord – سالانہ بل\n\nصارف: یلماز فیملی، Lindelaan 8، Zwolle\nمدت: یکم جنوری 2026 – 31 دسمبر 2026\n\nاس سال آپ نے جتنی ادائیگی کی اس سے زیادہ بجلی اور گیس استعمال کی۔\nابھی ادا کرنا ہے: €146.20\n\nہم یہ رقم 15 فروری کو خود بخود آپ کے اکاؤنٹ سے کاٹ لیں گے۔ آپ کو کچھ کرنے کی ضرورت نہیں۔\nمارچ سے آپ کی ماہانہ رقم €132 ہو گی (ابھی €120)۔\n\nسوالات؟ 050 123 45 67 پر کال کریں (پیر سے جمعہ، 8:00–18:00)۔"
+      },
+      "questions": [
+        {
+          "id": "lz-8-q1",
+          "q": {
+            "nl": "Wat moet de familie Yilmaz doen om € 146,20 te betalen?",
+            "en": "What must the Yilmaz family do to pay €146.20?",
+            "ur": "€146.20 ادا کرنے کے لیے یلماز فیملی کو کیا کرنا ہے؟"
+          },
+          "options": [
+            {
+              "nl": "Niets, het geld gaat automatisch van hun rekening.",
+              "en": "Nothing, the money is taken from their account automatically.",
+              "ur": "کچھ نہیں، رقم خود بخود ان کے اکاؤنٹ سے کٹ جائے گی۔",
+              "correct": true
+            },
+            {
+              "nl": "Ze moeten bellen.",
+              "en": "They have to call.",
+              "ur": "انہیں فون کرنا ہے۔"
+            },
+            {
+              "nl": "Ze moeten contant betalen.",
+              "en": "They have to pay in cash.",
+              "ur": "انہیں نقد ادائیگی کرنی ہے۔"
+            },
+            {
+              "nl": "Ze moeten een brief sturen.",
+              "en": "They have to send a letter.",
+              "ur": "انہیں خط بھیجنا ہے۔"
+            }
+          ],
+          "explain": {
+            "nl": "Er staat: 'Wij schrijven dit bedrag automatisch af van uw rekening. U hoeft niets te doen.'",
+            "en": "It says: 'We will take this amount from your account automatically. You don't need to do anything.'",
+            "ur": "لکھا ہے: 'ہم یہ رقم خود بخود آپ کے اکاؤنٹ سے کاٹ لیں گے۔ آپ کو کچھ کرنے کی ضرورت نہیں۔'"
+          }
+        },
+        {
+          "id": "lz-8-q2",
+          "q": {
+            "nl": "Hoeveel betalen ze per maand vanaf maart?",
+            "en": "How much do they pay per month from March?",
+            "ur": "مارچ سے وہ ہر مہینے کتنا ادا کریں گے؟"
+          },
+          "options": [
+            {
+              "nl": "€ 132",
+              "en": "€132",
+              "ur": "€132",
+              "correct": true
+            },
+            {
+              "nl": "€ 120",
+              "en": "€120",
+              "ur": "€120"
+            },
+            {
+              "nl": "€ 146,20",
+              "en": "€146.20",
+              "ur": "€146.20"
+            },
+            {
+              "nl": "€ 15",
+              "en": "€15",
+              "ur": "€15"
+            }
+          ],
+          "explain": {
+            "nl": "'Vanaf maart wordt uw maandbedrag € 132 (nu € 120).' € 120 is het oude bedrag.",
+            "en": "'From March your monthly amount will be €132 (now €120).' €120 is the old amount.",
+            "ur": "'مارچ سے آپ کی ماہانہ رقم €132 ہو گی (ابھی €120)۔' €120 پرانی رقم ہے۔"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lz-9",
+      "kind": "real",
+      "title": {
+        "nl": "Dienstregeling bus 5",
+        "en": "Bus 5 timetable",
+        "ur": "بس نمبر 5 کا ٹائم ٹیبل"
+      },
+      "text": {
+        "nl": "Bus 5: Station → Ziekenhuis\n\nMaandag t/m vrijdag\nStation: 07.10 · 07.40 · 08.10 · 08.40\nMarkt: 07.18 · 07.48 · 08.18 · 08.48\nZiekenhuis: 07.30 · 08.00 · 08.30 · 09.00\n\nZaterdag: elk uur, van 08.10 tot 18.10 uur\nZondag: geen bus\n\nLet op: van 3 tot en met 7 juni rijdt bus 5 niet langs de Markt, wegens werkzaamheden.",
+        "en": "Bus 5: Station → Hospital\n\nMonday to Friday\nStation: 07:10 · 07:40 · 08:10 · 08:40\nMarket: 07:18 · 07:48 · 08:18 · 08:48\nHospital: 07:30 · 08:00 · 08:30 · 09:00\n\nSaturday: every hour, from 08:10 to 18:10\nSunday: no bus\n\nNote: from 3 to 7 June bus 5 does not go past the Market, because of roadworks.",
+        "ur": "بس 5: اسٹیشن ← ہسپتال\n\nپیر سے جمعہ\nاسٹیشن: 07:10 · 07:40 · 08:10 · 08:40\nمارکیٹ: 07:18 · 07:48 · 08:18 · 08:48\nہسپتال: 07:30 · 08:00 · 08:30 · 09:00\n\nہفتہ: ہر گھنٹے، 08:10 سے 18:10 تک\nاتوار: کوئی بس نہیں\n\nتوجہ: 3 سے 7 جون تک تعمیراتی کام کی وجہ سے بس 5 مارکیٹ سے نہیں گزرے گی۔"
+      },
+      "questions": [
+        {
+          "id": "lz-9-q1",
+          "q": {
+            "nl": "U hebt op dinsdag om 08.45 uur een afspraak in het ziekenhuis. Welke bus neemt u op het station?",
+            "en": "You have an appointment at the hospital on Tuesday at 08:45. Which bus do you take at the station?",
+            "ur": "آپ کی منگل کو 08:45 پر ہسپتال میں اپائنٹمنٹ ہے۔ آپ اسٹیشن سے کون سی بس لیں گے؟"
+          },
+          "options": [
+            {
+              "nl": "De bus van 08.10 uur",
+              "en": "The 08:10 bus",
+              "ur": "08:10 والی بس",
+              "correct": true
+            },
+            {
+              "nl": "De bus van 08.40 uur",
+              "en": "The 08:40 bus",
+              "ur": "08:40 والی بس"
+            },
+            {
+              "nl": "De bus van 07.10 uur",
+              "en": "The 07:10 bus",
+              "ur": "07:10 والی بس"
+            },
+            {
+              "nl": "Er gaat geen bus.",
+              "en": "There is no bus.",
+              "ur": "کوئی بس نہیں جاتی۔"
+            }
+          ],
+          "explain": {
+            "nl": "De bus van 08.10 uur is om 08.30 uur bij het ziekenhuis. De bus van 08.40 uur komt pas om 09.00 uur: te laat.",
+            "en": "The 08:10 bus arrives at the hospital at 08:30. The 08:40 bus only arrives at 09:00: too late.",
+            "ur": "08:10 والی بس 08:30 پر ہسپتال پہنچتی ہے۔ 08:40 والی بس 09:00 پر پہنچتی ہے: بہت دیر۔"
+          }
+        },
+        {
+          "id": "lz-9-q2",
+          "q": {
+            "nl": "Wanneer rijdt bus 5 niet?",
+            "en": "When does bus 5 not run?",
+            "ur": "بس 5 کب نہیں چلتی؟"
+          },
+          "options": [
+            {
+              "nl": "Op zondag",
+              "en": "On Sunday",
+              "ur": "اتوار کو",
+              "correct": true
+            },
+            {
+              "nl": "Op zaterdag",
+              "en": "On Saturday",
+              "ur": "ہفتے کو"
+            },
+            {
+              "nl": "Op maandag",
+              "en": "On Monday",
+              "ur": "پیر کو"
+            },
+            {
+              "nl": "'s Ochtends",
+              "en": "In the morning",
+              "ur": "صبح کے وقت"
+            }
+          ],
+          "explain": {
+            "nl": "In de dienstregeling staat: 'Zondag: geen bus.'",
+            "en": "The timetable says: 'Sunday: no bus.'",
+            "ur": "ٹائم ٹیبل میں لکھا ہے: 'اتوار: کوئی بس نہیں۔'"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lz-10",
+      "kind": "real",
+      "title": {
+        "nl": "Een brief van school",
+        "en": "A letter from school",
+        "ur": "اسکول کا خط"
+      },
+      "text": {
+        "nl": "Beste ouders en verzorgers,\n\nOp vrijdag 20 maart hebben de leraren een studiedag. De kinderen zijn die dag vrij. De BSO (buitenschoolse opvang) is wel open.\n\nOp donderdag 26 maart is de ouderavond. U praat dan tien minuten met de leraar van uw kind. Wilt u komen? Kies vóór 18 maart een tijd in de Schoolapp.\n\nMet vriendelijke groet,\nTeam basisschool De Regenboog",
+        "en": "Dear parents and carers,\n\nOn Friday 20 March the teachers have a training day. The children are free that day. The after-school care (BSO) is open.\n\nOn Thursday 26 March is the parents' evening. You talk to your child's teacher for ten minutes. Would you like to come? Choose a time in the School app before 18 March.\n\nKind regards,\nTeam of De Regenboog primary school",
+        "ur": "محترم والدین اور سرپرست حضرات،\n\nجمعہ 20 مارچ کو اساتذہ کا تربیتی دن (studiedag) ہے۔ اس دن بچوں کی چھٹی ہے۔ اسکول کے بعد کی نگہداشت (BSO) کھلی ہے۔\n\nجمعرات 26 مارچ کو والدین کی شام (ouderavond) ہے۔ آپ اپنے بچے کے استاد سے دس منٹ بات کریں گے۔ آنا چاہتے ہیں؟ 18 مارچ سے پہلے Schoolapp میں وقت چنیں۔\n\nنیک تمناؤں کے ساتھ،\nپرائمری اسکول De Regenboog کی ٹیم"
+      },
+      "questions": [
+        {
+          "id": "lz-10-q1",
+          "q": {
+            "nl": "Waarom zijn de kinderen op 20 maart vrij?",
+            "en": "Why are the children free on 20 March?",
+            "ur": "20 مارچ کو بچوں کی چھٹی کیوں ہے؟"
+          },
+          "options": [
+            {
+              "nl": "De leraren hebben een studiedag.",
+              "en": "The teachers have a training day.",
+              "ur": "اساتذہ کا تربیتی دن ہے۔",
+              "correct": true
+            },
+            {
+              "nl": "Het is vakantie.",
+              "en": "It's a holiday.",
+              "ur": "تعطیلات ہیں۔"
+            },
+            {
+              "nl": "De school is dicht voor een feest.",
+              "en": "The school is closed for a party.",
+              "ur": "اسکول ایک تقریب کی وجہ سے بند ہے۔"
+            },
+            {
+              "nl": "Er is een ouderavond.",
+              "en": "There is a parents' evening.",
+              "ur": "والدین کی شام ہے۔"
+            }
+          ],
+          "explain": {
+            "nl": "'Op vrijdag 20 maart hebben de leraren een studiedag. De kinderen zijn die dag vrij.'",
+            "en": "'On Friday 20 March the teachers have a training day. The children are free that day.'",
+            "ur": "'جمعہ 20 مارچ کو اساتذہ کا تربیتی دن ہے۔ اس دن بچوں کی چھٹی ہے۔'"
+          }
+        },
+        {
+          "id": "lz-10-q2",
+          "q": {
+            "nl": "Wat moeten ouders doen als ze naar de ouderavond willen?",
+            "en": "What must parents do if they want to go to the parents' evening?",
+            "ur": "اگر والدین ouderavond پر جانا چاہیں تو انہیں کیا کرنا ہے؟"
+          },
+          "options": [
+            {
+              "nl": "Vóór 18 maart een tijd kiezen in de app",
+              "en": "Choose a time in the app before 18 March",
+              "ur": "18 مارچ سے پہلے ایپ میں وقت چننا",
+              "correct": true
+            },
+            {
+              "nl": "De leraar bellen op 26 maart",
+              "en": "Call the teacher on 26 March",
+              "ur": "26 مارچ کو استاد کو فون کرنا"
+            },
+            {
+              "nl": "Een brief schrijven",
+              "en": "Write a letter",
+              "ur": "خط لکھنا"
+            },
+            {
+              "nl": "Naar de BSO gaan",
+              "en": "Go to the after-school care",
+              "ur": "BSO جانا"
+            }
+          ],
+          "explain": {
+            "nl": "'Wilt u komen? Kies vóór 18 maart een tijd in de Schoolapp.'",
+            "en": "'Would you like to come? Choose a time in the School app before 18 March.'",
+            "ur": "'آنا چاہتے ہیں؟ 18 مارچ سے پہلے Schoolapp میں وقت چنیں۔'"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lz-11",
+      "kind": "real",
+      "title": {
+        "nl": "Uitnodiging griepprik",
+        "en": "Flu jab invitation",
+        "ur": "فلو کے ٹیکے کی دعوت"
+      },
+      "text": {
+        "nl": "Huisartsenpraktijk Het Plein\n\nBeste mevrouw Khan,\n\nU bent 62 jaar. Daarom krijgt u dit jaar een gratis griepprik. U kunt komen op zaterdag 17 oktober tussen 9.00 en 12.00 uur. U hoeft geen afspraak te maken.\n\nNeem deze brief en uw identiteitsbewijs mee. Draag een T-shirt of een blouse met korte mouwen.\n\nBent u ziek of hebt u koorts? Kom dan niet en bel de praktijk.",
+        "en": "GP practice Het Plein\n\nDear Ms Khan,\n\nYou are 62 years old. That's why you get a free flu jab this year. You can come on Saturday 17 October between 9:00 and 12:00. You don't need to make an appointment.\n\nBring this letter and your ID. Wear a T-shirt or a blouse with short sleeves.\n\nAre you ill or do you have a fever? Then don't come, and call the practice.",
+        "ur": "ہیلتھ کلینک Het Plein\n\nمحترمہ خان،\n\nآپ کی عمر 62 سال ہے۔ اس لیے اس سال آپ کو فلو کا ٹیکہ مفت لگے گا۔ آپ ہفتہ 17 اکتوبر کو 9:00 سے 12:00 کے درمیان آ سکتی ہیں۔ اپائنٹمنٹ لینے کی ضرورت نہیں۔\n\nیہ خط اور اپنی شناختی دستاویز ساتھ لائیں۔ آدھی آستین والی ٹی شرٹ یا بلاؤز پہنیں۔\n\nکیا آپ بیمار ہیں یا بخار ہے؟ تو نہ آئیں اور کلینک کو فون کریں۔"
+      },
+      "questions": [
+        {
+          "id": "lz-11-q1",
+          "q": {
+            "nl": "Waarom krijgt mevrouw Khan een gratis griepprik?",
+            "en": "Why does Ms Khan get a free flu jab?",
+            "ur": "محترمہ خان کو مفت فلو کا ٹیکہ کیوں لگے گا؟"
+          },
+          "options": [
+            {
+              "nl": "Omdat ze 62 jaar is",
+              "en": "Because she is 62",
+              "ur": "کیونکہ ان کی عمر 62 سال ہے",
+              "correct": true
+            },
+            {
+              "nl": "Omdat ze ziek is",
+              "en": "Because she is ill",
+              "ur": "کیونکہ وہ بیمار ہیں"
+            },
+            {
+              "nl": "Omdat ze een afspraak heeft",
+              "en": "Because she has an appointment",
+              "ur": "کیونکہ ان کی اپائنٹمنٹ ہے"
+            },
+            {
+              "nl": "Omdat ze bij de huisarts werkt",
+              "en": "Because she works at the GP",
+              "ur": "کیونکہ وہ کلینک میں کام کرتی ہیں"
+            }
+          ],
+          "explain": {
+            "nl": "'U bent 62 jaar. Daarom krijgt u dit jaar een gratis griepprik.'",
+            "en": "'You are 62 years old. That's why you get a free flu jab this year.'",
+            "ur": "'آپ کی عمر 62 سال ہے۔ اس لیے اس سال آپ کو فلو کا ٹیکہ مفت لگے گا۔'"
+          }
+        },
+        {
+          "id": "lz-11-q2",
+          "q": {
+            "nl": "Wat moet mevrouw Khan doen als ze koorts heeft?",
+            "en": "What must Ms Khan do if she has a fever?",
+            "ur": "اگر محترمہ خان کو بخار ہو تو انہیں کیا کرنا ہے؟"
+          },
+          "options": [
+            {
+              "nl": "Niet komen en de praktijk bellen",
+              "en": "Not come, and call the practice",
+              "ur": "نہ آئیں اور کلینک کو فون کریں",
+              "correct": true
+            },
+            {
+              "nl": "Om 9.00 uur komen",
+              "en": "Come at 9:00",
+              "ur": "9:00 بجے آئیں"
+            },
+            {
+              "nl": "Een afspraak maken via de app",
+              "en": "Make an appointment via the app",
+              "ur": "ایپ کے ذریعے اپائنٹمنٹ لیں"
+            },
+            {
+              "nl": "Een T-shirt meenemen",
+              "en": "Bring a T-shirt",
+              "ur": "ٹی شرٹ ساتھ لائیں"
+            }
+          ],
+          "explain": {
+            "nl": "De laatste zin: 'Bent u ziek of hebt u koorts? Kom dan niet en bel de praktijk.'",
+            "en": "The last sentence: 'Are you ill or do you have a fever? Then don't come, and call the practice.'",
+            "ur": "آخری جملہ: 'کیا آپ بیمار ہیں یا بخار ہے؟ تو نہ آئیں اور کلینک کو فون کریں۔'"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lz-12",
+      "kind": "real",
+      "title": {
+        "nl": "Mededeling: geen water",
+        "en": "Notice: no water",
+        "ur": "اطلاع: پانی بند"
+      },
+      "text": {
+        "nl": "Aan alle bewoners van de Rozenflat\n\nOp woensdag 9 april vervangen wij de waterleiding in het gebouw. Van 9.00 tot 13.00 uur hebt u geen water. U kunt dan niet douchen en het toilet niet doortrekken.\n\nTip: zet de avond ervoor een paar flessen water klaar.\n\nNa 13.00 uur kan het water eerst bruin zijn. Laat de kraan dan een paar minuten lopen.\n\nWoonstichting Thuis – bel bij problemen 0800 1234 (gratis)",
+        "en": "To all residents of the Rozenflat\n\nOn Wednesday 9 April we are replacing the water pipes in the building. From 9:00 to 13:00 you will have no water. You cannot shower or flush the toilet then.\n\nTip: put a few bottles of water ready the evening before.\n\nAfter 13:00 the water may be brown at first. Then let the tap run for a few minutes.\n\nWoonstichting Thuis (housing association) – if there are problems, call 0800 1234 (free)",
+        "ur": "روزن فلیٹ کے تمام رہائشیوں کے نام\n\nبدھ 9 اپریل کو ہم عمارت میں پانی کے پائپ بدلیں گے۔ 9:00 سے 13:00 تک پانی نہیں ہو گا۔ اس دوران آپ نہا نہیں سکیں گے اور ٹوائلٹ فلش نہیں کر سکیں گے۔\n\nمشورہ: ایک رات پہلے پانی کی چند بوتلیں تیار رکھیں۔\n\n13:00 کے بعد شروع میں پانی بھورا ہو سکتا ہے۔ تب نل کو چند منٹ چلنے دیں۔\n\nWoonstichting Thuis (ہاؤسنگ ایسوسی ایشن) – مسئلہ ہو تو 0800 1234 پر کال کریں (مفت)"
+      },
+      "questions": [
+        {
+          "id": "lz-12-q1",
+          "q": {
+            "nl": "Waarom is er op 9 april geen water?",
+            "en": "Why is there no water on 9 April?",
+            "ur": "9 اپریل کو پانی کیوں نہیں ہو گا؟"
+          },
+          "options": [
+            {
+              "nl": "De waterleiding wordt vervangen.",
+              "en": "The water pipes are being replaced.",
+              "ur": "پانی کے پائپ بدلے جا رہے ہیں۔",
+              "correct": true
+            },
+            {
+              "nl": "Het water is bruin.",
+              "en": "The water is brown.",
+              "ur": "پانی بھورا ہے۔"
+            },
+            {
+              "nl": "De bewoners hebben niet betaald.",
+              "en": "The residents haven't paid.",
+              "ur": "رہائشیوں نے ادائیگی نہیں کی۔"
+            },
+            {
+              "nl": "Het toilet is kapot.",
+              "en": "The toilet is broken.",
+              "ur": "ٹوائلٹ خراب ہے۔"
+            }
+          ],
+          "explain": {
+            "nl": "'Op woensdag 9 april vervangen wij de waterleiding in het gebouw.'",
+            "en": "'On Wednesday 9 April we are replacing the water pipes in the building.'",
+            "ur": "'بدھ 9 اپریل کو ہم عمارت میں پانی کے پائپ بدلیں گے۔'"
+          }
+        },
+        {
+          "id": "lz-12-q2",
+          "q": {
+            "nl": "Wat moet u doen als het water na 13.00 uur bruin is?",
+            "en": "What should you do if the water is brown after 13:00?",
+            "ur": "اگر 13:00 کے بعد پانی بھورا ہو تو آپ کو کیا کرنا چاہیے؟"
+          },
+          "options": [
+            {
+              "nl": "De kraan een paar minuten laten lopen",
+              "en": "Let the tap run for a few minutes",
+              "ur": "نل کو چند منٹ چلنے دیں",
+              "correct": true
+            },
+            {
+              "nl": "Meteen 0800 1234 bellen",
+              "en": "Call 0800 1234 straight away",
+              "ur": "فوراً 0800 1234 پر کال کریں"
+            },
+            {
+              "nl": "Flessen water kopen",
+              "en": "Buy bottles of water",
+              "ur": "پانی کی بوتلیں خریدیں"
+            },
+            {
+              "nl": "Niet douchen tot vrijdag",
+              "en": "Not shower until Friday",
+              "ur": "جمعہ تک نہ نہائیں"
+            }
+          ],
+          "explain": {
+            "nl": "'Na 13.00 uur kan het water eerst bruin zijn. Laat de kraan dan een paar minuten lopen.'",
+            "en": "'After 13:00 the water may be brown at first. Then let the tap run for a few minutes.'",
+            "ur": "'13:00 کے بعد شروع میں پانی بھورا ہو سکتا ہے۔ تب نل کو چند منٹ چلنے دیں۔'"
+          }
+        }
+      ]
     }
   ],
   "luisteren": [

@@ -17,7 +17,7 @@
     const lezen = Array.isArray(d.lezen) ? d.lezen : [];
     const lezenQuestions = lezen.reduce((n, tx) => n + ((tx.questions && tx.questions.length) || 0), 0);
     return {
-      lezen: { texts: lezen.length, questions: lezenQuestions },
+      lezen: { texts: lezen.length, questions: lezenQuestions, real: lezen.filter((tx) => tx.kind === "real").length },
       luisteren: { items: Array.isArray(d.luisteren) ? d.luisteren.length : 0 },
       spreken: { items: Array.isArray(d.spreken) ? d.spreken.length : 0 },
       schrijven: { items: Array.isArray(d.schrijven) ? d.schrijven.length : 0 }
@@ -28,17 +28,38 @@
     return skill === "spreken" || skill === "schrijven";
   }
 
-  function buildItems(skill) {
+  // Lezen sessions use LEZEN_TEXTS texts: unread ones first (data order), then read ones shuffled.
+  // set "real" = only the real-life texts (letters, bills, timetables; kind: "real").
+  const LEZEN_TEXTS = 6;
+  function pickTexts(all, set, rng) {
+    const pool = set === "real" ? all.filter((tx) => tx.kind === "real") : all;
+    if (pool.length <= LEZEN_TEXTS) return pool;
+    const sp = App.store && App.store.skillProgress ? App.store.skillProgress().lezen : null;
+    const done = (sp && sp.items) || {};
+    const fresh = pool.filter((tx) => !done[tx.id]);
+    const seen = pool.filter((tx) => done[tx.id]);
+    const r = typeof rng === "function" ? rng : Math.random;
+    for (let i = seen.length - 1; i > 0; i--) {
+      const j = Math.floor(r() * (i + 1));
+      const tmp = seen[i]; seen[i] = seen[j]; seen[j] = tmp;
+    }
+    const chosen = fresh.concat(seen).slice(0, LEZEN_TEXTS);
+    return pool.filter((tx) => chosen.indexOf(tx) >= 0);
+  }
+
+  function buildItems(skill, opts) {
     const d = data();
+    const o = opts || {};
     if (skill === "lezen") {
       const items = [];
-      const texts = Array.isArray(d.lezen) ? d.lezen : [];
+      const texts = pickTexts(Array.isArray(d.lezen) ? d.lezen : [], o.set, o.rng);
       texts.forEach((tx, ti) => {
         (tx.questions || []).forEach((q, qi) => {
           items.push({
             id: q.id,
             text: tx,
             txIndex: ti,
+            txTotal: texts.length,
             qIndex: qi,
             prompt: q.q,
             options: q.options || [],
@@ -84,15 +105,17 @@
 
   function start(config, mount, callbacks) {
     const cfg = config || {};
+    const set = cfg.skill === "lezen-real" || cfg.set === "real" ? "real" : "";
     const skill = SKILLS.indexOf(cfg.skill) >= 0 ? cfg.skill : "lezen";
     root = mount;
     cbs = callbacks || {};
     if (App.speech && App.speech.stop) App.speech.stop();
     S = {
       uid: ++uidCounter,
-      config: { skill: skill, rng: cfg.rng },
+      config: { skill: skill, set: set, rng: cfg.rng },
       skill: skill,
-      items: buildItems(skill),
+      set: set,
+      items: buildItems(skill, { set: set, rng: cfg.rng }),
       index: 0,
       selected: null,
       revealed: false,
@@ -136,7 +159,10 @@
   function scopeLabel() {
     const c = counts();
     if (!S) return "";
-    if (S.skill === "lezen") return t("skill_texts_n", { n: c.lezen.texts });
+    if (S.skill === "lezen") {
+      const n = S.items.reduce((acc, it) => (it.text && acc.indexOf(it.text.id) < 0 ? acc.concat(it.text.id) : acc), []).length;
+      return S.set === "real" ? t("skill_real_scope", { n: n }) : t("skill_texts_n", { n: n });
+    }
     if (S.skill === "luisteren") return t("skill_questions_n", { n: c.luisteren.items });
     if (S.skill === "spreken") return t("skill_prompts_n", { n: c.spreken.items });
     return t("skill_tasks_n", { n: c.schrijven.items });
@@ -167,7 +193,7 @@
   function passageHtml(item) {
     const tx = item.text;
     const isUr = App.isUr();
-    const totalTexts = counts().lezen.texts || 1;
+    const totalTexts = item.txTotal || counts().lezen.texts || 1;
     return `<div class="passage-card">
       <div class="passage-head">
         <div class="passage-heading">

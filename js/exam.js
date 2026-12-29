@@ -111,7 +111,7 @@
     const d = window.EXAM_SKILLS || {};
     const lezen = Array.isArray(d.lezen) ? d.lezen : [];
     return {
-      lezen: { texts: lezen.length, questions: lezen.reduce((n, tx) => n + ((tx.questions || []).length), 0) },
+      lezen: { texts: lezen.length, questions: lezen.reduce((n, tx) => n + ((tx.questions || []).length), 0), real: lezen.filter((tx) => tx.kind === "real").length },
       luisteren: { items: Array.isArray(d.luisteren) ? d.luisteren.length : 0 },
       spreken: { items: Array.isArray(d.spreken) ? d.spreken.length : 0 },
       schrijven: { items: Array.isArray(d.schrijven) ? d.schrijven.length : 0 }
@@ -318,7 +318,8 @@
       '<div class="section-head"><h2>' + t("exam_parts_title") + "</h2></div>" +
       '<div class="exam-parts">' +
       partCard("lezen", "📖", "exam_lezen", "exam_lezen_desc",
-        skillActions("lezen", "quiz", t("skill_lezen_meta", { texts: cnt.lezen.texts, questions: cnt.lezen.questions }))) +
+        skillActions("lezen", "quiz", t("skill_lezen_meta", { texts: cnt.lezen.texts, questions: cnt.lezen.questions })) +
+        (cnt.lezen.real ? '<button type="button" class="btn ghost sm exam-real-btn" data-exam-skill="lezen-real">📬 ' + t("skill_real_start", { n: cnt.lezen.real }) + "</button>" : "")) +
       partCard("luisteren", "🎧", "exam_luisteren", "exam_luisteren_desc",
         skillActions("luisteren", "listening", t("skill_luisteren_meta", { n: cnt.luisteren.items }))) +
       partCard("spreken", "🗣️", "exam_spreken", "exam_spreken_desc",

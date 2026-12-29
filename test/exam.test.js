@@ -359,8 +359,8 @@ test("renderPage shows all exam parts, A2 practice links, KNM themes and officia
   const sre = /data-exam-skill="([^"]+)"/g;
   let sm;
   while ((sm = sre.exec(html))) skillAttrs.push(sm[1]);
-  assert.deepStrictEqual(skillAttrs, ["lezen", "luisteren", "spreken", "schrijven"]);
-  assert.ok(html.includes("6 texts · 12 questions"));
+  assert.deepStrictEqual(skillAttrs, ["lezen", "lezen-real", "luisteren", "spreken", "schrijven"]);
+  assert.ok(html.includes("12 texts · 24 questions"));
   assert.ok(html.includes("8 audio clips"));
   assert.ok(html.includes("10 speaking prompts"));
   assert.ok(html.includes("6 writing tasks"));
@@ -467,7 +467,7 @@ test("exam page bind starts KNM, exam skills and topic vocab with the clicked co
   assert.strictEqual(called.filter((c) => c.themeId === "werk").length, 1);
   assert.ok(called.some((c) => c.themeId === "onderwijs"));
   skillEls.forEach((el) => el._click());
-  assert.deepStrictEqual(skillsCalled, ["lezen", "luisteren", "spreken", "schrijven"]);
+  assert.deepStrictEqual(skillsCalled, ["lezen", "lezen-real", "luisteren", "spreken", "schrijven"]);
   assert.strictEqual(topicEls.length, 14);
   topicEls.forEach((el) => el._click());
   assert.strictEqual(topicsCalled.length, 14);
@@ -778,14 +778,15 @@ test("KNM engine: mock exam — 40 questions, timer, skip, timeout and target", 
 
 console.log("Exam skills data & sessions");
 
-test("exam skills data is valid: 6 texts/12 Qs, 8 listening clips, 10 speaking prompts, 6 writing tasks", () => {
+test("exam skills data is valid: 12 texts/24 Qs (6 real-life), 8 listening clips, 10 speaking prompts, 6 writing tasks", () => {
   const { __win, examSkills } = makeEnv();
   const d = __win.EXAM_SKILLS;
   const tri = (obj, label) => {
     assert.ok(obj && obj.nl && obj.en && obj.ur, "trilingual " + label);
   };
 
-  assert.strictEqual(d.lezen.length, 6);
+  assert.strictEqual(d.lezen.length, 12);
+  assert.strictEqual(d.lezen.filter((tx) => tx.kind === "real").length, 6);
   const textIds = new Set();
   const qIds = new Set();
   let qCount = 0;
@@ -806,7 +807,7 @@ test("exam skills data is valid: 6 texts/12 Qs, 8 listening clips, 10 speaking p
       q.options.forEach((o, i) => tri(o, q.id + " option " + i));
     }
   }
-  assert.strictEqual(qCount, 12);
+  assert.strictEqual(qCount, 24);
 
   assert.strictEqual(d.luisteren.length, 8);
   const lsIds = new Set();
@@ -845,7 +846,7 @@ test("exam skills data is valid: 6 texts/12 Qs, 8 listening clips, 10 speaking p
   }
 
   assert.deepStrictEqual(JSON.parse(JSON.stringify(examSkills.counts())), {
-    lezen: { texts: 6, questions: 12 },
+    lezen: { texts: 12, questions: 24, real: 6 },
     luisteren: { items: 8 },
     spreken: { items: 10 },
     schrijven: { items: 6 }
@@ -1194,7 +1195,7 @@ test("readiness starts at 0 low with documented weights and targets", () => {
   assert.strictEqual(rd.words.total, store.catalog().levelById.A2.wordIds.length);
   assert.strictEqual(rd.words.mastered, 0);
   assert.strictEqual(rd.knm.total, 96);
-  assert.strictEqual(rd.lezen.target, 12);
+  assert.strictEqual(rd.lezen.target, 24);
   assert.strictEqual(rd.luisteren.target, 8);
   assert.strictEqual(rd.spreken.target, 10);
   assert.strictEqual(rd.schrijven.target, 6);
@@ -1204,10 +1205,32 @@ test("readiness starts at 0 low with documented weights and targets", () => {
   assert.ok(html.includes("Not practised yet"));
 });
 
+test("Lezen picks 6 texts per session: unread first, then a shuffled mix; real-life set only uses kind real", () => {
+  const { examSkills, store } = makeEnv();
+  const ids = (items) => Array.from(new Set(items.map((it) => it.text.id)));
+  assert.deepStrictEqual(ids(examSkills.buildItems("lezen")), ["lz-1", "lz-2", "lz-3", "lz-4", "lz-5", "lz-6"]);
+  store.recordSkill("lezen", { correct: 12, total: 12, items: ["lz-1", "lz-2", "lz-3", "lz-4", "lz-5", "lz-6"] });
+  assert.deepStrictEqual(ids(examSkills.buildItems("lezen")), ["lz-7", "lz-8", "lz-9", "lz-10", "lz-11", "lz-12"]);
+  store.recordSkill("lezen", { correct: 3, total: 4, items: ["lz-7", "lz-8"] });
+  const mix = ids(examSkills.buildItems("lezen", { rng: seeded(3) }));
+  assert.strictEqual(mix.length, 6);
+  ["lz-9", "lz-10", "lz-11", "lz-12"].forEach((id) => assert.ok(mix.includes(id), "unread " + id + " first"));
+  const items = examSkills.buildItems("lezen", { rng: seeded(3) });
+  assert.strictEqual(items[0].txTotal, 6);
+  assert.deepStrictEqual(ids(examSkills.buildItems("lezen", { set: "real" })), ["lz-7", "lz-8", "lz-9", "lz-10", "lz-11", "lz-12"]);
+  const root = makeFakeRoot();
+  const S = examSkills.start({ skill: "lezen-real" }, root, {});
+  assert.strictEqual(S.skill, "lezen");
+  assert.strictEqual(S.set, "real");
+  assert.strictEqual(S.items.length, 12);
+  assert.ok(root.innerHTML.includes("Text 1 of 6"));
+  assert.ok(root.innerHTML.includes("Een brief van de Belastingdienst"));
+});
+
 test("readiness formulas: accuracy × coverage for MCQ parts, unique items for self-rated parts", () => {
   const { exam, store } = makeEnv();
-  // Lezen: 6/12 accuracy with every text covered -> 0.5.
-  store.recordSkill("lezen", { correct: 6, total: 12, items: ["lz-1", "lz-2", "lz-3", "lz-4", "lz-5", "lz-6"] });
+  // Lezen: 12/24 accuracy with every question covered -> 0.5.
+  store.recordSkill("lezen", { correct: 12, total: 24, items: ["lz-1", "lz-2", "lz-3", "lz-4", "lz-5", "lz-6", "lz-7", "lz-8", "lz-9", "lz-10", "lz-11", "lz-12"] });
   // Luisteren: 50% accuracy with all 8 clips covered -> 0.5.
   store.recordSkill("luisteren", { correct: 8, total: 16, items: ["ls-1", "ls-2", "ls-3", "ls-4", "ls-5", "ls-6", "ls-7", "ls-8"] });
   // Spreken: only 5 unique prompts -> 0.5 even when practised twice.
@@ -1244,8 +1267,9 @@ test("readiness progresses with vocabulary, KNM and all four skills from low to 
   assert.strictEqual(store.levelStats("A2").total, A2);
   // All 96 KNM questions answered correctly.
   exam.bank().forEach((q) => store.recordKnm(q.id, true));
-  // Full Lezen run (12/12, 6 texts).
+  // Two full Lezen runs (24/24, all 12 texts).
   store.recordSkill("lezen", { correct: 12, total: 12, items: ["lz-1", "lz-2", "lz-3", "lz-4", "lz-5", "lz-6"] });
+  store.recordSkill("lezen", { correct: 12, total: 12, items: ["lz-7", "lz-8", "lz-9", "lz-10", "lz-11", "lz-12"] });
   let rd = exam.readiness();
   // 0.2*(2/A2) + 0.25 + 0.15 = just over 0.40 -> 40
   assert.strictEqual(rd.score, 40);
@@ -1276,7 +1300,7 @@ test("readiness progresses with vocabulary, KNM and all four skills from low to 
   const html = exam.renderPage({}).html;
   assert.ok(html.includes("On track"));
   assert.ok(html.includes("96 mastered · 96 / 96 seen · 100% correct"));
-  assert.ok(html.includes("12 / 12 correct"));
+  assert.ok(html.includes("24 / 24 correct"));
   assert.ok(html.includes("8 / 8 correct"));
   assert.ok(html.includes("10 / 10 prompts practised"));
   assert.ok(html.includes("6 / 6 tasks written"));
