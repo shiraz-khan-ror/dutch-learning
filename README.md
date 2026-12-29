@@ -47,6 +47,7 @@ Every word includes:
 - **Word hacks** (`#/hacks`) — "instant vocabulary": 12 English→Dutch suffix swaps (*woordvorming*), e.g. -tion → -tie (information → informatie), -ity → -iteit, -ic/-ical → -isch, -ism → -isme, -ous → -eus, -ly → -lijk, with 71 examples (audio + Urdu), watch-out notes for false friends and exceptions, the de/het gender hack (-tie, -teit, -heid, -ing → de; -isme, -je → het) and a 10-question pattern quiz (+5 XP per correct answer). Has its own **Hacks** tab in the menu and is also linked from Home and the Words page.
 - **Guide** (`#/guide`) — *Uitspraak* and *zinsbouw*. Pronunciation: the six vowel pairs (ui, eu, ij/ei, oe, ou/au, ie), the short/long spelling rule (man/maan, bom/bomen), tricky consonants (g/ch, sch, v, w, j), all with audio and Urdu sound comparisons, plus a minimal-pairs listening quiz (man or maan?). Sentences: the "sentence train" with the four rules from A0 to B1 (verb second, Time–Manner–Place, the two-verb sandwich, sub-clauses with omdat/dat/als), an animated inversion demo and a tap-to-build sentence builder.
 - **Exam plan** (Home) — enter your exam date for a countdown and a daily task list (words, mistakes, a KNM quiz, the skill of the day and a weekly mock exam in the last three weeks) that ticks itself off as you practise.
+- **Survival phrases** (Exam page) — 19 sentences for when you don't understand, need help, or want to give your opinion in the Spreken exam, each with normal and slow audio.
 - **Exam-day guide** (Exam page) — what to bring, how the exam day goes, tips for during the exam and what happens after, with a tick-off checklist for the week before.
 - **Mistake notebook** (`#/mistakes`) — every word and KNM question you got wrong, with one-tap practice. Words leave the list after two right answers.
 - **Progress** — overall mastery, progress by level, recent sessions, settings, installing the app, and backing up/restoring your progress as a file.
@@ -165,6 +166,7 @@ dutch-learning/
 │   ├── session.js      # session engine (flashcards, quiz, listening, typing, match, smart)
 │   ├── exam-knm.js     # KNM question bank (8 themes, 32 questions, NL/EN/UR)
 │   ├── exam-day.js     # exam-day guide + checklist
+│   ├── phrases.js      # survival phrases with audio
 │   ├── exam.js         # exam prep page + KNM quiz engine
 │   ├── word-hacks-data.js  # suffix-swap patterns (window.WORD_HACKS)
 │   ├── word-hacks.js   # Word hacks page + pattern quiz

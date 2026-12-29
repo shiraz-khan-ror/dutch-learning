@@ -398,10 +398,11 @@
       "</div></section>";
 
     const examDay = App.examDay ? App.examDay.sectionHtml(App.store) : "";
+    const phrases = App.phrases ? App.phrases.sectionHtml() : "";
 
     const html = '<div class="page exam-page">' +
       '<div class="page-head"><h1>' + t("exam_title") + '</h1><p class="muted">' + t("exam_sub") + "</p></div>" +
-      hero + readinessSection + parts + vocabSection + knm + examDay + tips +
+      hero + readinessSection + parts + phrases + vocabSection + knm + examDay + tips +
       "</div>";
 
     function bind(root) {

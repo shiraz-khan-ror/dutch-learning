@@ -25,12 +25,12 @@ function makeEnv(saved) {
   };
   sandbox.window.window = sandbox.window;
   vm.createContext(sandbox);
-  for (const file of ["data-a0.js", "data-a1.js", "data-a2.js", "data-b1.js", "i18n.js", "store.js", "study-plan.js", "exam-day.js"]) {
+  for (const file of ["data-a0.js", "data-a1.js", "data-a2.js", "data-b1.js", "i18n.js", "store.js", "study-plan.js", "exam-day.js", "phrases.js"]) {
     vm.runInContext(fs.readFileSync(path.join(dir, file), "utf8"), sandbox, { filename: file });
   }
   const App = sandbox.window.App;
   App.icons = { check: "", calendar: "", exam: "" };
-  return { App, store: App.store, plan: App.studyPlan, day: App.examDay, storage };
+  return { App, store: App.store, plan: App.studyPlan, day: App.examDay, phrases: App.phrases, storage };
 }
 
 const same = (a, b, msg) => assert.strictEqual(JSON.stringify(a), JSON.stringify(b), msg);
@@ -250,6 +250,26 @@ test("exam-day checklist: ticks persist, count updates, reset clears; html EN + 
   store.setUiLang("ur");
   html = day.sectionHtml(store);
   assert.ok(html.includes("امتحان کے دن کی رہنمائی") && html.includes("6 میں سے 1 تیار"));
+});
+
+console.log("Survival phrases");
+test("survival phrases: 3 groups, unique Dutch, EN + UR, audio + slow audio, Dutch stays LTR in Urdu", () => {
+  const { phrases, store } = makeEnv();
+  same(phrases.GROUPS.map((g) => g.id), ["understand", "ask", "speak"]);
+  const list = phrases.all();
+  assert.ok(list.length >= 18);
+  assert.strictEqual(new Set(list.map((p) => p.nl)).size, list.length, "unique Dutch");
+  list.forEach((p) => assert.ok(p.nl && p.en && /[\u0600-\u06ff]/.test(p.ur), p.nl));
+  let html = phrases.sectionHtml();
+  assert.ok(html.includes('id="phrases"') && html.includes("Survival phrases"));
+  assert.strictEqual((html.match(/data-audio="/g) || []).length, list.length);
+  assert.strictEqual((html.match(/data-audio-slow="/g) || []).length, list.length);
+  assert.ok(html.includes('data-audio="Kunt u dat herhalen, alstublieft?"'));
+  assert.ok(html.includes("Could you repeat that, please?"));
+  store.setUiLang("ur");
+  html = phrases.sectionHtml();
+  assert.ok(html.includes("کام آنے والے جملے") && html.includes("مجھے سمجھ نہیں آیا۔"));
+  assert.ok(html.includes('lang="nl" dir="ltr">Ik begrijp het niet.'));
 });
 
 console.log("\n" + passed + " tests passed" + (process.exitCode ? " (with failures)" : ""));
