@@ -46,7 +46,9 @@ Every word includes:
 - **Exam** — preparation for the Dutch citizenship / integration exam (*inburgeringsexamen* A2): what each exam part involves, links to A2 practice, and a free KNM quiz.
 - **Word hacks** (`#/hacks`) — "instant vocabulary": 12 English→Dutch suffix swaps (*woordvorming*), e.g. -tion → -tie (information → informatie), -ity → -iteit, -ic/-ical → -isch, -ism → -isme, -ous → -eus, -ly → -lijk, with 71 examples (audio + Urdu), watch-out notes for false friends and exceptions, the de/het gender hack (-tie, -teit, -heid, -ing → de; -isme, -je → het) and a 10-question pattern quiz (+5 XP per correct answer). Has its own **Hacks** tab in the menu and is also linked from Home and the Words page.
 - **Guide** (`#/guide`) — *Uitspraak* and *zinsbouw*. Pronunciation: the six vowel pairs (ui, eu, ij/ei, oe, ou/au, ie), the short/long spelling rule (man/maan, bom/bomen), tricky consonants (g/ch, sch, v, w, j), all with audio and Urdu sound comparisons, plus a minimal-pairs listening quiz (man or maan?). Sentences: the "sentence train" with the four rules from A0 to B1 (verb second, Time–Manner–Place, the two-verb sandwich, sub-clauses with omdat/dat/als), an animated inversion demo and a tap-to-build sentence builder.
-- **Progress** — overall mastery, progress by level, recent sessions, and settings.
+- **Exam plan** (Home) — enter your exam date for a countdown and a daily task list (words, mistakes, a KNM quiz, the skill of the day and a weekly mock exam in the last three weeks) that ticks itself off as you practise.
+- **Mistake notebook** (`#/mistakes`) — every word and KNM question you got wrong, with one-tap practice. Words leave the list after two right answers.
+- **Progress** — overall mastery, progress by level, recent sessions, settings, installing the app, and backing up/restoring your progress as a file.
 
 ### Practice modes
 
@@ -166,6 +168,7 @@ dutch-learning/
 │   ├── word-hacks.js   # Word hacks page + pattern quiz
 │   ├── guide-data.js   # pronunciation + sentence-building content (window.GUIDE)
 │   ├── guide.js        # Guide page, minimal-pairs quiz, sentence builder
+│   ├── study-plan.js   # exam countdown + daily plan
 │   ├── pwa.js          # service worker registration + install button
 │   └── app.js          # app shell, routing, pages, settings, session overlay
 └── test/
@@ -174,6 +177,7 @@ dutch-learning/
     ├── exam.test.js      # offline exam page, KNM bank, store + quiz engine tests
     ├── hacks.test.js     # Word hacks data, quiz builder, page and quiz flow
     ├── guide.test.js     # Guide data, page, minimal-pairs quiz and sentence builder
+    ├── study.test.js     # backup, exam date, mistake notebook, daily plan
     └── pwa.test.js       # manifest, icons, service worker file list, install logic
 ```
 
@@ -196,6 +200,7 @@ node test/logic.test.js
 node test/exam.test.js
 node test/hacks.test.js
 node test/guide.test.js
+node test/study.test.js
 node test/pwa.test.js
 ```
 
@@ -205,6 +210,6 @@ node test/pwa.test.js
 
 ## Notes
 
-- Routing uses hash URLs (`#/`, `#/level/A0`, `#/words`, `#/practice`, `#/exam`, `#/hacks`, `#/guide`, `#/progress`), with query params such as `#/words?level=A1`, `#/practice?mode=quiz&scope=level=A0`, and `#/progress?focus=settings`.
+- Routing uses hash URLs (`#/`, `#/level/A0`, `#/words`, `#/practice`, `#/exam`, `#/hacks`, `#/guide`, `#/mistakes`, `#/progress`), with query params such as `#/words?level=A1`, `#/practice?mode=quiz&scope=level=A0`, and `#/progress?focus=settings`.
 - Fonts (Plus Jakarta Sans and Noto Nastaliq Urdu) load from Google Fonts when online; offline, the app falls back to system fonts.
 - Best experienced in a modern browser (Chrome, Edge, Safari or Firefox) with sound enabled.

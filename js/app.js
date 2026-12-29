@@ -134,6 +134,7 @@
     else if (seg[0] === "exam") name = "exam";
     else if (seg[0] === "hacks") name = "hacks";
     else if (seg[0] === "guide") name = "guide";
+    else if (seg[0] === "mistakes") name = "mistakes";
     else if (seg[0] === "progress") name = "progress";
     return { name, levelId, params, hash: location.hash || "#/" };
   }
@@ -306,14 +307,25 @@
       '<a class="btn soft" href="#/hacks">' + t("home_hacks_cta") + " " + icons.arrowRight + "</a>" +
       "</section>";
 
-    return { html: hero + stats + streakCard + levelsSection + examBanner + hacksBanner + quick + wodHtml, bind: bindHome };
+    const planCard = App.studyPlan ? App.studyPlan.render(store).html : "";
+    return { html: hero + planCard + stats + streakCard + levelsSection + examBanner + hacksBanner + quick + wodHtml, bind: bindHome };
   }
 
   function statCard(iconName, color, value, label) {
     return '<div class="stat-card"><span class="stat-icon ' + color + '">' + icons[iconName] + '</span><div class="stat-copy"><b>' + value + "</b><span>" + label + "</span></div></div>";
   }
 
+  function planAction(action) {
+    if (action === "smart") startSmartSession();
+    else if (action === "mistakes") startMistakeSession("quiz");
+    else if (action === "knm") startKnmSession({});
+    else if (action === "mock") startKnmSession({ mode: "mock" });
+    else if (action === "examday") location.hash = "#/exam?focus=examday";
+    else if (action.indexOf("skill:") === 0) startExamSkill(action.slice(6));
+  }
+
   function bindHome(root) {
+    if (App.studyPlan) App.studyPlan.bind(root, store, { onAction: planAction, onChange: () => render({ keepScroll: true }) });
     const smartBtn = $("[data-action='start-smart']", root);
     if (smartBtn) smartBtn.addEventListener("click", () => startSmartSession());
     $$("[data-quick]", root).forEach((btn) => {
@@ -744,6 +756,46 @@
     }, 200);
   }
 
+  // ---------- page: mistake notebook ----------
+  function renderMistakes() {
+    const cat = store.catalog();
+    const ids = store.mistakeWordIds();
+    const weak = App.exam && App.exam.weakQuestions ? App.exam.weakQuestions(() => 0.5) : [];
+    const modes = ["quiz", "flashcards", "typing"];
+    const rows = ids.slice(0, 60).map((id) => {
+      const w = cat.byId[id];
+      const rec = store.getWord(id);
+      return '<li class="mistake-row">' + levelChip(w.levelId) +
+        '<span class="mistake-word nl" lang="nl" dir="ltr">' + (w.art ? '<span class="art">' + esc(w.art) + "</span> " : "") + esc(w.nl) + "</span>" +
+        audioBtn(w.full, "tiny") +
+        '<span class="mistake-mean"><span dir="ltr">' + esc(w.en) + "</span>" + App.ur(w.ur) + "</span>" +
+        '<span class="chip mistake-count" title="' + esc(t("mistakes_wrong_n", { n: rec.wrong })) + '">' + icons.x + " " + rec.wrong + "</span></li>";
+    }).join("");
+    const words = '<section class="card mistakes-card">' +
+      '<div class="mistakes-head"><h2>' + t("mistakes_words_title") + ' <span class="chip soft">' + ids.length + "</span></h2>" +
+      (ids.length ? '<div class="mistakes-actions">' + modes.map((m) => '<button type="button" class="btn ' + (m === "quiz" ? "primary" : "ghost") + ' sm" data-mistake-mode="' + m + '">' + icons[MODE_ICONS[m]] + " " + t("mode_" + m) + "</button>").join("") + "</div>" : "") +
+      "</div>" +
+      (ids.length ? '<ul class="mistake-list">' + rows + "</ul>" + (ids.length > 60 ? '<p class="muted small">' + t("mistakes_more", { n: ids.length - 60 }) + "</p>" : "")
+        : '<p class="muted">' + t("mistakes_empty") + "</p>") +
+      "</section>";
+    const knmRows = weak.slice(0, 8).map((q) => '<li class="mistake-knm"><b class="nl" lang="nl" dir="ltr">' + esc(q.q) + "</b>" +
+      (App.isUr() ? App.ur(q.ur) : '<span class="muted small">' + esc(q.en) + "</span>") + "</li>").join("");
+    const knm = '<section class="card mistakes-card">' +
+      '<div class="mistakes-head"><h2>' + t("mistakes_knm_title") + ' <span class="chip soft">' + weak.length + "</span></h2>" +
+      (weak.length ? '<button type="button" class="btn primary sm" data-mistake-knm>' + icons.exam + " " + t("mistakes_knm_start") + "</button>" : "") + "</div>" +
+      (weak.length ? '<ul class="mistake-knm-list">' + knmRows + "</ul>" : '<p class="muted">' + t("mistakes_knm_empty") + "</p>") +
+      "</section>";
+    const html = '<div class="page mistakes-page">' +
+      '<div class="page-head"><h1>' + t("mistakes_title") + '</h1><p class="muted">' + t("mistakes_sub") + "</p></div>" +
+      words + knm + "</div>";
+    function bind(root) {
+      $$("[data-mistake-mode]", root).forEach((btn) => btn.addEventListener("click", () => startMistakeSession(btn.dataset.mistakeMode)));
+      const k = $("[data-mistake-knm]", root);
+      if (k) k.addEventListener("click", () => startKnmSession({ mode: "review" }));
+    }
+    return { html, bind };
+  }
+
   function renderProgress() {
     const cat = store.catalog();
     const st = store.overallStats();
@@ -772,6 +824,10 @@
           '<span class="row-arrow">' + icons.arrowRight + "</span></a>";
       }).join("") + "</section>";
 
+    const mistakeCount = store.mistakeWordIds().length + (App.exam && App.exam.stats ? App.exam.stats().weak : 0);
+    const mistakesLink = '<a class="card mistakes-link" href="#/mistakes"><span class="round-icon flame">' + icons.x + "</span>" +
+      '<div><b>' + t("mistakes_title") + '</b><span class="muted small">' + (mistakeCount ? t("mistakes_link_n", { n: mistakeCount }) : t("mistakes_link_none")) + "</span></div>" +
+      '<span class="row-arrow">' + icons.arrowRight + "</span></a>";
     const recent = '<section class="card list-card"><h2>' + t("recent_sessions") + "</h2>" +
       (sessions.length
         ? '<div class="session-list">' + sessions.slice(0, 8).map((x) =>
@@ -790,13 +846,16 @@
       '<div class="setting-row"><div class="setting-copy"><b>' + t("setting_sound") + '</b></div><div class="setting-control"><span class="muted small">' + (s.sound !== false ? t("on") : t("off")) + '</span><button type="button" class="switch' + (s.sound !== false ? " on" : "") + '" role="switch" aria-checked="' + (s.sound !== false) + '" data-toggle-setting="sound" aria-label="' + t("setting_sound") + '"><span></span></button></div></div>' +
       '<div class="setting-row"><div class="setting-copy"><b>' + t("setting_voice") + '</b><span class="muted small" id="voice-status">' + esc(voiceStatusHtml()) + '</span></div><button type="button" class="btn ghost sm" data-action="test-voice">' + icons.speaker + " " + t("play_audio") + "</button></div>" +
       installRowHtml() +
+      '<div class="setting-row"><div class="setting-copy"><b>' + t("backup_title") + '</b><span class="muted small">' + t("backup_desc") + "</span></div>" +
+      '<div class="setting-control backup-actions"><button type="button" class="btn ghost sm" data-action="backup-export">' + icons.arrowRight + " " + t("backup_export") + "</button>" +
+      '<label class="btn ghost sm backup-import">' + t("backup_import") + '<input type="file" accept="application/json,.json" data-action="backup-import" hidden></label></div></div>' +
       "</section>";
 
     const danger = '<section class="card danger-card"><div><h2>' + icons.trash + " " + t("reset_title") + '</h2><p class="muted">' + t("reset_desc") + '</p></div><button type="button" class="btn danger" data-action="reset">' + icons.trash + " " + t("reset_button") + "</button></section>";
 
     const html = '<div class="page progress-page">' +
       '<div class="page-head"><h1>' + t("progress_title") + '</h1><p class="muted">' + t("progress_sub") + "</p></div>" +
-      overall + byLevel + recent + settings + danger + "</div>";
+      overall + mistakesLink + byLevel + recent + settings + danger + "</div>";
 
     return { html, bind: bindProgress };
   }
@@ -840,6 +899,37 @@
       App.fx.click();
       App.pwa.promptInstall().then(() => render({ keepScroll: true }));
     });
+    const exportBtn = $("[data-action='backup-export']", root);
+    if (exportBtn) exportBtn.addEventListener("click", () => {
+      const blob = new Blob([store.exportData()], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "darwaza-dutch-progress-" + store.dayKey() + ".json";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      toast(t("backup_saved"));
+    });
+    const importInput = $("[data-action='backup-import']", root);
+    if (importInput) importInput.addEventListener("change", () => {
+      const file = importInput.files && importInput.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        importInput.value = "";
+        if (!window.confirm(t("backup_confirm"))) return;
+        if (store.importData(reader.result)) {
+          syncDoc();
+          toast(t("backup_restored"));
+          render({ keepScroll: true });
+        } else {
+          toast(t("backup_invalid"));
+        }
+      };
+      reader.readAsText(file);
+    });
     const resetBtn = $("[data-action='reset']", root);
     if (resetBtn) resetBtn.addEventListener("click", () => {
       if (!window.confirm(t("reset_confirm"))) return;
@@ -879,6 +969,15 @@
       el.classList.remove("show");
       el.hidden = true;
     }, 2400);
+  }
+
+  function startMistakeSession(mode) {
+    const ids = store.mistakeWordIds();
+    if (!ids.length) {
+      location.hash = "#/mistakes";
+      return;
+    }
+    startSession({ mode: mode || "quiz", scope: { type: "words", words: ids.slice(0, 40) }, scopeLabel: t("mistakes_title"), tag: "mistakes" });
   }
 
   function startSmartSession() {
@@ -966,6 +1065,7 @@
     else if (route.name === "practice") page = renderPractice(route);
     else if (route.name === "exam") page = App.exam.renderPage({ onStartKnm: startKnmSession, onSkill: startExamSkill, onTopic: startTopicSession });
     else if (route.name === "progress") page = renderProgress(route);
+    else if (route.name === "mistakes") page = renderMistakes();
     else if (route.name === "hacks" && App.wordHacks) page = App.wordHacks.renderPage();
     else if (route.name === "guide" && App.guide) page = App.guide.renderPage();
     else page = renderHome(route);

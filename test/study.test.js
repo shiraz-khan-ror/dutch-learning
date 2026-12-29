@@ -1,0 +1,220 @@
+#!/usr/bin/env node
+// Offline tests for study helpers: progress backup, exam date, mistake notebook and the daily exam plan.
+// Run: node test/study.test.js
+const fs = require("fs");
+const path = require("path");
+const vm = require("vm");
+const assert = require("assert");
+
+const dir = path.join(__dirname, "..", "js");
+const DAY = 86400000;
+
+function makeEnv(saved) {
+  const storage = new Map();
+  if (saved) storage.set("taalmaatje.v1", JSON.stringify(saved));
+  const sandbox = {
+    console,
+    document: { getElementById: () => null },
+    window: {
+      localStorage: {
+        getItem: (k) => (storage.has(k) ? storage.get(k) : null),
+        setItem: (k, v) => storage.set(k, String(v)),
+        removeItem: (k) => storage.delete(k)
+      }
+    }
+  };
+  sandbox.window.window = sandbox.window;
+  vm.createContext(sandbox);
+  for (const file of ["data-a0.js", "data-a1.js", "data-a2.js", "data-b1.js", "i18n.js", "store.js", "study-plan.js"]) {
+    vm.runInContext(fs.readFileSync(path.join(dir, file), "utf8"), sandbox, { filename: file });
+  }
+  const App = sandbox.window.App;
+  App.icons = { check: "", calendar: "", exam: "" };
+  return { App, store: App.store, plan: App.studyPlan, storage };
+}
+
+const same = (a, b, msg) => assert.strictEqual(JSON.stringify(a), JSON.stringify(b), msg);
+const at = (y, m, d, h) => new Date(y, m - 1, d, h || 12).getTime();
+
+let passed = 0;
+function test(name, fn) {
+  try {
+    fn();
+    passed++;
+    console.log("  ok  " + name);
+  } catch (err) {
+    console.error("FAIL  " + name);
+    console.error(err && err.stack ? err.stack : err);
+    process.exitCode = 1;
+  }
+}
+
+console.log("Progress backup");
+
+test("export → import restores words, XP, KNM, sessions and settings on another device", () => {
+  const a = makeEnv();
+  const ids = a.store.allWordIds();
+  a.store.gradeWord(ids[0], "good");
+  a.store.gradeWord(ids[1], "again");
+  a.store.addXp(42);
+  a.store.recordKnm("werk-1", true);
+  a.store.setSetting("rate", 0.6);
+  a.store.setExamDate("2027-03-15");
+  a.store.logSession({ mode: "quiz", scope: "A0", correct: 3, total: 4, xp: 30 });
+  const file = a.store.exportData(Date.UTC(2026, 11, 29));
+  const parsed = JSON.parse(file);
+  assert.strictEqual(parsed.app, "darwaza-dutch");
+  assert.strictEqual(parsed.exportedAt, "2026-12-29T00:00:00.000Z");
+
+  const b = makeEnv();
+  assert.strictEqual(b.store.totalXp(), 0);
+  assert.strictEqual(b.store.importData(file), true);
+  assert.strictEqual(b.store.totalXp(), 42);
+  assert.strictEqual(b.store.getWord(ids[0]).box, 1);
+  assert.strictEqual(b.store.getWord(ids[1]).wrong, 1);
+  assert.strictEqual(b.store.knmProgress()["werk-1"].correct, 1);
+  assert.strictEqual(b.store.settings().rate, 0.6);
+  assert.strictEqual(b.store.examDate(), "2027-03-15");
+  assert.strictEqual(b.store.sessions()[0].xp, 30);
+  assert.ok(b.storage.get("taalmaatje.v1").includes('"xp":42'), "restored data is saved");
+});
+
+test("import rejects files that aren't backups and leaves progress alone", () => {
+  const { store } = makeEnv();
+  store.addXp(10);
+  for (const bad of ["", "not json", "[]", "null", "42", '{"hello":1}', '{"app":"darwaza-dutch","data":[]}', '{"words":{},"xp":"lots"}']) {
+    assert.strictEqual(store.importData(bad), false, JSON.stringify(bad));
+  }
+  assert.strictEqual(store.totalXp(), 10);
+});
+
+test("import accepts a raw saved state and repairs malformed parts", () => {
+  const { store } = makeEnv();
+  const ok = store.importData(JSON.stringify({ xp: 7, words: {}, knm: "broken", sessions: "nope", settings: { rate: 0.6 }, plan: [] }));
+  assert.strictEqual(ok, true);
+  assert.strictEqual(store.totalXp(), 7);
+  same(store.knmProgress(), {});
+  same(store.sessions(), []);
+  assert.strictEqual(store.settings().rate, 0.6);
+  assert.strictEqual(store.settings().autoPlay, true, "missing settings get defaults");
+  assert.strictEqual(store.examDate(), null);
+});
+
+console.log("Exam date + mistakes");
+
+test("exam date: valid dates only, persists, survives a progress reset", () => {
+  const { store, storage } = makeEnv();
+  assert.strictEqual(store.examDate(), null);
+  assert.strictEqual(store.setExamDate("2027-02-01"), "2027-02-01");
+  assert.strictEqual(store.setExamDate("1 Feb"), null);
+  store.setExamDate("2027-02-01");
+  const again = makeEnv(JSON.parse(storage.get("taalmaatje.v1")));
+  assert.strictEqual(again.store.examDate(), "2027-02-01");
+  store.addXp(5);
+  store.resetProgress();
+  assert.strictEqual(store.totalXp(), 0);
+  assert.strictEqual(store.examDate(), "2027-02-01");
+});
+
+test("mistake notebook: wrong words appear (newest first) and leave after two right answers", () => {
+  const { store } = makeEnv();
+  const [a, b, c] = store.allWordIds();
+  store.gradeWord(a, "again", 1000);
+  store.gradeWord(b, "good", 2000);
+  store.gradeWord(c, "again", 3000);
+  same(store.mistakeWordIds(), [c, a]);
+  store.gradeWord(a, "good", 4000);
+  same(store.mistakeWordIds(), [a, c], "one right answer is not enough");
+  store.gradeWord(a, "good", 5000);
+  same(store.mistakeWordIds(), [c]);
+  store.gradeWord(c, "easy", 6000);
+  same(store.mistakeWordIds(), [], "easy jumps two boxes");
+});
+
+console.log("Daily exam plan");
+
+test("daysLeft counts calendar days (time of day and DST don't matter); phases", () => {
+  const { plan } = makeEnv();
+  assert.strictEqual(plan.daysLeft(null, at(2027, 1, 1)), null);
+  assert.strictEqual(plan.daysLeft("2027-01-11", at(2027, 1, 1, 0)), 10);
+  assert.strictEqual(plan.daysLeft("2027-01-11", at(2027, 1, 1, 23)), 10);
+  assert.strictEqual(plan.daysLeft("2027-04-05", at(2027, 3, 20)), 16, "across the March DST change");
+  assert.strictEqual(plan.daysLeft("2027-01-01", at(2027, 1, 3)), -2);
+  same([null, -1, 0, 1, 7, 8, 21, 22, 60, 61].map(plan.phase), ["none", "past", "today", "last", "last", "final", "final", "build", "build", "steady"]);
+});
+
+test("skill of the day rotates through Lezen, Luisteren, Spreken, Schrijven", () => {
+  const { plan } = makeEnv();
+  const seen = [0, 1, 2, 3].map((i) => plan.skillOfDay(at(2027, 1, 1) + i * DAY));
+  same(seen.slice().sort(), ["lezen", "luisteren", "schrijven", "spreken"]);
+  assert.strictEqual(plan.skillOfDay(at(2027, 1, 1)), plan.skillOfDay(at(2027, 1, 5)));
+  assert.strictEqual(plan.skillOfDay(at(2027, 1, 1, 1)), plan.skillOfDay(at(2027, 1, 1, 23)));
+});
+
+test("buildPlan: tasks tick off from today's sessions only; mistakes task only when needed", () => {
+  const { plan } = makeEnv();
+  const now = at(2027, 1, 10);
+  const skill = plan.skillOfDay(now);
+  let p = plan.buildPlan({ examDate: "2027-06-01", now, due: 30, mistakes: 0, sessions: [] });
+  assert.strictEqual(p.phase, "steady");
+  same(p.tasks.map((x) => x.id), ["words", "knm", "skill"]);
+  assert.strictEqual(p.tasks[0].key, "plan_task_due");
+  assert.strictEqual(p.tasks[0].vars.n, 12, "capped at 12");
+  assert.strictEqual(p.tasks[2].action, "skill:" + skill);
+  assert.strictEqual(p.done, 0);
+  const sessions = [
+    { ts: now - 3600000, mode: "quiz", scope: "A0" },
+    { ts: now - 1800000, mode: "knm", scope: "KNM" },
+    { ts: now - DAY, mode: skill, scope: "yesterday" },
+    { ts: now - 600000, mode: "quiz", scope: "Mistakes", tag: "mistakes" }
+  ];
+  p = plan.buildPlan({ examDate: "2027-06-01", now, due: 0, mistakes: 3, sessions });
+  same(p.tasks.map((x) => x.id), ["words", "mistakes", "knm", "skill"]);
+  same(p.tasks.map((x) => x.done), [true, true, true, false], "yesterday's skill session doesn't count");
+  assert.strictEqual(p.tasks[0].key, "plan_task_new");
+  const onlyMistakes = plan.buildPlan({ now, due: 0, mistakes: 1, sessions: [sessions[3]] });
+  assert.strictEqual(onlyMistakes.tasks[0].done, false, "mistake practice doesn't tick the words task");
+  assert.strictEqual(onlyMistakes.phase, "none");
+});
+
+test("buildPlan: a weekly KNM mock in the last 21 days", () => {
+  const { plan } = makeEnv();
+  const now = at(2027, 1, 10);
+  assert.ok(!plan.buildPlan({ examDate: "2027-02-15", now, sessions: [] }).tasks.some((x) => x.id === "mock"), "36 days: no mock yet");
+  const p = plan.buildPlan({ examDate: "2027-01-25", now, sessions: [] });
+  assert.ok(p.tasks.some((x) => x.id === "mock" && !x.done), "15 days: mock task");
+  const mockAgo = (d) => [{ ts: now - d * DAY, mode: "knm", scope: "KNM mock exam" }];
+  assert.ok(!plan.buildPlan({ examDate: "2027-01-25", now, sessions: mockAgo(3) }).tasks.some((x) => x.id === "mock"), "mock 3 days ago: not again");
+  assert.ok(plan.buildPlan({ examDate: "2027-01-25", now, sessions: mockAgo(8) }).tasks.some((x) => x.id === "mock"), "mock 8 days ago: again");
+  const today = plan.buildPlan({ examDate: "2027-01-25", now, sessions: mockAgo(0) });
+  assert.ok(today.tasks.find((x) => x.id === "mock").done, "mock done today stays visible as done");
+  assert.ok(!today.tasks.find((x) => x.id === "knm").done, "a mock doesn't tick the normal KNM quiz");
+  assert.ok(!plan.buildPlan({ examDate: "2027-01-01", now, sessions: [] }).tasks.some((x) => x.id === "mock"), "past exam: no mock");
+});
+
+test("card html (EN + UR): setup form without a date, countdown and tasks with a date", () => {
+  const { plan, store } = makeEnv();
+  const now = at(2027, 1, 10);
+  let html = plan.render(store, now).html;
+  assert.ok(html.includes("Your exam plan") && html.includes("When is your exam?"));
+  assert.ok(html.includes('data-plan-date value="" min="2027-01-10"'));
+  assert.ok(!html.includes("plan-form-wrap\" hidden"), "form open without a date");
+  assert.ok(html.includes("Today's plan") && html.includes("0 of 3 done"));
+  store.setExamDate("2027-01-15");
+  html = plan.render(store, now).html;
+  assert.ok(html.includes("<b>5</b><span>days to go</span>"));
+  assert.ok(html.includes("5 days to your exam."));
+  assert.ok(html.includes("Last week: fix your mistakes"));
+  assert.ok(html.includes('class="plan-form-wrap" hidden'));
+  assert.ok(html.includes("KNM mock exam (40 questions, 45 minutes)"));
+  assert.ok(html.includes('data-plan-action="examday"'), "exam-day guide link in the last week");
+  assert.ok(html.includes('data-plan-action="smart"') && html.includes('data-plan-action="knm"'));
+  store.setExamDate("2027-01-11");
+  assert.ok(plan.render(store, now).html.includes("Your exam is tomorrow!"));
+  store.setUiLang("ur");
+  store.setExamDate("2027-03-01");
+  html = plan.render(store, now).html;
+  assert.ok(html.includes("آپ کا امتحانی منصوبہ") && html.includes("50 دن باقی ہیں"));
+});
+
+console.log("\n" + passed + " tests passed" + (process.exitCode ? " (with failures)" : ""));

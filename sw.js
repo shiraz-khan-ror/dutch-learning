@@ -1,7 +1,7 @@
 // Darwaza Dutch service worker: makes the app work offline once it has been opened.
 // Network first (so new versions show up straight away), cache as the offline fallback.
 // Bump VERSION when the PRECACHE list changes; test/pwa.test.js checks the list against index.html.
-const VERSION = "dd-v1";
+const VERSION = "dd-v2";
 const PRECACHE = [
   "./",
   "index.html",
@@ -30,6 +30,7 @@ const PRECACHE = [
   "js/word-hacks.js",
   "js/guide-data.js",
   "js/guide.js",
+  "js/study-plan.js",
   "js/pwa.js",
   "js/app.js"
 ];

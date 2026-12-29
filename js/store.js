@@ -82,8 +82,26 @@
       examSkills: {},
       checklist: {},
       sessions: [],
+      plan: { examDate: null },
       settings: { rate: 0.9, autoPlay: true, sound: true }
     };
+  }
+
+  // Merge saved data onto the defaults, dropping anything malformed.
+  function normalize(parsed) {
+    const base = defaultState();
+    const obj = (v) => (v && typeof v === "object" && !Array.isArray(v) ? v : {});
+    return Object.assign(base, parsed, {
+      daily: Object.assign(base.daily, obj(parsed.daily)),
+      streak: Object.assign(base.streak, obj(parsed.streak)),
+      settings: Object.assign(base.settings, obj(parsed.settings)),
+      plan: Object.assign(base.plan, obj(parsed.plan)),
+      words: obj(parsed.words),
+      knm: obj(parsed.knm),
+      examSkills: obj(parsed.examSkills),
+      checklist: obj(parsed.checklist),
+      sessions: Array.isArray(parsed.sessions) ? parsed.sessions : []
+    });
   }
 
   function load() {
@@ -91,17 +109,8 @@
       const raw = window.localStorage.getItem(KEY);
       if (!raw) return defaultState();
       const parsed = JSON.parse(raw);
-      const base = defaultState();
-      return Object.assign(base, parsed, {
-        daily: Object.assign(base.daily, parsed.daily || {}),
-        streak: Object.assign(base.streak, parsed.streak || {}),
-        settings: Object.assign(base.settings, parsed.settings || {}),
-        words: parsed.words || {},
-        knm: parsed.knm && typeof parsed.knm === "object" ? parsed.knm : {},
-        examSkills: parsed.examSkills && typeof parsed.examSkills === "object" ? parsed.examSkills : {},
-        checklist: parsed.checklist && typeof parsed.checklist === "object" ? parsed.checklist : {},
-        sessions: Array.isArray(parsed.sessions) ? parsed.sessions : []
-      });
+      if (!parsed || typeof parsed !== "object") return defaultState();
+      return normalize(parsed);
     } catch (e) {
       return defaultState();
     }
@@ -401,12 +410,60 @@
     return picked;
   }
 
+  // ---------- backup ----------
+  const BACKUP_APP = "darwaza-dutch";
+
+  function exportData(now) {
+    return JSON.stringify({ app: BACKUP_APP, version: 1, exportedAt: new Date(now || Date.now()).toISOString(), data: state }, null, 2);
+  }
+
+  // Replace all progress with a backup file's contents. Returns true, or false for anything that isn't a backup.
+  function importData(text) {
+    let parsed;
+    try {
+      parsed = JSON.parse(String(text));
+    } catch (e) {
+      return false;
+    }
+    if (!parsed || typeof parsed !== "object") return false;
+    const data = parsed.app === BACKUP_APP ? parsed.data : parsed;
+    if (!data || typeof data !== "object" || Array.isArray(data)) return false;
+    if (typeof data.words !== "object" || typeof data.xp !== "number") return false;
+    state = normalize(data);
+    save();
+    return true;
+  }
+
+  // ---------- exam plan ----------
+  function examDate() {
+    const d = state.plan && state.plan.examDate;
+    return typeof d === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d) ? d : null;
+  }
+
+  function setExamDate(d) {
+    state.plan.examDate = typeof d === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d) ? d : null;
+    save();
+    return state.plan.examDate;
+  }
+
+  // ---------- mistakes ----------
+  // Words answered wrong at least once and not yet answered right twice since (box < 2), most recent first.
+  const MISTAKE_FIXED_BOX = 2;
+  function mistakeWordIds() {
+    const byId = catalog().byId;
+    return Object.keys(state.words)
+      .filter((id) => byId[id] && state.words[id].wrong > 0 && state.words[id].box < MISTAKE_FIXED_BOX)
+      .sort((a, b) => (state.words[b].last || 0) - (state.words[a].last || 0));
+  }
+
   function resetProgress() {
     const keepLang = state.uiLang;
     const keepSettings = state.settings;
+    const keepPlan = state.plan;
     state = defaultState();
     state.uiLang = keepLang;
     state.settings = keepSettings;
+    state.plan = keepPlan;
     save();
   }
 
@@ -451,6 +508,11 @@
     pickWords,
     smartWordIds,
     resetProgress,
+    exportData,
+    importData,
+    examDate,
+    setExamDate,
+    mistakeWordIds,
     dayKey
   };
 })();

@@ -91,6 +91,7 @@
       config,
       mode: config.mode,
       scopeLabel: config.scopeLabel || "",
+      tag: config.tag || "",
       tasks: built.tasks,
       rounds: built.rounds,
       hasVoice: built.hasVoice,
@@ -506,7 +507,7 @@
     if (!S || S.done) return;
     S.done = true;
     App.speech.stop();
-    App.store.logSession({ mode: S.mode, scope: S.scopeLabel, correct: S.correct, total: S.answered, xp: S.xp });
+    App.store.logSession(Object.assign({ mode: S.mode, scope: S.scopeLabel, correct: S.correct, total: S.answered, xp: S.xp }, S.tag ? { tag: S.tag } : {}));
     App.fx.win();
     render();
   }

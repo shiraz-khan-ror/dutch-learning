@@ -894,6 +894,49 @@ html[lang="ur"] .hack-rule .ur, html[lang="ur"] .hack-note .ur { line-height: 2;
 .g-verb { color: #c2410c; }
 html[lang="ur"] .g-tip .ur, html[lang="ur"] .g-rule-body .ur, html[lang="ur"] .g-rule .hack-note .ur, html[lang="ur"] .g-rule h3 .ur { line-height: 2; }
 
+/* ---------- exam plan (home) ---------- */
+.plan-card { display: flex; flex-direction: column; gap: 14px; border-color: #fbd5b0; background: linear-gradient(135deg, #fff7ed, #ffffff 60%); }
+.plan-head { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.plan-count { flex: none; width: 78px; height: 78px; border-radius: 20px; background: var(--accent); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 8px 18px -10px rgba(234, 88, 12, .7); }
+.plan-count b { font-size: 30px; font-weight: 800; line-height: 1; font-family: var(--font); }
+.plan-count span { font-size: 11px; font-weight: 700; opacity: .95; margin-top: 3px; text-align: center; line-height: 1.2; }
+.plan-count-icon .ico { width: 34px; height: 34px; }
+.plan-head-copy { flex: 1; min-width: 200px; display: flex; flex-direction: column; gap: 3px; }
+.plan-head-copy h2 { font-size: 19px; font-weight: 800; letter-spacing: -0.01em; }
+.plan-head-copy p { line-height: 1.6; color: var(--ink-2); }
+.plan-date-form { display: flex; align-items: flex-end; gap: 10px; flex-wrap: wrap; }
+.plan-date-label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 700; color: var(--ink-2); }
+.plan-date-label input { font: inherit; font-family: var(--font); font-size: 15px; padding: 8px 10px; border: 1px solid var(--line-2); border-radius: 12px; background: #fff; color: var(--ink); min-height: 40px; }
+.plan-today { display: flex; flex-direction: column; gap: 8px; }
+.plan-today-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.plan-tasks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.plan-task { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 14px; background: #fff; border: 1px solid var(--line); }
+.plan-task-text { flex: 1; min-width: 0; font-size: 14.5px; line-height: 1.5; }
+.plan-check { flex: none; width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--line-2); display: grid; place-items: center; color: #fff; }
+.plan-check .ico { width: 14px; height: 14px; }
+.plan-task.done { background: var(--ok-soft); border-color: #bfe8cd; }
+.plan-task.done .plan-check { background: var(--ok); border-color: var(--ok); }
+.plan-task.done .plan-task-text { color: var(--muted); text-decoration: line-through; text-decoration-color: #9ca3af; }
+.plan-examday { align-self: flex-start; }
+
+/* ---------- mistake notebook ---------- */
+.mistakes-link { display: flex; align-items: center; gap: 14px; text-decoration: none; color: inherit; }
+.mistakes-link > div { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.mistakes-card { display: flex; flex-direction: column; gap: 12px; }
+.mistakes-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.mistakes-head h2 { font-size: 19px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+.mistakes-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.mistake-list, .mistake-knm-list { list-style: none; margin: 0; padding: 0; }
+.mistake-row { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); flex-wrap: wrap; }
+.mistake-word { font-weight: 700; font-size: 16px; }
+.mistake-word .art { color: var(--muted); font-weight: 600; }
+.mistake-mean { flex: 1; min-width: 140px; display: inline-flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; color: var(--ink-2); font-size: 14px; }
+.mistake-count { background: var(--bad-soft); color: var(--bad); }
+.mistake-count .ico { width: 12px; height: 12px; }
+.mistake-knm { display: flex; flex-direction: column; gap: 2px; padding: 8px 0; border-top: 1px solid var(--line); }
+.backup-actions { flex-wrap: wrap; justify-content: flex-end; }
+.backup-import { cursor: pointer; }
+
 /* ---------- exam skill sessions ---------- */
 .passage-card { background: #fff; border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow); padding: 20px 22px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .passage-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
@@ -1013,7 +1056,7 @@ html[lang="ur"] .ex-en, html[lang="ur"] .tr-en, html[lang="ur"] .uw-en, html[lan
   .bnav-link .ico { width: 21px; height: 21px; }
   .bnav-link span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
   .bnav-link.active { color: var(--accent-dark); background: var(--accent-soft); font-weight: 700; }
-  html[lang="ur"] .bnav-link { font-size: 12px; line-height: 1.9; gap: 4px; }
+  html[lang="ur"] .bnav-link { font-size: 11px; line-height: 1.9; gap: 4px; }
   .view { padding: 20px 16px 108px; gap: 22px; }
   .page { gap: 22px; }
   .topbar-inner { padding: 10px 16px; gap: 10px; }
@@ -1084,8 +1127,8 @@ html[lang="ur"] .ex-en, html[lang="ur"] .tr-en, html[lang="ur"] .uw-en, html[lan
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
-@media (max-width: 360px) {
+@media (max-width: 420px) {
   .bottom-nav { padding-inline: 2px; gap: 0; }
   .bnav-link { font-size: 10px; padding-inline: 1px; letter-spacing: -0.01em; }
-  html[lang="ur"] .bnav-link { font-size: 11px; letter-spacing: 0; }
+  html[lang="ur"] .bnav-link { font-size: 10px; letter-spacing: 0; }
 }
